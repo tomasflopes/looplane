@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useActionState } from "react";
 
 import { loginAction, passwordLoginAction } from "@/app/actions";
@@ -101,6 +102,14 @@ export default function LoginPage() {
         </button>
         <ErrorNote message={invite.error} />
       </form>
+
+      <p className="mt-4 text-center text-sm text-slate-500">
+        Want to know what Looplane stores about you? Read the{" "}
+        <Link href="/privacy" className="underline">
+          privacy notice
+        </Link>
+        .
+      </p>
     </section>
   );
 }
