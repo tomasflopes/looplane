@@ -176,8 +176,22 @@ export interface ProgressRepository {
     studentId: string,
     challengeIds: string[],
   ): Promise<Set<string>>;
+  /**
+   * Which of these challenges the student has finished in ANY version, by
+   * solving it or by revealing its walkthrough. Either one unlocks the next.
+   */
+  finishedChallengeIds(
+    studentId: string,
+    challengeIds: string[],
+  ): Promise<Set<string>>;
   /** Count one attempt: create the row or increment it. Returns the result. */
   recordAttempt(input: AttemptInput): Promise<Progress>;
+  /** Mark the walkthrough as revealed. The progress row must already exist. */
+  markRevealed(
+    studentId: string,
+    challengeVersionId: string,
+    now: Date,
+  ): Promise<Progress>;
 }
 
 export interface SubmissionRepository {

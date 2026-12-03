@@ -1,0 +1,12 @@
+id: mobility-003
+version: 1
+theme: mobility
+sequence: 3
+title: Peak Load
+subtitle: Track how full the bus gets
+difficulty: intermediate
+publishedAt: 2026-12-01T00:00:00Z
+input:
+  type: integer-list
+output:
+  type: integer

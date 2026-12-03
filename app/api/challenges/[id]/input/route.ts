@@ -4,7 +4,7 @@ import { getSessionUser } from "@/lib/auth";
 import { findChallenge } from "@/lib/challenges/loader";
 import { currentVersion } from "@/lib/challenges/versions";
 import { database } from "@/lib/container";
-import { getChallengeStatus } from "@/lib/progress";
+import { getChallengeStatus, isOpen } from "@/lib/progress";
 import { challengeRng } from "@/lib/rng";
 
 export async function GET(
@@ -21,7 +21,7 @@ export async function GET(
     return new Response("Challenge not found\n", { status: 404 });
 
   const status = await getChallengeStatus(database, user.id, version.id);
-  if (status.kind !== "AVAILABLE" && status.kind !== "SOLVED") {
+  if (!isOpen(status)) {
     return new Response("Challenge is not available\n", { status: 403 });
   }
 

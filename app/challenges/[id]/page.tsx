@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { revealAction } from "@/app/actions";
 import { CopyButton } from "@/components/copy-button";
 import { ArrowRightIcon, CheckIcon } from "@/components/icons";
 import { Markdown } from "@/components/markdown";
@@ -9,7 +10,11 @@ import { requireUser } from "@/lib/auth";
 import { findChallenge } from "@/lib/challenges/loader";
 import { currentVersion } from "@/lib/challenges/versions";
 import { database } from "@/lib/container";
-import { getChallengeStatus } from "@/lib/progress";
+import {
+  getChallengeStatus,
+  isOpen,
+  REVEAL_AFTER_ATTEMPTS,
+} from "@/lib/progress";
 import { challengeRng } from "@/lib/rng";
 
 const difficultyStyles: Record<string, string> = {
@@ -29,7 +34,7 @@ export default async function ChallengePage({
   const version = row && currentVersion(row.versions);
   if (!row || !version) notFound();
   const status = await getChallengeStatus(database, user.id, version.id);
-  if (status.kind !== "AVAILABLE" && status.kind !== "SOLVED")
+  if (!isOpen(status))
     return (
       <section className="mx-auto max-w-xl py-16 text-center">
         <h1 className="text-3xl font-bold tracking-tight">{version.title}</h1>
@@ -94,14 +99,14 @@ export default async function ChallengePage({
       <p className="mt-1.5 text-lg text-slate-600">{version.subtitle}</p>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-start">
-        <section className="card p-6">
+        <section className="card min-w-0 p-6">
           <h2 className="mb-4 text-xs font-semibold tracking-[0.18em] text-slate-400 uppercase">
             The problem
           </h2>
           <Markdown>{definition.problem}</Markdown>
         </section>
 
-        <div className="space-y-4 lg:sticky lg:top-20">
+        <div className="min-w-0 space-y-4 lg:sticky lg:top-20">
           <section className="card overflow-hidden">
             <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-5 py-3">
               <h2 className="text-xs font-semibold tracking-[0.18em] text-slate-400 uppercase">
@@ -109,7 +114,7 @@ export default async function ChallengePage({
               </h2>
               <CopyButton value={input.display} variant="light" />
             </div>
-            <pre className="overflow-x-auto bg-slate-900 p-5 font-mono text-sm leading-relaxed text-slate-50">
+            <pre className="max-h-96 overflow-auto bg-slate-900 p-5 font-mono text-sm leading-relaxed whitespace-pre-wrap text-slate-50 [overflow-wrap:anywhere]">
               {input.display}
             </pre>
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-5 py-3">
@@ -146,6 +151,24 @@ export default async function ChallengePage({
                 </div>
               </div>
             </section>
+          ) : status.kind === "REVEALED" ? (
+            <section className="card border-violet-200 bg-violet-50/60 p-6">
+              <p className="font-semibold text-violet-800">
+                Walkthrough revealed
+              </p>
+              <p className="mt-1 text-sm text-violet-700">
+                You revealed it on {status.revealedAt.toLocaleString()}. This
+                challenge no longer takes answers, and the next one in{" "}
+                {row.theme.name} is unlocked. Try writing the program yourself
+                from the walkthrough.
+              </p>
+              <div className="mt-5 border-t border-violet-200 pt-5">
+                <h2 className="text-lg font-bold">Solution</h2>
+                <div className="mt-3">
+                  <Markdown>{definition.solution}</Markdown>
+                </div>
+              </div>
+            </section>
           ) : (
             <section className="card p-6">
               <h2 className="text-xs font-semibold tracking-[0.18em] text-slate-400 uppercase">
@@ -160,6 +183,41 @@ export default async function ChallengePage({
                   challengeVersionId={version.id}
                   attempts={progress?.attempts ?? 0}
                 />
+              </div>
+              <div className="mt-5 border-t border-slate-200 pt-4">
+                {(progress?.attempts ?? 0) >= REVEAL_AFTER_ATTEMPTS ? (
+                  <details>
+                    <summary className="cursor-pointer text-sm font-medium text-slate-600 hover:text-slate-900">
+                      Stuck? Reveal the walkthrough
+                    </summary>
+                    <p className="mt-2 text-sm text-slate-600">
+                      This ends the challenge without solving it: it will no
+                      longer take answers, and your teacher will see that you
+                      revealed it. The next challenge in {row.theme.name} will
+                      unlock.
+                    </p>
+                    <form action={revealAction} className="mt-3">
+                      <input
+                        type="hidden"
+                        name="challengeId"
+                        value={row.slug}
+                      />
+                      <input
+                        type="hidden"
+                        name="challengeVersionId"
+                        value={version.id}
+                      />
+                      <button className="btn-secondary">
+                        Reveal the walkthrough and move on
+                      </button>
+                    </form>
+                  </details>
+                ) : (
+                  <p className="text-xs text-slate-500">
+                    Stuck? After {REVEAL_AFTER_ATTEMPTS} attempts you can reveal
+                    the walkthrough and move on to the next challenge.
+                  </p>
+                )}
               </div>
             </section>
           )}

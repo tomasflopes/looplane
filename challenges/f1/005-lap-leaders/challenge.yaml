@@ -1,0 +1,12 @@
+id: f1-005
+version: 1
+theme: f1
+sequence: 5
+title: Lap Leaders
+subtitle: Read a timing sheet column by column
+difficulty: advanced
+publishedAt: 2026-12-01T00:00:00Z
+input:
+  type: integer-matrix
+output:
+  type: integer
