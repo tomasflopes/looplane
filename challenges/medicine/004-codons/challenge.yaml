@@ -1,0 +1,12 @@
+id: medicine-004
+version: 1
+theme: medicine
+sequence: 4
+title: Codon Count
+subtitle: Find the most common three-letter code in a gene
+difficulty: intermediate
+publishedAt: 2026-12-01T00:00:00Z
+input:
+  type: string
+output:
+  type: text

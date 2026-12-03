@@ -10,7 +10,7 @@ export type SubmissionRowView = {
   challengeTitle: string;
   themeName: string;
   difficulty: string;
-  status: "solved" | "attempted" | "not-started";
+  status: "solved" | "revealed" | "attempted" | "not-started";
   attempts: number;
   firstAttemptAt: string | null;
   lastAttemptAt: string | null;
@@ -33,12 +33,14 @@ type SortKey =
 
 const statusLabel: Record<SubmissionRowView["status"], string> = {
   solved: "Solved",
+  revealed: "Gave up",
   attempted: "Attempted",
   "not-started": "Not started",
 };
 
 const statusStyle: Record<SubmissionRowView["status"], string> = {
   solved: "bg-emerald-50 text-emerald-700",
+  revealed: "bg-violet-50 text-violet-700",
   attempted: "bg-amber-50 text-amber-700",
   "not-started": "bg-slate-100 text-slate-500",
 };

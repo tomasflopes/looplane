@@ -1,7 +1,7 @@
 import { findChallenge } from "@/lib/challenges/loader";
 import { currentVersion } from "@/lib/challenges/versions";
 import { database } from "@/lib/container";
-import { getChallengeStatus } from "@/lib/progress";
+import { getChallengeStatus, REVEAL_AFTER_ATTEMPTS } from "@/lib/progress";
 import { challengeRng } from "@/lib/rng";
 import { numericDirection, validateAnswer } from "@/lib/validation";
 import "server-only";
@@ -46,7 +46,9 @@ export async function submitAnswer(
             message:
               status.kind === "SOLVED"
                 ? "This challenge has already been solved."
-                : "This challenge is not available yet.",
+                : status.kind === "REVEALED"
+                  ? "You revealed the walkthrough for this challenge, so it no longer takes answers."
+                  : "This challenge is not available yet.",
           };
         const progress = await r.progress.find(studentId, challengeVersionId);
         const now = new Date();
@@ -126,5 +128,57 @@ export async function submitAnswer(
         ok: false,
         message: "Unable to process this submission. Please try again.",
       };
+    });
+}
+
+export type RevealResult = { ok: boolean; message: string };
+
+/**
+ * Give up on a challenge and show its walkthrough. Allowed only on an open,
+ * unsolved challenge after REVEAL_AFTER_ATTEMPTS wrong attempts, so it is a
+ * way out for a stuck student rather than a shortcut. The challenge then
+ * counts as finished for unlocking the next one, but never as solved.
+ */
+export async function revealSolution(
+  studentId: string,
+  challengeVersionId: string,
+): Promise<RevealResult> {
+  return database
+    .transaction(
+      async (r) => {
+        const status = await getChallengeStatus(
+          r,
+          studentId,
+          challengeVersionId,
+        );
+        if (status.kind === "REVEALED")
+          return { ok: true, message: "The walkthrough is already revealed." };
+        if (status.kind !== "AVAILABLE")
+          return {
+            ok: false,
+            message:
+              status.kind === "SOLVED"
+                ? "This challenge has already been solved."
+                : "This challenge is not available yet.",
+          };
+        const progress = await r.progress.find(studentId, challengeVersionId);
+        const attempts = progress?.attempts ?? 0;
+        if (!progress || attempts < REVEAL_AFTER_ATTEMPTS)
+          return {
+            ok: false,
+            message: `Make at least ${REVEAL_AFTER_ATTEMPTS} attempts before revealing the walkthrough.`,
+          };
+        await r.progress.markRevealed(
+          studentId,
+          challengeVersionId,
+          new Date(),
+        );
+        return { ok: true, message: "Walkthrough revealed." };
+      },
+      { serializeOn: `${studentId}:${challengeVersionId}` },
+    )
+    .catch((error) => {
+      console.error("Reveal failed", error);
+      return { ok: false, message: "Unable to reveal the walkthrough." };
     });
 }

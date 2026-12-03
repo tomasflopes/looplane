@@ -1,11 +1,11 @@
 id: f1-002
-version: 1
+version: 2
 theme: f1
 sequence: 2
 title: Championship Points
 subtitle: Add up the season points
 difficulty: beginner
-publishedAt: 2026-09-10T00:00:00Z
+publishedAt: 2026-12-01T00:00:00Z
 input:
   type: integer-list
 output:

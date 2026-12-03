@@ -1,0 +1,12 @@
+id: cars-002
+version: 1
+theme: cars
+sequence: 2
+title: Lucky Sevens
+subtitle: Search number plates for a digit
+difficulty: beginner
+publishedAt: 2026-12-01T00:00:00Z
+input:
+  type: string-list
+output:
+  type: integer

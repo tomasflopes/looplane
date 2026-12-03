@@ -1,0 +1,12 @@
+id: medicine-001
+version: 1
+theme: medicine
+sequence: 1
+title: Heart Rate Alarms
+subtitle: Flag readings outside the normal range
+difficulty: beginner
+publishedAt: 2026-12-01T00:00:00Z
+input:
+  type: integer-list
+output:
+  type: integer

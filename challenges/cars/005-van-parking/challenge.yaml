@@ -1,0 +1,12 @@
+id: cars-005
+version: 1
+theme: cars
+sequence: 5
+title: Room for a Van
+subtitle: Scan a parking garage for free runs of spaces
+difficulty: advanced
+publishedAt: 2026-12-01T00:00:00Z
+input:
+  type: integer-matrix
+output:
+  type: integer
