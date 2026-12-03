@@ -5,7 +5,17 @@ export type ChallengeStatus =
   | { kind: "LOCKED_NOT_PUBLISHED"; publishedAt: Date }
   | { kind: "LOCKED_PREVIOUS_CHALLENGE"; previousChallengeId: string }
   | { kind: "AVAILABLE" }
-  | { kind: "SOLVED"; solvedAt: Date };
+  | { kind: "SOLVED"; solvedAt: Date }
+  | { kind: "REVEALED"; revealedAt: Date };
+
+/** Wrong attempts a student needs before they can reveal the walkthrough. */
+export const REVEAL_AFTER_ATTEMPTS = 5;
+
+/** Whether the student can open the challenge page and fetch its input. */
+export const isOpen = (status?: ChallengeStatus) =>
+  status?.kind === "AVAILABLE" ||
+  status?.kind === "SOLVED" ||
+  status?.kind === "REVEALED";
 
 /**
  * Resolve the availability of a single challenge version for a student.
@@ -17,10 +27,14 @@ export type ChallengeStatus =
  * The rules, in order:
  *   1. A version published in the future is locked.
  *   2. A version already solved is solved.
- *   3. The first challenge of a theme is always available.
- *   4. Every later challenge requires the previous challenge of the same theme
- *      to be solved, in ANY of its versions. Otherwise publishing a v2 would
- *      re-lock everything after it for students who had already got past it.
+ *   3. A version whose walkthrough the student revealed is revealed. It stays
+ *      open to read, but takes no more answers.
+ *   4. The first challenge of a theme is always available.
+ *   5. Every later challenge requires the previous challenge of the same theme
+ *      to be finished (solved or revealed), in ANY of its versions. Otherwise
+ *      publishing a v2 would re-lock everything after it for students who had
+ *      already got past it. Revealing counts so that one challenge a student
+ *      cannot crack does not block the rest of the theme for good.
  */
 export async function getChallengeStatus(
   repositories: Repositories,
@@ -67,7 +81,7 @@ export async function getChallengeStatuses(
   const byKey = new Map(siblings.map((c) => [`${c.themeId}:${c.sequence}`, c]));
   const previousOf = (v: (typeof versions)[number]) =>
     byKey.get(`${v.challenge.themeId}:${v.challenge.sequence - 1}`);
-  const solvedPrevious = await repositories.progress.solvedChallengeIds(
+  const finishedPrevious = await repositories.progress.finishedChallengeIds(
     studentId,
     versions
       .map((v) => previousOf(v)?.id)
@@ -87,6 +101,13 @@ export async function getChallengeStatuses(
       statuses.set(version.id, { kind: "SOLVED", solvedAt: own.solvedAt });
       continue;
     }
+    if (own?.revealedAt) {
+      statuses.set(version.id, {
+        kind: "REVEALED",
+        revealedAt: own.revealedAt,
+      });
+      continue;
+    }
     if (version.challenge.sequence === 1) {
       statuses.set(version.id, { kind: "AVAILABLE" });
       continue;
@@ -96,7 +117,7 @@ export async function getChallengeStatuses(
     const previous = previousOf(version);
     statuses.set(
       version.id,
-      !previous || solvedPrevious.has(previous.id)
+      !previous || finishedPrevious.has(previous.id)
         ? { kind: "AVAILABLE" }
         : {
             kind: "LOCKED_PREVIOUS_CHALLENGE",

@@ -16,7 +16,7 @@ pnpm run challenges:sync
 pnpm run dev
 ```
 
-`db:seed` creates the four themes and the configured admin (`ADMIN_PASSWORD` must be at least 10 characters). `challenges:sync` validates and imports the three repository-owned demo challenge metadata records. Production deployment runs `pnpm run challenges:sync` before `pnpm run build` / `pnpm run start`.
+`db:seed` creates the four themes and the configured admin (`ADMIN_PASSWORD` must be at least 10 characters). `challenges:sync` validates and imports the 20 repository-owned challenges (5 per theme). Production deployment runs `pnpm run challenges:sync` before `pnpm run build` / `pnpm run start`.
 
 Useful commands: `pnpm run challenges:validate`, `pnpm test`, `pnpm run build`, and `pnpm run start`.
 
@@ -111,9 +111,9 @@ Administrators get an **Admin** link in the navigation and three screens under `
 
 - **Students** - add one student at a time; **Delete** erases a student and all of their submissions and progress (for data-removal requests). The invite code is generated and shown once with a copy button. The list shows each student's class, whether their invite has been redeemed, when they were last seen, and how much they have solved. **New code** issues a replacement if a code is lost.
 - **Classes** - create a class such as "Period 1" and move students in and out of it. Classes are optional and a student can belong to several.
-- **Submissions** - one row per student per challenge showing the status (solved, in progress, not started), the number of tries, and when they first tried, last tried and solved it. Every column sorts.
+- **Submissions** - one row per student per challenge showing the status (solved, gave up, in progress, not started), the number of tries, and when they first tried, last tried and solved it. Every column sorts.
 
-Students see the newest version of a challenge that is already published, so scheduling a v2 for next week hides nothing today. Unlocking the next challenge needs the previous one solved in _any_ version, so publishing a new version never re-locks students who had already got past it. A page left open across a republish is told to reload instead of recording an answer against the old version.
+Students see the newest version of a challenge that is already published, so scheduling a v2 for next week hides nothing today. Unlocking the next challenge needs the previous one finished in _any_ version, so publishing a new version never re-locks students who had already got past it. Finished means solved, or given up: after 5 wrong attempts a student can reveal the walkthrough, which closes that challenge without counting it as solved and unlocks the next one. A page left open across a republish is told to reload instead of recording an answer against the old version.
 
 Only the `ADMIN` role can reach these screens; anyone else is redirected to their dashboard.
 
@@ -149,7 +149,7 @@ Application code never touches a database driver. It depends on the repository i
 
 ## Coverage
 
-`pnpm test` covers seeded PRNG repetition/bounds/different seeds, all three demo generator→reference-solver integrations, exact output normalization, meaningful whitespace, strict numeric parsing, high/low behavior, and challenge authoring validation.
+`pnpm test` covers seeded PRNG repetition/bounds/different seeds, every challenge's worked example, input size (hundreds of values at least) and generator→reference-solver output across many seeds, the reveal-walkthrough unlock rule, exact output normalization, meaningful whitespace, strict numeric parsing, high/low behavior, and challenge authoring validation.
 
 The database integration tests need a disposable PostgreSQL database and are skipped without one:
 

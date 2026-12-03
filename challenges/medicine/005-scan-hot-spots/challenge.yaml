@@ -1,0 +1,12 @@
+id: medicine-005
+version: 1
+theme: medicine
+sequence: 5
+title: Scan Hot Spots
+subtitle: Compare every cell of a scan with its neighbours
+difficulty: advanced
+publishedAt: 2026-12-01T00:00:00Z
+input:
+  type: integer-matrix
+output:
+  type: integer

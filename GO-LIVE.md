@@ -5,9 +5,11 @@ person. Tick each box before real students sign in.
 
 ## Blockers (do before launch)
 
-- [ ] **Content.** 3 challenges exist (F1 x2, Mobility x1); _Cars_ and _Medicine_
-      are empty "coming soon" themes, and each theme dead-ends after its last
-      challenge. Decide the minimum viable catalogue and write it.
+- [x] **Content.** 20 challenges: 5 per theme (F1, Mobility, Cars, Medicine),
+      two beginner, two intermediate and an advanced matrix challenge to finish
+      each theme. Inputs have hundreds to thousands of values, so they need a
+      program. A stuck student can reveal the walkthrough after 5 wrong
+      attempts, which unlocks the next challenge without counting as solved.
 - [ ] **Hosting.** Either Vercel + Supabase (README, "Deploying on Vercel +
       Supabase"; HTTPS is automatic) or Docker with
       `docker compose --profile tls up -d --build`. Confirm sign-in sticks on
@@ -37,8 +39,6 @@ person. Tick each box before real students sign in.
   row, fine for a few classes, slow beyond a few hundred students.
 - Content-Security-Policy header (needs nonce support for Next inline scripts).
 - Error tracking (Sentry or similar); today errors only go to container logs.
-- Hints or a "give up and see the solution" path; today an unsolved challenge
-  blocks the rest of its theme forever.
 - Per-class views/exports for teachers.
 
 ## Known trade-offs

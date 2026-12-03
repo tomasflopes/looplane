@@ -1,0 +1,12 @@
+id: f1-004
+version: 1
+theme: f1
+sequence: 4
+title: The Fastest Stint
+subtitle: Find the quickest run of consecutive laps
+difficulty: intermediate
+publishedAt: 2026-12-01T00:00:00Z
+input:
+  type: integer-list
+output:
+  type: integer

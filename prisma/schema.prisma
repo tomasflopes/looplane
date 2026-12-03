@@ -96,6 +96,8 @@ model ChallengeProgress {
   firstAttemptAt DateTime?
   lastAttemptAt DateTime?
   solvedAt DateTime?
+  /// Set when the student gave up and revealed the walkthrough instead.
+  revealedAt DateTime?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   student User @relation(fields: [studentId], references: [id], onDelete: Cascade)

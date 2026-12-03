@@ -59,7 +59,7 @@ export type SubmissionRow = {
   firstAttemptAt: Date | null;
   lastAttemptAt: Date | null;
   solvedAt: Date | null;
-  status: "solved" | "attempted" | "not-started";
+  status: "solved" | "revealed" | "attempted" | "not-started";
 };
 
 /**
@@ -86,9 +86,11 @@ export async function listSubmissionRows(): Promise<SubmissionRow[]> {
       const progress = progressByVersion.get(version.id);
       const status: SubmissionRow["status"] = progress?.solvedAt
         ? "solved"
-        : progress && progress.attempts > 0
-          ? "attempted"
-          : "not-started";
+        : progress?.revealedAt
+          ? "revealed"
+          : progress && progress.attempts > 0
+            ? "attempted"
+            : "not-started";
       rows.push({
         studentId: student.id,
         studentName: student.name,
