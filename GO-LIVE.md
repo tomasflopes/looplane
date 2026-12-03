@@ -24,7 +24,8 @@ person. Tick each box before real students sign in.
       and get whatever consent your school or jurisdiction requires. The
       platform stores name, email, answers and timestamps; "Delete" on the
       students screen erases a student.
-- [ ] **Uptime monitor** on `GET /api/health`.
+- [ ] **Uptime monitor** on `GET /api/health`. Setup steps in
+      `docs/uptime-monitoring.md`.
 - [ ] **Run CI once** on GitHub (`.github/workflows/ci.yml`) and make it
       required for merging.
 

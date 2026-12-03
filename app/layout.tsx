@@ -101,7 +101,10 @@ export default async function Layout({
         <footer className="border-t border-slate-200/80 py-6">
           <p className="mx-auto max-w-5xl px-5 text-xs text-slate-400">
             Looplane - learn to program by solving short challenges. Never
-            compiles or runs your code.
+            compiles or runs your code.{" "}
+            <Link href="/privacy" className="underline">
+              Privacy notice
+            </Link>
           </p>
         </footer>
       </body>
