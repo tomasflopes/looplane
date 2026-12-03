@@ -1,0 +1,12 @@
+id: mobility-005
+version: 1
+theme: mobility
+sequence: 5
+title: The Busiest Block
+subtitle: Search a city grid for the busiest 2 × 2 area
+difficulty: advanced
+publishedAt: 2026-12-01T00:00:00Z
+input:
+  type: integer-matrix
+output:
+  type: integer

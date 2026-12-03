@@ -262,6 +262,25 @@ export function buildRepositories(c: Client): Repositories {
         });
         return new Set(rows.map((r) => r.challengeId));
       },
+      finishedChallengeIds: async (studentId, challengeIds) => {
+        if (!challengeIds.length) return new Set();
+        const rows = await c.challengeProgress.findMany({
+          where: {
+            studentId,
+            challengeId: { in: challengeIds },
+            OR: [{ solvedAt: { not: null } }, { revealedAt: { not: null } }],
+          },
+          select: { challengeId: true },
+        });
+        return new Set(rows.map((r) => r.challengeId));
+      },
+      markRevealed: (studentId, challengeVersionId, now) =>
+        c.challengeProgress.update({
+          where: {
+            studentId_challengeVersionId: { studentId, challengeVersionId },
+          },
+          data: { revealedAt: now },
+        }),
       // Callers hold a per-student lock (see Database.transaction), so the
       // read-then-write below cannot interleave with another attempt.
       recordAttempt: async (input) => {

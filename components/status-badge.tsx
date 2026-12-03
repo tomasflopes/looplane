@@ -10,6 +10,12 @@ export function StatusBadge({ status }: { status?: ChallengeStatus }) {
         Solved
       </span>
     );
+  if (status.kind === "REVEALED")
+    return (
+      <span className="badge bg-violet-50 text-violet-700">
+        Walkthrough seen
+      </span>
+    );
   if (status.kind === "AVAILABLE")
     return <span className="badge bg-brand-50 text-brand-700">Available</span>;
   if (status.kind === "LOCKED_NOT_PUBLISHED")

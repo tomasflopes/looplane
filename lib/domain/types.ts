@@ -67,6 +67,7 @@ export interface Progress {
   firstAttemptAt: Date | null;
   lastAttemptAt: Date | null;
   solvedAt: Date | null;
+  revealedAt: Date | null;
 }
 
 export interface Submission {

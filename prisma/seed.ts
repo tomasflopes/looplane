@@ -15,11 +15,15 @@ async function main() {
       name: "Mobility",
       description: "Everyday transport, numbers, and patterns.",
     },
-    { slug: "cars", name: "Cars", description: "Challenges coming soon." },
+    {
+      slug: "cars",
+      name: "Cars",
+      description: "Speed cameras, road trips and parking garages.",
+    },
     {
       slug: "medicine",
       name: "Medicine",
-      description: "Challenges coming soon.",
+      description: "Patient monitors, blood types, DNA and scans.",
     },
   ];
   for (const theme of themes) await database.themes.upsert(theme);

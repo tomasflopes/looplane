@@ -1,8 +1,8 @@
 # Bus Stops
 
-At each stop, passengers board a city bus. Add the passenger counts from all stops.
+A city bus runs all day. At every stop, some passengers board. Add the passenger counts from all stops to find how many people boarded in total.
 
-The input shows the number of stops followed by one count per stop. Submit the total number of passengers.
+The first line of your input is how many stops follow. The second line has one count per stop, separated by spaces. Submit the total number of passengers.
 
 Example input:
 
@@ -11,4 +11,6 @@ Example input:
 3 7 2 5
 ```
 
-The first line is how many stops follow. The answer is `17`.
+The answer is `17`.
+
+Your real input has between 500 and 900 stops, so write a program to read it.

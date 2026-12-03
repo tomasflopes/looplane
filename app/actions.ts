@@ -12,7 +12,7 @@ import {
 } from "@/lib/auth";
 import { database } from "@/lib/container";
 import { AuthError, setUserPassword } from "@/lib/credentials";
-import { submitAnswer } from "@/lib/submissions";
+import { revealSolution, submitAnswer } from "@/lib/submissions";
 
 /**
  * `redirect()` works by throwing a NEXT_REDIRECT error that the framework
@@ -96,6 +96,20 @@ export async function submitAction(_: unknown, form: FormData) {
           : "Unable to process this submission. Please try again.",
     };
   }
+}
+export async function revealAction(form: FormData) {
+  const user = await requireUser();
+  const challengeId = z.string().min(1).max(200).parse(form.get("challengeId"));
+  const challengeVersionId = z
+    .string()
+    .min(1)
+    .max(200)
+    .parse(form.get("challengeVersionId"));
+  await revealSolution(user.id, challengeVersionId);
+  revalidatePath("/dashboard");
+  revalidatePath("/themes");
+  revalidatePath("/progress");
+  redirect(`/challenges/${encodeURIComponent(challengeId)}`);
 }
 export async function updateInterests(form: FormData) {
   const user = await requireUser();

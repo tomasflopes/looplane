@@ -1,0 +1,12 @@
+id: cars-003
+version: 1
+theme: cars
+sequence: 3
+title: Fuel Stops
+subtitle: Plan a road trip with as few stops as possible
+difficulty: intermediate
+publishedAt: 2026-12-01T00:00:00Z
+input:
+  type: integer-list
+output:
+  type: integer

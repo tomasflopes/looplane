@@ -5,7 +5,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { requireUser } from "@/lib/auth";
 import { currentVersion } from "@/lib/challenges/versions";
 import { database } from "@/lib/container";
-import { getChallengeStatuses } from "@/lib/progress";
+import { getChallengeStatuses, isOpen } from "@/lib/progress";
 
 export default async function ThemePage({
   params,
@@ -65,8 +65,7 @@ export default async function ThemePage({
             const v = currentVersion(c.versions);
             if (!v) return null;
             const status = statuses.get(v.id);
-            const locked =
-              status?.kind !== "AVAILABLE" && status?.kind !== "SOLVED";
+            const locked = !isOpen(status);
             return (
               <li key={c.id}>
                 <Link

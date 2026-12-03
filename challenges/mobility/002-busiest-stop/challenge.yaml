@@ -1,0 +1,12 @@
+id: mobility-002
+version: 1
+theme: mobility
+sequence: 2
+title: The Busiest Stop
+subtitle: Find where the most people got on
+difficulty: beginner
+publishedAt: 2026-12-01T00:00:00Z
+input:
+  type: integer-list
+output:
+  type: integer

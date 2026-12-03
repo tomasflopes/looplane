@@ -1,0 +1,12 @@
+id: cars-001
+version: 1
+theme: cars
+sequence: 1
+title: Speed Check
+subtitle: Count the cars over the limit
+difficulty: beginner
+publishedAt: 2026-12-01T00:00:00Z
+input:
+  type: integer-list
+output:
+  type: integer

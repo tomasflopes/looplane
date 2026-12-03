@@ -1,0 +1,12 @@
+id: mobility-004
+version: 1
+theme: mobility
+sequence: 4
+title: Green Wave
+subtitle: Find the longest stretch of green lights
+difficulty: intermediate
+publishedAt: 2026-12-01T00:00:00Z
+input:
+  type: string
+output:
+  type: integer
