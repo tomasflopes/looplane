@@ -1,0 +1,12 @@
+id: cyber-005
+version: 1
+theme: cyber
+sequence: 5
+title: The Corrupted Cell
+subtitle: Use row and column checksums to find a damaged value
+difficulty: advanced
+publishedAt: 2026-12-03T00:00:00Z
+input:
+  type: integer-matrix
+output:
+  type: text

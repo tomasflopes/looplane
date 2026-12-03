@@ -1,0 +1,12 @@
+id: cyber-002
+version: 1
+theme: cyber
+sequence: 2
+title: Caesar Cipher
+subtitle: Decode a message by shifting every letter back
+difficulty: beginner
+publishedAt: 2026-12-03T00:00:00Z
+input:
+  type: string
+output:
+  type: text

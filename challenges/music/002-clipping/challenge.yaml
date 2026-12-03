@@ -1,0 +1,12 @@
+id: music-002
+version: 1
+theme: music
+sequence: 2
+title: Clipping
+subtitle: Find audio samples that are too loud to store
+difficulty: beginner
+publishedAt: 2026-12-03T00:00:00Z
+input:
+  type: integer-list
+output:
+  type: integer

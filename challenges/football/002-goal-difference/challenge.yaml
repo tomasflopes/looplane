@@ -1,0 +1,12 @@
+id: football-002
+version: 1
+theme: football
+sequence: 2
+title: Goal Difference
+subtitle: Add up goals scored and conceded
+difficulty: beginner
+publishedAt: 2026-12-03T00:00:00Z
+input:
+  type: string-list
+output:
+  type: integer

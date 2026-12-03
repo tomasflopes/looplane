@@ -1,0 +1,12 @@
+id: music-003
+version: 1
+theme: music
+sequence: 3
+title: Transpose
+subtitle: Move a melody up by a number of semitones
+difficulty: intermediate
+publishedAt: 2026-12-03T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

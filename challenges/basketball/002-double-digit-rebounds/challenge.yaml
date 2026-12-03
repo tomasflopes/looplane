@@ -1,0 +1,12 @@
+id: basketball-002
+version: 1
+theme: basketball
+sequence: 2
+title: Double-Digit Rebounds
+subtitle: Count the games with ten or more rebounds
+difficulty: beginner
+publishedAt: 2026-12-03T00:00:00Z
+input:
+  type: integer-list
+output:
+  type: integer
