@@ -83,6 +83,116 @@ const examples: Record<string, { value: unknown; answer: string }> = {
     ],
     answer: "3",
   },
+  "cyber-001": {
+    value: [200, 401, 404, 403, 200, 500, 401, 302],
+    answer: "3",
+  },
+  "cyber-002": {
+    value: { shift: 3, cipher: "KHOOR ZRUOG" },
+    answer: "HELLO WORLD",
+  },
+  "cyber-003": {
+    value: [
+      "ana FAIL",
+      "rui FAIL",
+      "ana FAIL",
+      "rui OK",
+      "ana FAIL",
+      "rui FAIL",
+      "rui FAIL",
+    ],
+    answer: "1",
+  },
+  "cyber-004": {
+    value: ["Tr0ub4dor&3x", "password123", "Sh0rt!A", "C0rrect#Horse"],
+    answer: "2",
+  },
+  "cyber-005": {
+    value: {
+      data: [
+        [10, 20, 30],
+        [40, 55, 60],
+      ],
+      rowSums: [60, 150],
+      colSums: [50, 70, 90],
+    },
+    answer: "2 2",
+  },
+  "ai-001": { value: { predicted: "SHHSH", actual: "SHSSH" }, answer: "4" },
+  "ai-002": { value: [900, 750, 640, 655, 640, 700], answer: "3" },
+  "ai-003": {
+    value: { patience: 2, losses: [900, 800, 820, 790, 795, 800, 780] },
+    answer: "6",
+  },
+  "ai-004": { value: "the cat saw the dog and the cat ran", answer: "4" },
+  "ai-005": {
+    value: {
+      kernel: [
+        [1, 0, 1],
+        [0, 2, 0],
+        [1, 0, 1],
+      ],
+      image: [
+        [1, 2, 3, 4],
+        [5, 6, 7, 8],
+        [9, 8, 7, 6],
+      ],
+    },
+    answer: "34",
+  },
+  "basketball-001": { value: ["X", "2", "3", "1", "X", "2"], answer: "8" },
+  "basketball-002": { value: [12, 9, 10, 3, 15], answer: "3" },
+  "basketball-003": { value: ["H 2", "H 3", "A 2", "A 3", "A 3"], answer: "5" },
+  "basketball-004": { value: ["H 2", "H 3", "A 2", "A 3", "A 3"], answer: "8" },
+  "basketball-005": {
+    value: [
+      [10, 20, 5, 8],
+      [12, 3, 30, 9],
+      [7, 9, 1, 22],
+    ],
+    answer: "2 4",
+  },
+  "football-001": { value: "WWDLW", answer: "10" },
+  "football-002": { value: ["2-1", "0-3", "1-1", "4-0"], answer: "2" },
+  "football-003": { value: "WDLWWDWLD", answer: "4" },
+  "football-004": {
+    value: [
+      "Porto 2-1 Braga",
+      "Lisboa 1-1 Porto",
+      "Braga 3-0 Lisboa",
+      "Lisboa 2-0 Braga",
+    ],
+    answer: "Porto",
+  },
+  "football-005": {
+    value: [
+      [0, 2, 1],
+      [1, 0, 3],
+      [1, 0, 0],
+    ],
+    answer: "1",
+  },
+  "music-001": { value: [200, 185, 3600], answer: "1:06:25" },
+  "music-002": {
+    value: [100, 32767, 32768, -32768, -32769, -40000],
+    answer: "3",
+  },
+  "music-003": {
+    value: { shift: 2, melody: ["C", "E", "G", "A#", "B"] },
+    answer: "D F# A C C#",
+  },
+  "music-004": {
+    value: { window: 3, plays: [1, 2, 1, 3, 4, 2, 4] },
+    answer: "2",
+  },
+  "music-005": {
+    value: [
+      [1, 1, 0, 1, 1, 1],
+      [0, 1, 1, 1, 0, 0],
+      [1, 0, 0, 1, 0, 1],
+    ],
+    answer: "6 4",
+  },
 };
 
 describe("challenge catalogue", () => {
@@ -95,10 +205,15 @@ describe("challenge catalogue", () => {
         d,
       ]);
     expect([...byTheme.keys()].sort()).toEqual([
+      "ai",
+      "basketball",
       "cars",
+      "cyber",
       "f1",
+      "football",
       "medicine",
       "mobility",
+      "music",
     ]);
     for (const list of byTheme.values()) {
       expect(list).toHaveLength(5);
@@ -143,7 +258,7 @@ describe("challenge catalogue", () => {
         const answer = d.solve(input.value);
         if (d.metadata.output.type === "integer")
           expect(answer, d.metadata.id).toMatch(/^-?\d+$/);
-        else expect(answer, d.metadata.id).toMatch(/^\S+$/);
+        else expect(answer, d.metadata.id).toMatch(/^\S+( \S+)*$/);
       }
   });
 });

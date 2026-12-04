@@ -1,0 +1,12 @@
+id: football-005
+version: 1
+theme: football
+sequence: 5
+title: Head to Head
+subtitle: Read a goals matrix from both sides to rank the teams
+difficulty: advanced
+publishedAt: 2026-12-03T00:00:00Z
+input:
+  type: integer-matrix
+output:
+  type: integer
