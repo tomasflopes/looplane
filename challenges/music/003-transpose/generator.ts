@@ -1,14 +1,28 @@
 import type { DeterministicRng } from "@/lib/rng";
 
-const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+const NAMES = [
+  ["C"],
+  ["C#", "Db"],
+  ["D"],
+  ["D#", "Eb"],
+  ["E"],
+  ["F"],
+  ["F#", "Gb"],
+  ["G"],
+  ["G#", "Ab"],
+  ["A"],
+  ["A#", "Bb"],
+  ["B"],
+];
 
 export function generate(rng: DeterministicRng) {
-  const shift = rng.nextInt(1, 11);
-  const melody = Array.from({ length: rng.nextInt(300, 400) }, () =>
-    rng.pick(NOTES),
+  let shift = rng.nextInt(-15, 15);
+  if (shift === 0) shift = 5;
+  const notes = Array.from({ length: rng.nextInt(300, 450) }, () =>
+    rng.pick(rng.pick(NAMES)),
   );
   return {
-    value: { shift, melody },
-    display: `${shift}\n${melody.length}\n${melody.join(" ")}`,
+    value: { shift, notes: notes.join(" ") },
+    display: `${shift}\n${notes.join(" ")}`,
   };
 }

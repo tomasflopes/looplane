@@ -1,0 +1,12 @@
+id: mobility-003
+version: 2
+theme: mobility
+sequence: 3
+title: Waiting Time
+subtitle: Match passengers to buses by the clock
+difficulty: intermediate
+publishedAt: 2026-12-04T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

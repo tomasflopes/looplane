@@ -1,11 +1,11 @@
 id: cars-003
-version: 1
+version: 2
 theme: cars
 sequence: 3
 title: Fuel Stops
-subtitle: Plan a road trip with as few stops as possible
+subtitle: Plan a road trip from an unsorted list of stations
 difficulty: intermediate
-publishedAt: 2026-12-01T00:00:00Z
+publishedAt: 2026-12-04T00:00:00Z
 input:
   type: integer-list
 output:

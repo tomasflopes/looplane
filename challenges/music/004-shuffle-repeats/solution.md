@@ -1,22 +1,24 @@
-# Remembering when, not just whether
+# Remember where each song was last played
 
-For each play you need to know **when** that song last played. A `Map` from song ID to the position of its last play answers that instantly. The gap between the two positions tells you whether it was too soon.
+Song numbers are small, so an array of size `S + 1` can store, for each song, the position where it was **last played** (or -1 if never).
+
+- A play is a repeat if its song has a last position.
+- For the fresh stretch, keep a window that ends at the current play and starts at `start`. If the current song was last played **inside** the window, the window must start just after that play.
 
 ```java
 Scanner in = new Scanner(System.in);
-int k = in.nextInt();
-int n = in.nextInt();
-Map<Integer, Integer> lastSeen = new HashMap<>();
-int repeats = 0;
+int S = in.nextInt(), n = in.nextInt();
+int[] last = new int[S + 1];
+Arrays.fill(last, -1);
+int repeats = 0, longest = 0, start = 0;
 for (int i = 0; i < n; i++) {
   int song = in.nextInt();
-  Integer last = lastSeen.get(song);
-  if (last != null && i - last <= k) {
-    repeats++;
-  }
-  lastSeen.put(song, i);
+  if (last[song] >= 0) repeats++;
+  if (last[song] >= start) start = last[song] + 1;
+  last[song] = i;
+  longest = Math.max(longest, i - start + 1);
 }
-System.out.println(repeats);
+System.out.println(repeats + " " + longest);
 ```
 
-Updating `lastSeen` on every play, repeat or not, keeps the gap measured from the **most recent** play. Looking back over the last `K` plays each time would also work, but it takes **O(n × K)** instead of **O(n)**.
+The check `last[song] >= start` matters. A song last played **before** the window started is not a repeat inside it, so moving `start` back to it would shrink the window by mistake. Checking every pair of plays would be **O(n²)**. This is one pass, **O(n)**.

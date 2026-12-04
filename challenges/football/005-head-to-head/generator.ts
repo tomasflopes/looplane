@@ -7,7 +7,7 @@ export function generate(rng: DeterministicRng) {
     Array.from({ length: teams }, (_, j) =>
       i === j
         ? 0
-        : Math.min(6, rng.nextInt(0, 3) + rng.nextInt(0, strength[i])),
+        : Math.min(6, rng.nextInt(0, 2) + rng.nextInt(0, strength[i])),
     ),
   );
   return {

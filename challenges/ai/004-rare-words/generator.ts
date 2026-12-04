@@ -17,7 +17,12 @@ export function generate(rng: DeterministicRng) {
   // A few words are very common and most are rare, as in real text.
   const words = Array.from({ length: rng.nextInt(600, 900) }, () => {
     const u = rng.nextFloat();
-    return vocabulary[Math.floor(vocabulary.length * u * u)];
+    let word = vocabulary[Math.floor(vocabulary.length * u * u)];
+    if (rng.boolean(0.04)) word = word.toUpperCase();
+    else if (rng.boolean(0.15)) word = word[0].toUpperCase() + word.slice(1);
+    if (rng.boolean(0.03)) word = `"${word}"`;
+    if (rng.boolean(0.12)) word += rng.pick([",", ".", "!", "?", ";", ":"]);
+    return word;
   });
   const text = words.join(" ");
   return { value: text, display: text };

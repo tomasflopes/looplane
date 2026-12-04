@@ -1,0 +1,12 @@
+id: basketball-004
+version: 2
+theme: basketball
+sequence: 4
+title: Plus-Minus
+subtitle: Track who is on the court to score each player's impact
+difficulty: intermediate
+publishedAt: 2026-12-04T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

@@ -1,12 +1,12 @@
 id: f1-002
-version: 2
+version: 3
 theme: f1
 sequence: 2
 title: Championship Points
-subtitle: Add up the season points
+subtitle: Score a career with retirements and fastest laps
 difficulty: beginner
-publishedAt: 2026-12-01T00:00:00Z
+publishedAt: 2026-12-04T00:00:00Z
 input:
-  type: integer-list
+  type: string-list
 output:
   type: integer

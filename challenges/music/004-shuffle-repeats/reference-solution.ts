@@ -1,11 +1,14 @@
 export function solve(value: unknown) {
-  const { window, plays } = value as { window: number; plays: number[] };
-  const lastSeen = new Map<number, number>();
+  const { library, plays } = value as { library: number; plays: number[] };
+  const last = Array<number>(library + 1).fill(-1);
   let repeats = 0;
+  let longest = 0;
+  let start = 0;
   plays.forEach((song, i) => {
-    const last = lastSeen.get(song);
-    if (last !== undefined && i - last <= window) repeats++;
-    lastSeen.set(song, i);
+    if (last[song] >= 0) repeats++;
+    if (last[song] >= start) start = last[song] + 1;
+    last[song] = i;
+    longest = Math.max(longest, i - start + 1);
   });
-  return String(repeats);
+  return `${repeats} ${longest}`;
 }

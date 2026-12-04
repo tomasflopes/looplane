@@ -1,20 +1,24 @@
-# The position of the minimum
+# One pass with a two-level comparison
 
-Keep the best loss and the epoch where it happened. Only replace them when you find something **strictly** lower, so a later tie never wins.
+Keep the best epoch seen so far, together with its two losses. A new epoch replaces it only if it is **strictly** better: a lower validation loss, or the same validation loss with a lower training loss. Because a full tie never replaces the current best, the earliest epoch wins rule 3 for free.
+
+Comparing decimals with `==` can go wrong because of rounding, so turn each loss into a whole number of thousandths first.
 
 ```java
 Scanner in = new Scanner(System.in);
 int n = in.nextInt();
-int bestEpoch = 1;
-int bestLoss = Integer.MAX_VALUE;
-for (int epoch = 1; epoch <= n; epoch++) {
-  int loss = in.nextInt();
-  if (loss < bestLoss) {
-    bestLoss = loss;
-    bestEpoch = epoch;
+int best = 0;
+long bestVal = Long.MAX_VALUE, bestTrain = Long.MAX_VALUE;
+for (int i = 1; i <= n; i++) {
+  long train = Math.round(in.nextDouble() * 1000);
+  long val = Math.round(in.nextDouble() * 1000);
+  if (val < bestVal || (val == bestVal && train < bestTrain)) {
+    best = i;
+    bestVal = val;
+    bestTrain = train;
   }
 }
-System.out.println(bestEpoch);
+System.out.println(best);
 ```
 
-Storing losses as whole numbers (thousandths) instead of decimals avoids rounding surprises when comparing them. **O(n)** time, **O(1)** extra space.
+A common mistake is using `<=`, which keeps the **last** of the tied epochs instead of the first. **O(n)** time.

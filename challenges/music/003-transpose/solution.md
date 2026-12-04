@@ -1,20 +1,25 @@
-# Turning names into positions
+# Notes as numbers from 0 to 11
 
-Note names are hard to do arithmetic with, but their **positions** in the list are easy. Look up each note's index, add `K`, wrap with `% 12`, and look the name back up.
+Turn each note into a number: `C` is 0, `C#` is 1, and so on up to `B` at 11. The letter gives the starting number, and a `#` or `b` after it adds or takes away 1. After adding `K`, wrap the result back into 0 to 11, then look the name up in an array of sharp names.
+
+Java's `%` keeps the sign of the left side, so `-3 % 12` is `-3`. Adding 12 and taking `%` again makes it positive. Use `Math.floorMod` for the same result in one call.
 
 ```java
-String[] notes = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
-List<String> names = Arrays.asList(notes);
+String[] sharps = {"C","C#","D","D#","E","F","F#","G","G#","A","A#","B"};
+int[] letters = {0, 2, 4, 5, 7, 9, 11}; // C D E F G A B
 
 Scanner in = new Scanner(System.in);
-int k = in.nextInt();
-int n = in.nextInt();
-StringJoiner out = new StringJoiner(" ");
-for (int i = 0; i < n; i++) {
-  int position = names.indexOf(in.next());
-  out.add(notes[(position + k) % 12]);
+int k = Integer.parseInt(in.nextLine().trim());
+String[] notes = in.nextLine().trim().split(" ");
+StringBuilder out = new StringBuilder();
+for (String note : notes) {
+  int pitch = letters["CDEFGAB".indexOf(note.charAt(0))];
+  if (note.length() > 1 && note.charAt(1) == '#') pitch++;
+  if (note.length() > 1 && note.charAt(1) == 'b') pitch--;
+  if (out.length() > 0) out.append(' ');
+  out.append(sharps[Math.floorMod(pitch + k, 12)]);
 }
 System.out.println(out);
 ```
 
-`StringJoiner` puts exactly one space **between** the notes, with none at the end. A trailing space would make the answer wrong. `indexOf` searches 12 names each time, which is fine here. A `Map<String, Integer>` would make each lookup instant. **O(n)** time.
+`Cb` and `E#` never appear, but the code would handle them too: `Cb` gives -1, which wraps to `B`. **O(n)** time.

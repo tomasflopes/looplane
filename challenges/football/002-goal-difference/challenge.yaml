@@ -1,12 +1,12 @@
 id: football-002
-version: 1
+version: 2
 theme: football
 sequence: 2
 title: Goal Difference
-subtitle: Add up goals scored and conceded
+subtitle: Read scores from both sides of the pitch
 difficulty: beginner
-publishedAt: 2026-12-03T00:00:00Z
+publishedAt: 2026-12-04T00:00:00Z
 input:
   type: string-list
 output:
-  type: integer
+  type: text

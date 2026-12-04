@@ -1,12 +1,12 @@
 id: football-005
-version: 1
+version: 2
 theme: football
 sequence: 5
 title: Head to Head
-subtitle: Read a goals matrix from both sides to rank the teams
+subtitle: Find the champion of a round-robin from a score grid
 difficulty: advanced
-publishedAt: 2026-12-03T00:00:00Z
+publishedAt: 2026-12-04T00:00:00Z
 input:
   type: integer-matrix
 output:
-  type: integer
+  type: text

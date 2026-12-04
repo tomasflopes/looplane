@@ -1,12 +1,12 @@
 id: music-004
-version: 1
+version: 2
 theme: music
 sequence: 4
-title: Unfair Shuffle
-subtitle: Catch songs that come back too soon
+title: Shuffle Repeats
+subtitle: Measure how well a shuffle avoids repeats
 difficulty: intermediate
-publishedAt: 2026-12-03T00:00:00Z
+publishedAt: 2026-12-04T00:00:00Z
 input:
   type: integer-list
 output:
-  type: integer
+  type: text

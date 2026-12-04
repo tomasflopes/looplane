@@ -1,0 +1,12 @@
+id: cyber-005
+version: 2
+theme: cyber
+sequence: 5
+title: Repair the Byte
+subtitle: Use hexadecimal checksums to find and fix a damaged value
+difficulty: advanced
+publishedAt: 2026-12-04T00:00:00Z
+input:
+  type: integer-matrix
+output:
+  type: text

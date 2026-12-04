@@ -1,28 +1,26 @@
-# A rule with state
+# A counter that only an improvement resets
 
-You need two pieces of state: the best loss so far and how many epochs you have waited without improving. Stop the moment the counter reaches the patience.
+Turn every loss into whole thousandths so the comparison with `D` is exact. Then follow the rules one epoch at a time and stop as soon as the counter reaches `P`.
 
 ```java
 Scanner in = new Scanner(System.in);
 int patience = in.nextInt();
+long delta = Math.round(in.nextDouble() * 1000);
 int n = in.nextInt();
-int best = Integer.MAX_VALUE;
-int wait = 0;
-int stopEpoch = n;
-for (int epoch = 1; epoch <= n; epoch++) {
-  int loss = in.nextInt();
-  if (loss < best) {
+long best = Math.round(in.nextDouble() * 1000);
+int bestEpoch = 1, wait = 0, stop = n;
+for (int i = 2; i <= n; i++) {
+  long loss = Math.round(in.nextDouble() * 1000);
+  if (best - loss > delta) {
     best = loss;
+    bestEpoch = i;
     wait = 0;
-  } else {
-    wait++;
-    if (wait == patience) {
-      stopEpoch = epoch;
-      break;
-    }
+  } else if (++wait == patience) {
+    stop = i;
+    break;
   }
 }
-System.out.println(stopEpoch);
+System.out.println(stop + " " + bestEpoch);
 ```
 
-Starting `stopEpoch` at `n` covers the case where training never stops early. The `break` leaves the loop as soon as the rule fires: the rest of the input is never needed. **O(n)** time.
+The trap is updating `best` whenever the loss is lower. The best loss only moves on a real improvement, which is bigger than `D`. **O(n)** time.
