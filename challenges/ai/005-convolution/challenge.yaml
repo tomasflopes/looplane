@@ -1,0 +1,12 @@
+id: ai-005
+version: 1
+theme: ai
+sequence: 5
+title: Image Convolution
+subtitle: Slide a 3 × 3 filter across an image
+difficulty: advanced
+publishedAt: 2026-12-03T00:00:00Z
+input:
+  type: integer-matrix
+output:
+  type: integer

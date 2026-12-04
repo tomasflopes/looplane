@@ -1,0 +1,12 @@
+id: basketball-005
+version: 1
+theme: basketball
+sequence: 5
+title: Box Score
+subtitle: Total a season grid by player and by game
+difficulty: advanced
+publishedAt: 2026-12-03T00:00:00Z
+input:
+  type: integer-matrix
+output:
+  type: text

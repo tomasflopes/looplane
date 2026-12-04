@@ -1,0 +1,12 @@
+id: basketball-001
+version: 1
+theme: basketball
+sequence: 1
+title: Shot Chart
+subtitle: Add up the points from every shot
+difficulty: beginner
+publishedAt: 2026-12-03T00:00:00Z
+input:
+  type: string-list
+output:
+  type: integer

@@ -25,6 +25,31 @@ async function main() {
       name: "Medicine",
       description: "Patient monitors, blood types, DNA and scans.",
     },
+    {
+      slug: "cyber",
+      name: "Cyber Security",
+      description: "Server logs, ciphers, passwords and checksums.",
+    },
+    {
+      slug: "ai",
+      name: "AI",
+      description: "Model scores, training curves, word counts and filters.",
+    },
+    {
+      slug: "basketball",
+      name: "Basketball",
+      description: "Shot charts, scoring runs and box scores.",
+    },
+    {
+      slug: "football",
+      name: "Football",
+      description: "Results, league tables and head-to-head records.",
+    },
+    {
+      slug: "music",
+      name: "Music",
+      description: "Playlists, audio samples, melodies and piano rolls.",
+    },
   ];
   for (const theme of themes) await database.themes.upsert(theme);
   const { ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
