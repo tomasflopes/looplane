@@ -1,9 +1,12 @@
 export function solve(value: unknown) {
-  let current = 0;
-  let longest = 0;
-  for (const light of value as string) {
-    current = light === "G" ? current + 1 : 0;
-    longest = Math.max(longest, current);
+  const { length, lights } = value as { length: number; lights: number[][] };
+  let time = 0;
+  let at = 0;
+  for (const [position, green, red, offset] of lights) {
+    time += position - at;
+    at = position;
+    const phase = (time + offset) % (green + red);
+    if (phase >= green) time += green + red - phase;
   }
-  return String(longest);
+  return String(time + length - at);
 }

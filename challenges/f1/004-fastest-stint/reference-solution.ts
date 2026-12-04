@@ -1,11 +1,22 @@
 export function solve(value: unknown) {
-  const { stint, laps } = value as { stint: number; laps: number[] };
+  const { stint, laps } = value as { stint: number; laps: string[] };
+  let best = Infinity;
   let window = 0;
-  for (let i = 0; i < stint; i++) window += laps[i];
-  let best = window;
-  for (let i = stint; i < laps.length; i++) {
-    window += laps[i] - laps[i - stint];
-    best = Math.min(best, window);
+  let length = 0;
+  const times: number[] = [];
+  for (const lap of laps) {
+    if (lap === "P") {
+      window = 0;
+      length = 0;
+      times.length = 0;
+      continue;
+    }
+    const time = Number(lap);
+    times.push(time);
+    window += time;
+    length++;
+    if (length > stint) window -= times[times.length - 1 - stint];
+    if (length >= stint) best = Math.min(best, window);
   }
   return String(best);
 }

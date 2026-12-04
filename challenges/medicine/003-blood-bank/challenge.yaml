@@ -1,0 +1,12 @@
+id: medicine-003
+version: 2
+theme: medicine
+sequence: 3
+title: Blood Bank
+subtitle: Serve patients from a limited blood supply
+difficulty: intermediate
+publishedAt: 2026-12-04T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

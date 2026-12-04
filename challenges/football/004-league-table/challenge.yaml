@@ -1,11 +1,11 @@
 id: football-004
-version: 1
+version: 2
 theme: football
 sequence: 4
 title: League Table
-subtitle: Build a table from match results and find the champion
+subtitle: Build a full table with tie-breaks
 difficulty: intermediate
-publishedAt: 2026-12-03T00:00:00Z
+publishedAt: 2026-12-04T00:00:00Z
 input:
   type: string-list
 output:

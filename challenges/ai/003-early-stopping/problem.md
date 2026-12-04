@@ -1,21 +1,30 @@
 # Early Stopping
 
-Training a model for too long wastes time and can make it worse. A common rule, called **early stopping**, ends training once the model stops improving. It uses a number called the **patience**, `P`:
+Training a model for too long makes it memorise its data instead of learning from it. **Early stopping** watches the validation loss after each epoch and stops training once it stops improving.
 
-- Keep track of the **best** (lowest) validation loss so far.
-- After each epoch, if its loss is **strictly lower** than the best, it becomes the new best and the waiting counter goes back to 0.
-- Otherwise, the waiting counter goes up by 1. When it reaches `P`, training **stops** after this epoch.
+It has two settings: the **patience** `P` and the **minimum improvement** `D`.
 
-On which epoch does training stop? Epochs are numbered from **1**. If the counter never reaches `P`, training runs to the end, so submit the last epoch number.
+- The **best loss** starts as the loss of epoch 1.
+- An epoch **improves** only if its loss is lower than the best loss by **more than** `D`. Then it becomes the new best loss.
+- An epoch that does not improve adds 1 to a counter. An improving epoch resets the counter to 0.
+- Training **stops** at the epoch where the counter reaches `P`. If that never happens, training runs to the last epoch.
 
-Your input has three lines: the patience `P`, the number of epochs, and the validation loss of every epoch (multiplied by 1000).
+Watch out: an epoch can be a little lower than the best loss without improving. It still adds 1 to the counter, and it does **not** become the best loss.
+
+Your input starts with `P` and `D`, then the number of epochs, then the validation losses in order. Submit two numbers: the epoch where training stopped, and the epoch with the best loss at that moment. Epochs are numbered from 1.
 
 Example input:
 
 ```text
-2
+2 0.010
 7
-900 800 820 790 795 800 780
+0.900 0.850 0.845 0.830 0.835 0.825 0.821
 ```
 
-Epochs 1, 2 and 4 set a new best. Epoch 3 does not, but epoch 4 resets the counter. Epochs 5 and 6 do not improve on 790, so the counter reaches 2 at epoch 6 and training stops there. The epoch 7 result is never seen. The answer is `6`.
+- Epoch 2 improves by 0.050, so the best loss is 0.850.
+- Epoch 3 is only 0.005 lower: the counter goes to 1.
+- Epoch 4 improves by 0.020: the best loss is 0.830 and the counter is back to 0.
+- Epoch 5 is higher: the counter goes to 1.
+- Epoch 6 is only 0.005 lower: the counter reaches 2 and training stops.
+
+The answer is `6 4`.

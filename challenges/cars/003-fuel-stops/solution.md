@@ -1,6 +1,6 @@
-# A greedy choice
+# Sort first, then be greedy
 
-The trick is to stop **as late as possible**: drive until you are about to run out, and refuel at the last station you passed. Stopping earlier never helps, because a later stop always takes you at least as far.
+Once the stations are in order, the best plan is **greedy**: drive as far as the tank allows, and refuel at the last station you passed. Stopping earlier never helps. If there is no station within reach at all, the trip is impossible.
 
 ```java
 Scanner in = new Scanner(System.in);
@@ -9,20 +9,24 @@ int range = in.nextInt();
 int n = in.nextInt();
 int[] stations = new int[n];
 for (int i = 0; i < n; i++) stations[i] = in.nextInt();
+Arrays.sort(stations);
 
-int reach = range;   // how far the current tank takes us
-int stops = 0;
-int next = 0;        // first station we have not driven past yet
+int reach = range, stops = 0, next = 0;
+boolean stuck = false;
 while (reach < length) {
   int farthest = -1;
   while (next < n && stations[next] <= reach) {
     farthest = stations[next];
     next++;
   }
+  if (farthest == -1) {
+    stuck = true;
+    break;
+  }
   reach = farthest + range;
   stops++;
 }
-System.out.println(stops);
+System.out.println(stuck ? -1 : stops);
 ```
 
-This kind of algorithm, which makes the best-looking choice at each step, is called **greedy**. Each station is looked at once, so it runs in **O(n)** time.
+`farthest == -1` means no new station came within reach since the last stop, so the car can never get further. Sorting takes **O(n log n)** and the greedy pass **O(n)**.

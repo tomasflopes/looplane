@@ -1,10 +1,9 @@
-# Runs inside each row
+# A grid that changes as you go
 
-Go through the grid one row at a time. In each row, count how many free spaces you have seen in a row so far, and reset the counter to zero at the start of each floor and at every taken space. Whenever the counter is at least `K`, the last `K` spaces are free, so that is one more place to park.
+For each van, scan the floors in order, counting free spaces in a row. The moment the run reaches the van's size, the van parks: mark those spaces as taken **in the grid**, so the next van sees them as full.
 
 ```java
 Scanner in = new Scanner(System.in);
-int k = in.nextInt();
 int floors = in.nextInt();
 int spaces = in.nextInt();
 int[][] grid = new int[floors][spaces];
@@ -12,19 +11,27 @@ for (int f = 0; f < floors; f++)
   for (int s = 0; s < spaces; s++)
     grid[f][s] = in.nextInt();
 
-int placements = 0;
-for (int f = 0; f < floors; f++) {
-  int run = 0;                       // reset for every floor
-  for (int s = 0; s < spaces; s++) {
-    if (grid[f][s] == 0) {
-      run++;
-    } else {
-      run = 0;
+int vans = in.nextInt();
+int turnedAway = 0, lastFloor = 0, lastSpace = 0;
+for (int v = 0; v < vans; v++) {
+  int size = in.nextInt();
+  boolean placed = false;
+  for (int f = 0; f < floors && !placed; f++) {
+    int run = 0;
+    for (int s = 0; s < spaces; s++) {
+      run = grid[f][s] == 0 ? run + 1 : 0;
+      if (run == size) {
+        for (int k = s - size + 1; k <= s; k++) grid[f][k] = 1;
+        lastFloor = f + 1;
+        lastSpace = s - size + 2;
+        placed = true;
+        break;
+      }
     }
-    if (run >= k) placements++;
   }
+  if (!placed) turnedAway++;
 }
-System.out.println(placements);
+System.out.println(turnedAway + " " + lastFloor + " " + lastSpace);
 ```
 
-Forgetting to reset `run` at the start of each floor would let a van "park" across the end of one floor and the start of the next. **O(floors × spaces)** time.
+The run reaches `size` exactly when the **earliest** possible place on that floor ends, so the van always takes the lowest starting space. The first space is `s - size + 1` (counting from 0), which is `s - size + 2` counting from 1. Each van scans the garage at most once: **O(vans × floors × spaces)**.

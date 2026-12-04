@@ -1,12 +1,12 @@
 id: ai-003
-version: 1
+version: 2
 theme: ai
 sequence: 3
 title: Early Stopping
-subtitle: Stop training once the model stops improving
+subtitle: Stop training once the model stops improving enough
 difficulty: intermediate
-publishedAt: 2026-12-03T00:00:00Z
+publishedAt: 2026-12-04T00:00:00Z
 input:
-  type: integer-list
+  type: string-list
 output:
-  type: integer
+  type: text

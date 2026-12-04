@@ -1,21 +1,37 @@
 # Image Convolution
 
-Image-recognition models start with an operation called **convolution**. A small grid of numbers, the **kernel**, slides over the image. At every position where the 3 × 3 kernel fits **completely inside** the image, multiply each kernel value by the image value underneath it and add up the nine products. That total is the output for that position.
+A convolutional neural network looks at an image in three steps. You will run all three on a grayscale image.
 
-Compute the output at every position and submit the **largest** one.
+**1. Convolution.** Place the 3 × 3 **kernel** on top of a 3 × 3 patch of the image, multiply each pair of overlapping numbers and add up the 9 products. Do this for every position where the kernel fits completely inside the image. An image with `R` rows and `C` columns gives a **feature map** of `R − 2` rows and `C − 2` columns.
 
-Your input starts with the kernel: 3 lines of 3 numbers. Then a line with the number of rows and columns of the image, then the image, one row per line. Image values go from 0 to 9, and kernel values can be negative.
+**2. ReLU.** Replace every negative number in the feature map with 0.
+
+**3. Max pooling.** Cut the feature map into 2 × 2 blocks, starting at the top-left corner, and keep only the largest number of each block. If the feature map has an odd number of rows or columns, the **last row or column is dropped**: it never forms a full block.
+
+Submit two numbers: the **sum** of the pooled map, and how many of its cells are **0**.
+
+Your input starts with the kernel on 3 lines. Then comes a line with `R` and `C`, then the image, one row per line.
 
 Example input:
 
 ```text
-1 0 1
-0 2 0
-1 0 1
-3 4
-1 2 3 4
-5 6 7 8
-9 8 7 6
+1 0 -1
+1 0 -1
+1 0 -1
+5 6
+9 9 0 0 5 5
+9 9 0 0 5 5
+9 9 0 0 5 5
+1 2 3 4 5 6
+0 0 0 9 9 9
 ```
 
-The kernel fits in two positions. Over columns 1 to 3, the corners give 1 + 3 + 9 + 7 = 20 and the centre gives 2 × 6 = 12, so the output is 32. Over columns 2 to 4, it is 2 + 4 + 8 + 6 + 2 × 7 = 34. The answer is `34`.
+The feature map has 3 rows and 4 columns. After ReLU it is:
+
+```text
+27 27 0 0
+16 16 0 0
+7 0 0 0
+```
+
+Its third row is dropped, which leaves two blocks. Their largest values are 27 and 0. The answer is `27 1`.

@@ -7,9 +7,14 @@ export function generate(rng: DeterministicRng) {
     const row: number[] = [];
     let on = rng.boolean(0.3);
     while (row.length < steps) {
-      const length = on ? rng.nextInt(1, 6) : rng.nextInt(1, 10);
-      for (let i = 0; i < length && row.length < steps; i++)
-        row.push(on ? 1 : 0);
+      const length = on
+        ? rng.nextInt(1, rng.boolean(0.04) ? 40 : 6)
+        : rng.nextInt(1, 10);
+      for (let i = 0; i < length && row.length < steps; i++) {
+        if (!on) row.push(0);
+        else if (i === 0) row.push(rng.boolean(0.4) ? 2 : 1);
+        else row.push(rng.boolean(0.12) ? 2 : 1);
+      }
       on = !on;
     }
     return row;
