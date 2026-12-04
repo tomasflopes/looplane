@@ -35,6 +35,7 @@ export const isOpen = (status?: ChallengeStatus) =>
  *      publishing a v2 would re-lock everything after it for students who had
  *      already got past it. Revealing counts so that one challenge a student
  *      cannot crack does not block the rest of the theme for good.
+ *      Admins skip this rule so they can preview and test any challenge.
  */
 export async function getChallengeStatus(
   repositories: Repositories,
@@ -81,6 +82,8 @@ export async function getChallengeStatuses(
   const byKey = new Map(siblings.map((c) => [`${c.themeId}:${c.sequence}`, c]));
   const previousOf = (v: (typeof versions)[number]) =>
     byKey.get(`${v.challenge.themeId}:${v.challenge.sequence - 1}`);
+  const isAdmin =
+    (await repositories.users.findById(studentId))?.role === "ADMIN";
   const finishedPrevious = await repositories.progress.finishedChallengeIds(
     studentId,
     versions
@@ -117,7 +120,7 @@ export async function getChallengeStatuses(
     const previous = previousOf(version);
     statuses.set(
       version.id,
-      !previous || finishedPrevious.has(previous.id)
+      isAdmin || !previous || finishedPrevious.has(previous.id)
         ? { kind: "AVAILABLE" }
         : {
             kind: "LOCKED_PREVIOUS_CHALLENGE",
