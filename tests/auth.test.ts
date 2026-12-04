@@ -171,6 +171,24 @@ describe.skipIf(!enabled)("publishing a new version", () => {
     expect(batch.get(next.id)?.kind).toBe("AVAILABLE");
   });
 
+  it("lets an admin open the next challenge without finishing the previous", async () => {
+    const admin = await database.users.findFirstWithRole("ADMIN");
+    const { student } = await createStudent({
+      name: "J",
+      email: unique("locked"),
+    });
+    const { next } = await makeChallengePair(
+      "cars",
+      new Date("2020-06-01T00:00:00Z"),
+    );
+    expect((await getChallengeStatus(database, admin!.id, next.id)).kind).toBe(
+      "AVAILABLE",
+    );
+    expect((await getChallengeStatus(database, student.id, next.id)).kind).toBe(
+      "LOCKED_PREVIOUS_CHALLENGE",
+    );
+  });
+
   it("keeps showing v1 while v2 is scheduled for the future", async () => {
     const { first, v1 } = await makeChallengePair(
       "cars",
