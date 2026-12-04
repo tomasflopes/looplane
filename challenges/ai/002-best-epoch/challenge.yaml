@@ -1,12 +1,12 @@
 id: ai-002
-version: 1
+version: 2
 theme: ai
 sequence: 2
 title: The Best Epoch
-subtitle: Find the training round with the lowest validation loss
+subtitle: Pick the checkpoint to keep, with tie-breaks
 difficulty: beginner
-publishedAt: 2026-12-03T00:00:00Z
+publishedAt: 2026-12-04T00:00:00Z
 input:
-  type: integer-list
+  type: string-list
 output:
   type: integer

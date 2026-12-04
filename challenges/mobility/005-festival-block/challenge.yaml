@@ -1,0 +1,12 @@
+id: mobility-005
+version: 2
+theme: mobility
+sequence: 5
+title: Festival Block
+subtitle: Find the busiest open K × K area of the city
+difficulty: advanced
+publishedAt: 2026-12-04T00:00:00Z
+input:
+  type: integer-matrix
+output:
+  type: text

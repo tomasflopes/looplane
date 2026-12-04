@@ -1,16 +1,19 @@
 # Clipping
 
-Digital audio is a long list of **samples**: numbers that describe the position of the speaker at each instant. CD-quality audio stores every sample in 16 bits, so a sample must be between **−32768 and 32767**, inclusive.
+A digital recording stores sound as a list of **samples**: numbers that can be positive or negative. When a sound is too loud, samples hit the recorder's limit and the sound **clips**, which makes a harsh crackle.
 
-A sound engineer boosted the volume of a recording too much. Any sample outside that range cannot be stored and gets cut off at the limit. This is called **clipping**, and it sounds harsh. Count how many samples will clip.
+A sample is **clipped** when its size, ignoring the sign, is **at least** the limit `L`. A **clipping event** is a run of clipped samples **in a row**. A run can jump between positive and negative samples, like `31000 -31000`, and still be one event.
 
-The first line of your input is how many samples follow. The second line has the samples, separated by spaces.
+Submit two numbers: how many clipping events the recording has, and the length of the **longest** one.
+
+Your input starts with `L`, then the number of samples, then the samples separated by spaces.
 
 Example input:
 
 ```text
-6
-100 32767 32768 -32768 -32769 -40000
+100
+10
+50 120 -130 40 100 99 -100 -100 -101 0
 ```
 
-`32767` and `-32768` are exactly at the limits, so they are fine. `32768`, `-32769` and `-40000` clip. The answer is `3`.
+The clipped runs are `120 -130`, then `100`, then `-100 -100 -101`. `99` is just under the limit and ends the second run. The answer is `3 3`.

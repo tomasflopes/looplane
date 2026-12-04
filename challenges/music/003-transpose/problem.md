@@ -1,23 +1,22 @@
 # Transpose
 
-Western music uses 12 notes, which repeat in a cycle:
+Western music uses 12 notes that repeat in a circle:
 
 ```text
 C  C#  D  D#  E  F  F#  G  G#  A  A#  B
 ```
 
-Each step along this list is one **semitone**. After `B` the cycle starts again at `C`.
+After `B` the circle starts again at `C`. Each step is one **semitone**. A `#` (sharp) raises a note by one semitone, and a `b` (flat) lowers it by one. So the same note can have two names: `Db` is `C#`, `Eb` is `D#`, `Gb` is `F#`, `Ab` is `G#` and `Bb` is `A#`.
 
-A singer wants a melody moved **up** by `K` semitones so it suits their voice. This is called **transposing**. Move every note `K` steps along the list, wrapping round after `B`.
+To **transpose** a melody, move every note by the same number of semitones `K`. A positive `K` moves up and a negative one moves down. `K` can be more than 12 in either direction, which goes round the circle more than once.
 
-Your input has three lines: `K` (from 1 to 11), the number of notes, and the notes of the melody separated by spaces. Submit the transposed melody on one line, with the notes separated by single spaces.
+Your input starts with `K`, then the melody on one line, with notes written in sharps or flats. Submit the transposed melody on one line, written **only with sharps**, using the names in the circle above.
 
 Example input:
 
 ```text
-2
-5
-C E G A# B
+-3
+C Eb F# Bb A
 ```
 
-Two steps up, `C` becomes `D`, `E` becomes `F#`, `G` becomes `A`, `A#` wraps round to `C`, and `B` wraps round to `C#`. The answer is `D F# A C C#`.
+Moving each note 3 semitones down: `C` becomes `A`, `Eb` becomes `C`, `F#` becomes `D#`, `Bb` becomes `G` and `A` becomes `F#`. The answer is `A C D# G F#`.

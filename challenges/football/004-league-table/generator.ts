@@ -1,19 +1,31 @@
 import type { DeterministicRng } from "@/lib/rng";
 
-const TEAMS =
-  "Aveiro Braga Coimbra Evora Faro Funchal Guarda Leiria Lisboa Porto Setubal Viseu Beja Chaves Covilha Elvas Lagos Mafra Sintra Tavira".split(
+const NAMES =
+  "Arenal Boavista Castro Dunas Estrela Falcao Gaivota Horta Ilheu Junco Lagoa Marinha Nogueira Oliveira Pinhal Quinta Ribeira Serra Torre Ulmeiro Vale Zimbro".split(
     " ",
   );
 
 export function generate(rng: DeterministicRng) {
-  const matches = Array.from({ length: rng.nextInt(300, 450) }, () => {
-    const home = rng.pick(TEAMS);
-    let away = rng.pick(TEAMS);
-    while (away === home) away = rng.pick(TEAMS);
-    return `${home} ${rng.pick([0, 0, 1, 1, 1, 2, 2, 3, 4])}-${rng.pick([0, 0, 1, 1, 2, 2, 3])} ${away}`;
-  });
+  const count = rng.nextInt(12, 18);
+  const pool = [...NAMES];
+  const teams: string[] = [];
+  while (teams.length < count)
+    teams.push(pool.splice(rng.nextInt(0, pool.length - 1), 1)[0]);
+  const matches: string[] = [];
+  for (let round = 0; round < 2; round++)
+    for (let i = 0; i < count; i++)
+      for (let j = 0; j < count; j++) {
+        if (i === j || rng.boolean(0.15)) continue;
+        matches.push(
+          `${teams[i]} ${rng.nextInt(0, 3)}-${rng.nextInt(0, 3)} ${teams[j]}`,
+        );
+      }
+  for (let i = matches.length - 1; i > 0; i--) {
+    const j = rng.nextInt(0, i);
+    [matches[i], matches[j]] = [matches[j], matches[i]];
+  }
   return {
-    value: matches,
-    display: `${matches.length}\n${matches.join("\n")}`,
+    value: { teams, matches },
+    display: `${count}\n${teams.join(" ")}\n${matches.length}\n${matches.join("\n")}`,
   };
 }

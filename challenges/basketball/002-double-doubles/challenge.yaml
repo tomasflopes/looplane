@@ -1,0 +1,12 @@
+id: basketball-002
+version: 2
+theme: basketball
+sequence: 2
+title: Double-Doubles
+subtitle: Count double-doubles and triple-doubles in a season
+difficulty: beginner
+publishedAt: 2026-12-04T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

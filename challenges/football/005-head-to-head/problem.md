@@ -1,20 +1,26 @@
 # Head to Head
 
-In a small tournament, every team played every other team **exactly once**. The results are stored in a square grid called `goals`: the value in row `i`, column `j` is how many goals team `i` scored **against** team `j`. The diagonal is always 0, because no team plays itself.
+In a round-robin tournament every team plays every other team **once**. All the scores are in one grid: the cell in row `i` and column `j` is how many goals team `i` scored **against team `j`** in their match. So the match between teams `i` and `j` ended `grid[i][j]`–`grid[j][i]`. The diagonal means nothing, because a team never plays itself.
 
-So the match between teams `i` and `j` appears **twice** in the grid: team `i`'s goals are in row `i`, column `j`, and team `j`'s goals are in row `j`, column `i`. Make sure you count each match only once.
+A win is worth 3 points, a draw 1 and a loss 0. Find the **champion** using these rules, in order:
 
-A win is worth **3 points**, a draw **1** and a loss **0**. Find the team with the most points. Teams are numbered from **1**, and if there is a tie, submit the lower number.
+1. More **points**.
+2. Better **goal difference**: goals scored minus goals conceded.
+3. More **goals scored**.
+4. The **lower team number**.
 
-The first line of your input is the number of teams `N`. Each of the next `N` lines is one row of the grid.
+Teams are numbered from 1. Submit three numbers: the champion, its points, and how many of its matches were **draws**.
+
+Your input starts with the number of teams, then the grid, one row per line.
 
 Example input:
 
 ```text
-3
-0 2 1
-1 0 3
-1 0 0
+4
+0 1 0 1
+1 0 0 2
+0 1 0 1
+1 3 1 0
 ```
 
-Team 1 beat team 2 by 2–1 and drew with team 3, 1–1. Team 2 beat team 3, 3–0. That gives 4, 3 and 1 points. The answer is `1`.
+The matches are 1–1, 0–0 and 1–1 for team 1 against teams 2, 3 and 4. Team 3 beats team 2 1–0, team 4 beats team 2 3–2, and teams 3 and 4 draw 1–1. Teams 3 and 4 both have 5 points and a goal difference of +1. Team 4 scored 5 goals and team 3 only 2, so team 4 wins with 2 draws. The answer is `4 5 2`.

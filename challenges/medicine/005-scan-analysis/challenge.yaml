@@ -1,0 +1,12 @@
+id: medicine-005
+version: 2
+theme: medicine
+sequence: 5
+title: Scan Analysis
+subtitle: Find hot spots and edges in a medical scan
+difficulty: advanced
+publishedAt: 2026-12-04T00:00:00Z
+input:
+  type: integer-matrix
+output:
+  type: text

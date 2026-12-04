@@ -1,12 +1,12 @@
 id: ai-005
-version: 1
+version: 2
 theme: ai
 sequence: 5
 title: Image Convolution
-subtitle: Slide a 3 × 3 filter across an image
+subtitle: Run a tiny neural network layer with a filter, ReLU and pooling
 difficulty: advanced
-publishedAt: 2026-12-03T00:00:00Z
+publishedAt: 2026-12-04T00:00:00Z
 input:
   type: integer-matrix
 output:
-  type: integer
+  type: text

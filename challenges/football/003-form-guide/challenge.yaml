@@ -1,0 +1,12 @@
+id: football-003
+version: 2
+theme: football
+sequence: 3
+title: Form Guide
+subtitle: Track the points from the last 10 matches played
+difficulty: intermediate
+publishedAt: 2026-12-04T00:00:00Z
+input:
+  type: string
+output:
+  type: text
