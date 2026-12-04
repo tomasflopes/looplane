@@ -1,12 +1,12 @@
 id: mobility-004
-version: 1
+version: 2
 theme: mobility
 sequence: 4
 title: Green Wave
-subtitle: Find the longest stretch of green lights
+subtitle: Drive through a street of traffic lights
 difficulty: intermediate
-publishedAt: 2026-12-01T00:00:00Z
+publishedAt: 2026-12-04T00:00:00Z
 input:
-  type: string
+  type: integer-matrix
 output:
   type: integer

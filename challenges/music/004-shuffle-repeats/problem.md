@@ -1,17 +1,20 @@
-# Unfair Shuffle
+# Shuffle Repeats
 
-Listeners complain that the shuffle button "keeps playing the same songs". The developers decide that a shuffle is unfair whenever a song comes back **within `K` plays** of the last time it was played: that is, when it appears again among the `K` plays just before it.
+A music app's shuffle picks songs at random, so the same song can come back. You have a long listening session and want to measure two things:
 
-Go through the play log and count every play that repeats a song from the previous `K` plays.
+1. **Repeats**: how many plays were of a song that had **already been played** earlier in the session.
+2. **The longest fresh stretch**: the most plays **in a row** in which no song appears twice.
 
-Your input has three lines: `K`, the number of plays, and the song IDs in the order they were played.
+Songs are numbered from 1 to `S`, the size of the library. Your input starts with `S` and the number of plays, then the song number of each play, in order. Submit the two numbers.
 
 Example input:
 
 ```text
-3
-7
-1 2 1 3 4 2 4
+5 8
+1 2 3 1 4 5 2 3
 ```
 
-The third play (song 1) repeats the first play, 2 plays earlier, so it counts. The sixth play (song 2) last played 4 plays earlier, which is more than 3, so it does not count. The seventh play (song 4) last played 2 plays earlier, so it counts. The answer is `2`.
+- The plays at positions 4, 7 and 8 (songs 1, 2 and 3) are repeats, so there are 3.
+- `2 3 1 4 5` has no song twice and is 5 plays long. Adding the next play, song 2, would repeat.
+
+The answer is `3 5`.

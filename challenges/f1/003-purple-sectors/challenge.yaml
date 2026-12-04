@@ -1,0 +1,12 @@
+id: f1-003
+version: 2
+theme: f1
+sequence: 3
+title: Purple Sectors
+subtitle: Track personal bests lap by lap and sector by sector
+difficulty: intermediate
+publishedAt: 2026-12-04T00:00:00Z
+input:
+  type: integer-matrix
+output:
+  type: text

@@ -1,15 +1,20 @@
 # Rare Words
 
-Before a language model can learn from text, the text is split into words and every word is counted. Words that appear **only once** cause trouble: the model has almost nothing to learn about them, so they are often handled specially.
+Before training a language model, you look at its vocabulary. Words that appear **only once** are hard to learn from, so you want to know how many there are.
 
-Count how many **different words** appear **exactly once** in the text.
+The text is messy, so clean it up first:
 
-Your input is one line of lowercase words separated by single spaces.
+- A **word** is a run of letters. Anything that is not a letter (spaces, commas, full stops, quotes, `!`, `?`, `;`, `:`) separates words.
+- Case does not matter: `The`, `THE` and `the` are the same word.
+
+Submit two numbers: how many different words appear **exactly once**, and how many **different** words there are in total.
+
+Your input is one line of text.
 
 Example input:
 
 ```text
-the cat saw the dog and the cat ran
+The cat saw the dog. A dog, a CAT? No!
 ```
 
-`the` appears 3 times and `cat` twice. `saw`, `dog`, `and` and `ran` appear once each. The answer is `4`.
+The words are `the cat saw the dog a dog a cat no`. That is 6 different words, and only `saw` and `no` appear once. The answer is `2 6`.

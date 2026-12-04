@@ -1,29 +1,51 @@
-# Row sums and column sums
+# Row passes, a column pass, and averages without decimals
 
-A player's season total is the sum of their **row**. A game's team total is the sum of its **column**. Work out both kinds of total in a single pass over the grid with two arrays, then find the position of the largest value in each.
+**Rows** give you the averages and the streaks. For each player, add up their points and count the games played, skipping `-1`. In the same loop keep a running streak: add 1 on a game of 20 or more, reset to 0 on a game below 20, and do nothing on `-1`.
+
+To compare averages exactly, don't divide. `a / b > c / d` is the same as `a × d > c × b` when the game counts are positive, so cross-multiply. That also avoids rounding ties into wins.
+
+**Columns** give you the best game: add up each column, skipping `-1`.
 
 ```java
 Scanner in = new Scanner(System.in);
-int players = in.nextInt();
-int games = in.nextInt();
-int[] playerTotal = new int[players];
-int[] gameTotal = new int[games];
-for (int p = 0; p < players; p++) {
-  for (int g = 0; g < games; g++) {
-    int points = in.nextInt();
-    playerTotal[p] += points;
-    gameTotal[g] += points;
+int minGames = in.nextInt();
+int P = in.nextInt(), G = in.nextInt();
+int[][] grid = new int[P][G];
+for (int p = 0; p < P; p++)
+  for (int g = 0; g < G; g++) grid[p][g] = in.nextInt();
+
+int bestPlayer = 0;
+long bestTotal = 0, bestPlayed = 0;
+int streak = 0;
+for (int p = 0; p < P; p++) {
+  long total = 0, played = 0;
+  int run = 0;
+  for (int g = 0; g < G; g++) {
+    int points = grid[p][g];
+    if (points < 0) continue;
+    total += points;
+    played++;
+    run = points >= 20 ? run + 1 : 0;
+    streak = Math.max(streak, run);
+  }
+  if (played >= minGames
+      && (bestPlayer == 0 || total * bestPlayed > bestTotal * played)) {
+    bestPlayer = p + 1;
+    bestTotal = total;
+    bestPlayed = played;
   }
 }
 
-int topPlayer = 0;
-for (int p = 1; p < players; p++)
-  if (playerTotal[p] > playerTotal[topPlayer]) topPlayer = p;
-int topGame = 0;
-for (int g = 1; g < games; g++)
-  if (gameTotal[g] > gameTotal[topGame]) topGame = g;
-
-System.out.println((topPlayer + 1) + " " + (topGame + 1));
+int bestGame = 0, bestGameTotal = -1;
+for (int g = 0; g < G; g++) {
+  int total = 0;
+  for (int p = 0; p < P; p++) if (grid[p][g] > 0) total += grid[p][g];
+  if (total > bestGameTotal) {
+    bestGame = g + 1;
+    bestGameTotal = total;
+  }
+}
+System.out.println(bestPlayer + " " + bestGame + " " + streak);
 ```
 
-Every value adds to one row total and one column total, so you do not even need to keep the grid in memory. **O(players × games)** time.
+The `continue` on `-1` does double duty: it keeps missed games out of the average and leaves the streak untouched. **O(P × G)** time.

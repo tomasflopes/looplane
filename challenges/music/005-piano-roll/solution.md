@@ -1,34 +1,40 @@
-# Two directions through one grid
+# Close a note on 0, 2, or the end of the row
 
-The two questions read the grid in different directions. Notes live along **rows**: a note starts at a `1` that is either in the first column or comes right after a `0`. The busiest moment is about **columns**: add up each column.
+Walk each row from left to right and keep the length of the current note. Any `0` or `2` **ends** the current note, so check the longest there and reset the length. A non-zero cell then either starts a note (when the length is 0) or extends one.
+
+Handling the end of the row is the classic bug. A trick is to pretend there is one extra `0` after the last column, so the last note is closed by the same code.
+
+Chords are a separate pass over the **columns**: count the non-zero cells in each.
 
 ```java
 Scanner in = new Scanner(System.in);
-int pitches = in.nextInt();
-int steps = in.nextInt();
-int[][] roll = new int[pitches][steps];
-for (int p = 0; p < pitches; p++)
-  for (int t = 0; t < steps; t++)
-    roll[p][t] = in.nextInt();
+int R = in.nextInt(), C = in.nextInt();
+int[][] g = new int[R][C];
+for (int r = 0; r < R; r++)
+  for (int c = 0; c < C; c++) g[r][c] = in.nextInt();
 
-int notes = 0;
-for (int p = 0; p < pitches; p++) {
-  for (int t = 0; t < steps; t++) {
-    boolean starts = roll[p][t] == 1 && (t == 0 || roll[p][t - 1] == 0);
-    if (starts) notes++;
+int notes = 0, longest = 0;
+for (int r = 0; r < R; r++) {
+  int length = 0;
+  for (int c = 0; c <= C; c++) {
+    int cell = c < C ? g[r][c] : 0;
+    if (cell == 0 || cell == 2) {
+      longest = Math.max(longest, length);
+      length = 0;
+    }
+    if (cell == 0) continue;
+    if (length == 0) notes++;
+    length++;
   }
 }
 
-int busiest = 0, most = -1;
-for (int t = 0; t < steps; t++) {
+int chords = 0;
+for (int c = 0; c < C; c++) {
   int sounding = 0;
-  for (int p = 0; p < pitches; p++) sounding += roll[p][t];
-  if (sounding > most) {
-    most = sounding;
-    busiest = t;
-  }
+  for (int r = 0; r < R; r++) if (g[r][c] != 0) sounding++;
+  if (sounding >= 3) chords++;
 }
-System.out.println(notes + " " + (busiest + 1));
+System.out.println(notes + " " + longest + " " + chords);
 ```
 
-Counting where runs **start** is simpler than tracking whole runs: each note has exactly one start. The `t == 0` check comes first, so `roll[p][t - 1]` is never read outside the grid. **O(pitches × steps)** time.
+**O(R × C)** time: each cell is read once per pass.

@@ -1,7 +1,16 @@
 export function solve(value: unknown) {
-  const losses = value as number[];
   let best = 0;
-  for (let i = 1; i < losses.length; i++)
-    if (losses[i] < losses[best]) best = i;
-  return String(best + 1);
+  let bestVal = Infinity;
+  let bestTrain = Infinity;
+  (value as string[]).forEach((line, i) => {
+    const [train, val] = line
+      .split(" ")
+      .map((x) => Math.round(Number(x) * 1000));
+    if (val < bestVal || (val === bestVal && train < bestTrain)) {
+      best = i + 1;
+      bestVal = val;
+      bestTrain = train;
+    }
+  });
+  return String(best);
 }

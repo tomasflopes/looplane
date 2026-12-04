@@ -1,22 +1,30 @@
-# Sliding window
+# A sliding window that resets
 
-Adding up `K` laps from scratch at every starting point works, but it repeats a lot of work. Instead, keep the total of the current window. To move one lap to the right, add the lap that enters and subtract the lap that leaves.
+Keep the total of the last `K` laps as you go. Add each new lap, and once the window holds more than `K` laps, subtract the lap that drops out. A pit stop empties the window completely, so the next stint starts from nothing.
 
 ```java
 Scanner in = new Scanner(System.in);
 int k = in.nextInt();
 int n = in.nextInt();
-int[] laps = new int[n];
-for (int i = 0; i < n; i++) laps[i] = in.nextInt();
-
+int[] stintLaps = new int[n];  // laps of the current stint
+int length = 0;
 long window = 0;
-for (int i = 0; i < k; i++) window += laps[i];
-long best = window;
-for (int i = k; i < n; i++) {
-  window += laps[i] - laps[i - k];
-  best = Math.min(best, window);
+long best = Long.MAX_VALUE;
+for (int i = 0; i < n; i++) {
+  String entry = in.next();
+  if (entry.equals("P")) {
+    length = 0;
+    window = 0;
+    continue;
+  }
+  int lap = Integer.parseInt(entry);
+  stintLaps[length] = lap;
+  length++;
+  window += lap;
+  if (length > k) window -= stintLaps[length - 1 - k];
+  if (length >= k) best = Math.min(best, window);
 }
 System.out.println(best);
 ```
 
-The sliding window takes **O(n)** time instead of **O(n × K)**. A `long` keeps the totals safe from overflow.
+`length >= k` stops a short stint from producing a "window" of fewer than `K` laps. Each lap is added once and removed once, so this is **O(n)**. Restarting a fresh sum for every possible starting lap would be **O(n × K)**.

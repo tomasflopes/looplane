@@ -1,43 +1,46 @@
-# A map of table rows
+# Parallel arrays and a custom sort
 
-Each team needs two numbers, points and goal difference, so store a small array per team in a `Map`. Every match updates **both** teams: the home team sees the score as it is, and the away team sees it the other way round.
+Give each team a **number**: its position in the list of names. Then keep the table in arrays indexed by that number, one for points, one for goals scored and one for goals conceded. To find a team's number, look its name up in the list. With fewer than 20 teams, a simple loop is fast enough.
+
+Finally, sort the team numbers with a comparator that applies the four rules in order.
 
 ```java
-static Map<String, int[]> table = new HashMap<>();   // {points, goalDifference}
-
-static void record(String team, int scored, int conceded) {
-  int[] row = table.computeIfAbsent(team, t -> new int[2]);
-  if (scored > conceded) row[0] += 3;
-  else if (scored == conceded) row[0] += 1;
-  row[1] += scored - conceded;
+static int indexOf(String[] teams, String name) {
+  for (int i = 0; i < teams.length; i++) if (teams[i].equals(name)) return i;
+  return -1;
 }
 
 public static void main(String[] args) {
   Scanner in = new Scanner(System.in);
-  int n = in.nextInt();
-  for (int i = 0; i < n; i++) {
-    String home = in.next();
+  int T = in.nextInt();
+  String[] teams = new String[T];
+  for (int i = 0; i < T; i++) teams[i] = in.next();
+  int[] points = new int[T], scored = new int[T], conceded = new int[T];
+
+  int M = in.nextInt();
+  for (int m = 0; m < M; m++) {
+    int h = indexOf(teams, in.next());
     String[] score = in.next().split("-");
-    String away = in.next();
-    int h = Integer.parseInt(score[0]);
-    int a = Integer.parseInt(score[1]);
-    record(home, h, a);
-    record(away, a, h);
+    int a = indexOf(teams, in.next());
+    int hg = Integer.parseInt(score[0]), ag = Integer.parseInt(score[1]);
+    scored[h] += hg; conceded[h] += ag;
+    scored[a] += ag; conceded[a] += hg;
+    if (hg > ag) points[h] += 3;
+    else if (hg < ag) points[a] += 3;
+    else { points[h]++; points[a]++; }
   }
 
-  String best = null;
-  for (String team : table.keySet()) {
-    if (best == null || better(team, best)) best = team;
-  }
-  System.out.println(best);
-}
-
-static boolean better(String x, String y) {
-  int[] a = table.get(x), b = table.get(y);
-  if (a[0] != b[0]) return a[0] > b[0];
-  if (a[1] != b[1]) return a[1] > b[1];
-  return x.compareTo(y) < 0;
+  Integer[] order = new Integer[T];
+  for (int i = 0; i < T; i++) order[i] = i;
+  Arrays.sort(order, (x, y) -> {
+    if (points[x] != points[y]) return points[y] - points[x];
+    int dx = scored[x] - conceded[x], dy = scored[y] - conceded[y];
+    if (dx != dy) return dy - dx;
+    if (scored[x] != scored[y]) return scored[y] - scored[x];
+    return teams[x].compareTo(teams[y]);
+  });
+  System.out.println(teams[order[0]] + " " + teams[order[T - 1]]);
 }
 ```
 
-The `better` method applies the tie-break rules one after the other: it only looks at the next rule when the current one is level. **O(n)** time to build the table.
+`order` is an `Integer[]`, not an `int[]`, because `Arrays.sort` only takes a comparator for objects. **O(M × T)** for the lookups and **O(T log T)** for the sort.
