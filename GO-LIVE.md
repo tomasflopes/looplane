@@ -22,10 +22,10 @@ person. Tick each box before real students sign in.
       pauses when idle). With Docker, nothing backs up the `postgres_data` volume. Schedule
       `docker compose exec -T db pg_dump -U challenge_platform challenge_platform | gzip > backup.sql.gz`
       off the machine, and do one restore test.
-- [ ] **Privacy / consent.** Students are likely minors. Add a privacy notice
-      and get whatever consent your school or jurisdiction requires. The
-      platform stores name, email, answers and timestamps; "Delete" on the
-      students screen erases a student.
+- [x] **Privacy / consent.** Privacy notice is at `/privacy` (adults only, so
+      no parental consent). Re-check it if a school adopts Looplane, or if the
+      students' age, the hosting region or the retention rule changes. "Delete"
+      on the students screen erases a student.
 - [ ] **Uptime monitor** on `GET /api/health`. Setup steps in
       `docs/uptime-monitoring.md`.
 - [ ] **Run CI once** on GitHub (`.github/workflows/ci.yml`) and make it

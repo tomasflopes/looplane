@@ -6,19 +6,6 @@ export const metadata: Metadata = {
   description: "What Looplane stores about you, why, and for how long.",
 };
 
-/**
- * Anything the school still has to decide is rendered with this component so it
- * is impossible to miss. Search for "TO AGREE" and replace every one of these
- * before real students sign in (see docs/privacy-questions-for-school.md).
- */
-function Agree({ children }: { children: React.ReactNode }) {
-  return (
-    <mark className="rounded bg-amber-100 px-1.5 py-0.5 font-medium text-amber-900">
-      [TO AGREE: {children}]
-    </mark>
-  );
-}
-
 export default function PrivacyPage() {
   return (
     <article className="prose mx-auto max-w-2xl">
@@ -26,25 +13,16 @@ export default function PrivacyPage() {
       <h1>Privacy notice</h1>
       <p>
         Looplane is a classroom tool for practising programming. This page
-        explains, in plain language, what it stores about you and why. If you
-        are a parent or guardian, it is written for you too.
-      </p>
-
-      <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-        Draft: the highlighted parts are decisions that the school and the
-        person running Looplane still have to agree. This notice is not final
-        until none are left.
+        explains, in plain language, what it stores about you and why. Looplane
+        is for people aged 18 or over.
       </p>
 
       <h2>Who is responsible for your data</h2>
       <p>
-        Data controller: <Agree>school or organisation name, address</Agree>.
-        Looplane is run for them by <Agree>who operates the service</Agree>.
-        Contact for any privacy question or request:{" "}
-        <Agree>email address</Agree>
-        {". "}
-        Data protection officer, if the school has one:{" "}
-        <Agree>name and contact, or &quot;none&quot;</Agree>.
+        The data controller is Tomás, an individual teacher who runs Looplane
+        for their own students. Contact for any privacy question or request:{" "}
+        <a href="mailto:tomaslopes.dev@gmail.com">tomaslopes.dev@gmail.com</a>.
+        There is no data protection officer.
       </p>
 
       <h2>What we store</h2>
@@ -55,8 +33,7 @@ export default function PrivacyPage() {
           password. We also record when the account was created.
         </li>
         <li>
-          <strong>Your class:</strong> which class or classes your teacher put
-          you in.
+          <strong>Your class:</strong> which class or classes you were put in.
         </li>
         <li>
           <strong>Your interests:</strong> the themes you tick in Settings. This
@@ -106,20 +83,9 @@ export default function PrivacyPage() {
       <h2>Why we use your data</h2>
       <p>
         To let you sign in, to show you your progress, and to let your teacher
-        see how the class is doing. Legal basis:{" "}
-        <Agree>
-          e.g. public task of the school, legitimate interest, or consent: the
-          school decides
-        </Agree>
-        .
-      </p>
-      <p>
-        Parent or guardian consent:{" "}
-        <Agree>
-          whether it is required for students under the age limit, who collects
-          it and how it is recorded
-        </Agree>
-        .
+        see how the class is doing. Legal basis: our legitimate interest in
+        running the course you signed up for. Because Looplane is for adults
+        only, no parental consent is needed.
       </p>
 
       <h2>Who can see it</h2>
@@ -128,51 +94,44 @@ export default function PrivacyPage() {
           <strong>You</strong> see your own progress.
         </li>
         <li>
-          <strong>Teachers and administrators</strong> of Looplane can see
-          student names, emails, classes, answers and progress.{" "}
-          <Agree>which staff have admin access</Agree>
+          <strong>The administrator</strong> (Tomás, the only person with admin
+          access) can see student names, emails, classes, answers and progress.
         </li>
         <li>
-          <strong>Service providers</strong> that host the app and its database
-          process the data on our behalf, and may keep ordinary technical logs
-          such as IP addresses:{" "}
-          <Agree>
-            hosting provider(s), country or region where data is stored, and the
-            data processing agreement
-          </Agree>
-          .
+          <strong>Service providers</strong> process the data on our behalf and
+          may keep ordinary technical logs such as IP addresses. The app is
+          hosted on Vercel and runs in Dublin, Ireland. The database is hosted
+          on Supabase in Ireland (EU).
         </li>
       </ul>
 
       <h2>How long we keep it</h2>
       <p>
-        Student accounts and everything attached to them:{" "}
-        <Agree>
-          retention period, e.g. deleted at the end of the school year
-        </Agree>
-        . Expired sign-in sessions are removed automatically. Server logs:{" "}
-        <Agree>log retention period at the host</Agree>. Backups:{" "}
-        <Agree>how long backups are kept</Agree>.
+        Student accounts and everything attached to them are deleted at the end
+        of the course or school year they belong to. Expired sign-in sessions
+        are removed automatically. Server logs are kept by the hosting providers
+        for the short period their own policies set. Backups follow the database
+        provider&apos;s schedule and are overwritten over time.
       </p>
 
       <h2>Your rights</h2>
       <p>
-        You, or your parent or guardian, can ask us to show you the data we hold
-        about you, correct it, delete it, or stop using it for a purpose, and
-        you can object to how it is used. Deleting a student account removes
-        their name, email, answers, progress and class membership from Looplane.
-        Ask via <Agree>the contact above, or your teacher</Agree>. We will
-        answer within <Agree>response time, normally one month</Agree>.
+        You can ask us to show you the data we hold about you, correct it,
+        delete it, or stop using it for a purpose, and you can object to how it
+        is used. Deleting a student account removes their name, email, answers,
+        progress and class membership from Looplane. Ask by emailing the contact
+        above. We will answer within one month.
       </p>
       <p>
         If you are unhappy with how your data is handled, you can complain to
-        the data protection authority: <Agree>name of the authority</Agree>.
+        the data protection authority. In Portugal this is the CNPD (
+        <a href="https://www.cnpd.pt">cnpd.pt</a>).
       </p>
 
       <h2>Changes</h2>
       <p>
-        If this notice changes in a way that matters, we will tell students and
-        their teachers. Last updated: <Agree>date</Agree>.
+        If this notice changes in a way that matters, we will tell students.
+        Last updated: 4 December 2026.
       </p>
 
       <p>
