@@ -1,0 +1,12 @@
+id: ai-001
+version: 1
+theme: ai
+sequence: 1
+title: Spam Filter Score
+subtitle: Compare a model's guesses with the right answers
+difficulty: beginner
+publishedAt: 2026-12-03T00:00:00Z
+input:
+  type: string
+output:
+  type: integer
