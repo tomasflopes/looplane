@@ -87,8 +87,8 @@ import * as music_002_clippingGenerator from "../../challenges/music/002-clippin
 import * as music_002_clippingSolver from "../../challenges/music/002-clipping/reference-solution";
 import * as music_003_transposeGenerator from "../../challenges/music/003-transpose/generator";
 import * as music_003_transposeSolver from "../../challenges/music/003-transpose/reference-solution";
-import * as music_004_shuffle_repeatsGenerator from "../../challenges/music/004-shuffle-repeats/generator";
-import * as music_004_shuffle_repeatsSolver from "../../challenges/music/004-shuffle-repeats/reference-solution";
+import * as music_004_autoplayGenerator from "../../challenges/music/004-autoplay/generator";
+import * as music_004_autoplaySolver from "../../challenges/music/004-autoplay/reference-solution";
 import * as music_005_piano_rollGenerator from "../../challenges/music/005-piano-roll/generator";
 import * as music_005_piano_rollSolver from "../../challenges/music/005-piano-roll/reference-solution";
 
@@ -273,9 +273,9 @@ const challengeModules: Record<string, ChallengeModules> = {
     generator: music_003_transposeGenerator,
     solver: music_003_transposeSolver,
   },
-  "music/004-shuffle-repeats": {
-    generator: music_004_shuffle_repeatsGenerator,
-    solver: music_004_shuffle_repeatsSolver,
+  "music/004-autoplay": {
+    generator: music_004_autoplayGenerator,
+    solver: music_004_autoplaySolver,
   },
   "music/005-piano-roll": {
     generator: music_005_piano_rollGenerator,

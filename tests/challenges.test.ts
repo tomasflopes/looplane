@@ -307,8 +307,12 @@ const examples: Record<string, { value: unknown; answer: string }> = {
     answer: "A C D# G F#",
   },
   "music-004": {
-    value: { library: 5, plays: [1, 2, 3, 1, 4, 5, 2, 3] },
-    answer: "3 5",
+    value: {
+      start: 1,
+      plays: "11",
+      songs: ["2 100", "3 200", "4 150", "2 50", "1 300"],
+    },
+    answer: "2 1500",
   },
   "music-005": {
     value: [
