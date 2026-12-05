@@ -1,0 +1,12 @@
+id: ai-006
+version: 1
+theme: ai
+sequence: 6
+title: Sharding the Dataset
+subtitle: Split training data across GPUs so the slowest finishes first
+difficulty: advanced
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: integer-list
+output:
+  type: integer

@@ -11,6 +11,8 @@ import * as ai_004_rare_wordsGenerator from "../../challenges/ai/004-rare-words/
 import * as ai_004_rare_wordsSolver from "../../challenges/ai/004-rare-words/reference-solution";
 import * as ai_005_convolutionGenerator from "../../challenges/ai/005-convolution/generator";
 import * as ai_005_convolutionSolver from "../../challenges/ai/005-convolution/reference-solution";
+import * as ai_006_shardingGenerator from "../../challenges/ai/006-sharding/generator";
+import * as ai_006_shardingSolver from "../../challenges/ai/006-sharding/reference-solution";
 import * as basketball_001_shot_chartGenerator from "../../challenges/basketball/001-shot-chart/generator";
 import * as basketball_001_shot_chartSolver from "../../challenges/basketball/001-shot-chart/reference-solution";
 import * as basketball_002_double_doublesGenerator from "../../challenges/basketball/002-double-doubles/generator";
@@ -21,6 +23,8 @@ import * as basketball_004_plus_minusGenerator from "../../challenges/basketball
 import * as basketball_004_plus_minusSolver from "../../challenges/basketball/004-plus-minus/reference-solution";
 import * as basketball_005_box_scoreGenerator from "../../challenges/basketball/005-box-score/generator";
 import * as basketball_005_box_scoreSolver from "../../challenges/basketball/005-box-score/reference-solution";
+import * as basketball_006_scoring_sequencesGenerator from "../../challenges/basketball/006-scoring-sequences/generator";
+import * as basketball_006_scoring_sequencesSolver from "../../challenges/basketball/006-scoring-sequences/reference-solution";
 import * as cars_001_speed_checkGenerator from "../../challenges/cars/001-speed-check/generator";
 import * as cars_001_speed_checkSolver from "../../challenges/cars/001-speed-check/reference-solution";
 import * as cars_002_plate_checkGenerator from "../../challenges/cars/002-plate-check/generator";
@@ -31,6 +35,8 @@ import * as cars_004_parking_feesGenerator from "../../challenges/cars/004-parki
 import * as cars_004_parking_feesSolver from "../../challenges/cars/004-parking-fees/reference-solution";
 import * as cars_005_van_parkingGenerator from "../../challenges/cars/005-van-parking/generator";
 import * as cars_005_van_parkingSolver from "../../challenges/cars/005-van-parking/reference-solution";
+import * as cars_006_faulty_odometerGenerator from "../../challenges/cars/006-faulty-odometer/generator";
+import * as cars_006_faulty_odometerSolver from "../../challenges/cars/006-faulty-odometer/reference-solution";
 import * as cyber_001_access_deniedGenerator from "../../challenges/cyber/001-access-denied/generator";
 import * as cyber_001_access_deniedSolver from "../../challenges/cyber/001-access-denied/reference-solution";
 import * as cyber_002_vigenere_cipherGenerator from "../../challenges/cyber/002-vigenere-cipher/generator";
@@ -41,6 +47,8 @@ import * as cyber_004_brute_force_alertGenerator from "../../challenges/cyber/00
 import * as cyber_004_brute_force_alertSolver from "../../challenges/cyber/004-brute-force-alert/reference-solution";
 import * as cyber_005_repair_the_byteGenerator from "../../challenges/cyber/005-repair-the-byte/generator";
 import * as cyber_005_repair_the_byteSolver from "../../challenges/cyber/005-repair-the-byte/reference-solution";
+import * as cyber_006_toy_rsaGenerator from "../../challenges/cyber/006-toy-rsa/generator";
+import * as cyber_006_toy_rsaSolver from "../../challenges/cyber/006-toy-rsa/reference-solution";
 import * as f1_001_fastest_lapGenerator from "../../challenges/f1/001-fastest-lap/generator";
 import * as f1_001_fastest_lapSolver from "../../challenges/f1/001-fastest-lap/reference-solution";
 import * as f1_002_championship_pointsGenerator from "../../challenges/f1/002-championship-points/generator";
@@ -51,6 +59,8 @@ import * as f1_004_fastest_stintGenerator from "../../challenges/f1/004-fastest-
 import * as f1_004_fastest_stintSolver from "../../challenges/f1/004-fastest-stint/reference-solution";
 import * as f1_005_race_leaderGenerator from "../../challenges/f1/005-race-leader/generator";
 import * as f1_005_race_leaderSolver from "../../challenges/f1/005-race-leader/reference-solution";
+import * as f1_006_endurance_raceGenerator from "../../challenges/f1/006-endurance-race/generator";
+import * as f1_006_endurance_raceSolver from "../../challenges/f1/006-endurance-race/reference-solution";
 import * as football_001_league_pointsGenerator from "../../challenges/football/001-league-points/generator";
 import * as football_001_league_pointsSolver from "../../challenges/football/001-league-points/reference-solution";
 import * as football_002_goal_differenceGenerator from "../../challenges/football/002-goal-difference/generator";
@@ -61,6 +71,8 @@ import * as football_004_league_tableGenerator from "../../challenges/football/0
 import * as football_004_league_tableSolver from "../../challenges/football/004-league-table/reference-solution";
 import * as football_005_head_to_headGenerator from "../../challenges/football/005-head-to-head/generator";
 import * as football_005_head_to_headSolver from "../../challenges/football/005-head-to-head/reference-solution";
+import * as football_006_never_behindGenerator from "../../challenges/football/006-never-behind/generator";
+import * as football_006_never_behindSolver from "../../challenges/football/006-never-behind/reference-solution";
 import * as medicine_001_heart_rateGenerator from "../../challenges/medicine/001-heart-rate/generator";
 import * as medicine_001_heart_rateSolver from "../../challenges/medicine/001-heart-rate/reference-solution";
 import * as medicine_002_fever_episodesGenerator from "../../challenges/medicine/002-fever-episodes/generator";
@@ -71,6 +83,8 @@ import * as medicine_004_gene_readerGenerator from "../../challenges/medicine/00
 import * as medicine_004_gene_readerSolver from "../../challenges/medicine/004-gene-reader/reference-solution";
 import * as medicine_005_scan_analysisGenerator from "../../challenges/medicine/005-scan-analysis/generator";
 import * as medicine_005_scan_analysisSolver from "../../challenges/medicine/005-scan-analysis/reference-solution";
+import * as medicine_006_monitor_beepsGenerator from "../../challenges/medicine/006-monitor-beeps/generator";
+import * as medicine_006_monitor_beepsSolver from "../../challenges/medicine/006-monitor-beeps/reference-solution";
 import * as mobility_001_bus_stopsGenerator from "../../challenges/mobility/001-bus-stops/generator";
 import * as mobility_001_bus_stopsSolver from "../../challenges/mobility/001-bus-stops/reference-solution";
 import * as mobility_002_left_behindGenerator from "../../challenges/mobility/002-left-behind/generator";
@@ -81,6 +95,8 @@ import * as mobility_004_green_waveGenerator from "../../challenges/mobility/004
 import * as mobility_004_green_waveSolver from "../../challenges/mobility/004-green-wave/reference-solution";
 import * as mobility_005_festival_blockGenerator from "../../challenges/mobility/005-festival-block/generator";
 import * as mobility_005_festival_blockSolver from "../../challenges/mobility/005-festival-block/reference-solution";
+import * as mobility_006_far_future_timetableGenerator from "../../challenges/mobility/006-far-future-timetable/generator";
+import * as mobility_006_far_future_timetableSolver from "../../challenges/mobility/006-far-future-timetable/reference-solution";
 import * as music_001_playlist_lengthGenerator from "../../challenges/music/001-playlist-length/generator";
 import * as music_001_playlist_lengthSolver from "../../challenges/music/001-playlist-length/reference-solution";
 import * as music_002_clippingGenerator from "../../challenges/music/002-clipping/generator";
@@ -91,6 +107,8 @@ import * as music_004_shuffle_repeatsGenerator from "../../challenges/music/004-
 import * as music_004_shuffle_repeatsSolver from "../../challenges/music/004-shuffle-repeats/reference-solution";
 import * as music_005_piano_rollGenerator from "../../challenges/music/005-piano-roll/generator";
 import * as music_005_piano_rollSolver from "../../challenges/music/005-piano-roll/reference-solution";
+import * as music_006_autoplayGenerator from "../../challenges/music/006-autoplay/generator";
+import * as music_006_autoplaySolver from "../../challenges/music/006-autoplay/reference-solution";
 
 type ChallengeModules = {
   generator: { generate(rng: DeterministicRng): GeneratedChallengeInput };
@@ -121,6 +139,10 @@ const challengeModules: Record<string, ChallengeModules> = {
     generator: ai_005_convolutionGenerator,
     solver: ai_005_convolutionSolver,
   },
+  "ai/006-sharding": {
+    generator: ai_006_shardingGenerator,
+    solver: ai_006_shardingSolver,
+  },
   "basketball/001-shot-chart": {
     generator: basketball_001_shot_chartGenerator,
     solver: basketball_001_shot_chartSolver,
@@ -140,6 +162,10 @@ const challengeModules: Record<string, ChallengeModules> = {
   "basketball/005-box-score": {
     generator: basketball_005_box_scoreGenerator,
     solver: basketball_005_box_scoreSolver,
+  },
+  "basketball/006-scoring-sequences": {
+    generator: basketball_006_scoring_sequencesGenerator,
+    solver: basketball_006_scoring_sequencesSolver,
   },
   "cars/001-speed-check": {
     generator: cars_001_speed_checkGenerator,
@@ -161,6 +187,10 @@ const challengeModules: Record<string, ChallengeModules> = {
     generator: cars_005_van_parkingGenerator,
     solver: cars_005_van_parkingSolver,
   },
+  "cars/006-faulty-odometer": {
+    generator: cars_006_faulty_odometerGenerator,
+    solver: cars_006_faulty_odometerSolver,
+  },
   "cyber/001-access-denied": {
     generator: cyber_001_access_deniedGenerator,
     solver: cyber_001_access_deniedSolver,
@@ -180,6 +210,10 @@ const challengeModules: Record<string, ChallengeModules> = {
   "cyber/005-repair-the-byte": {
     generator: cyber_005_repair_the_byteGenerator,
     solver: cyber_005_repair_the_byteSolver,
+  },
+  "cyber/006-toy-rsa": {
+    generator: cyber_006_toy_rsaGenerator,
+    solver: cyber_006_toy_rsaSolver,
   },
   "f1/001-fastest-lap": {
     generator: f1_001_fastest_lapGenerator,
@@ -201,6 +235,10 @@ const challengeModules: Record<string, ChallengeModules> = {
     generator: f1_005_race_leaderGenerator,
     solver: f1_005_race_leaderSolver,
   },
+  "f1/006-endurance-race": {
+    generator: f1_006_endurance_raceGenerator,
+    solver: f1_006_endurance_raceSolver,
+  },
   "football/001-league-points": {
     generator: football_001_league_pointsGenerator,
     solver: football_001_league_pointsSolver,
@@ -220,6 +258,10 @@ const challengeModules: Record<string, ChallengeModules> = {
   "football/005-head-to-head": {
     generator: football_005_head_to_headGenerator,
     solver: football_005_head_to_headSolver,
+  },
+  "football/006-never-behind": {
+    generator: football_006_never_behindGenerator,
+    solver: football_006_never_behindSolver,
   },
   "medicine/001-heart-rate": {
     generator: medicine_001_heart_rateGenerator,
@@ -241,6 +283,10 @@ const challengeModules: Record<string, ChallengeModules> = {
     generator: medicine_005_scan_analysisGenerator,
     solver: medicine_005_scan_analysisSolver,
   },
+  "medicine/006-monitor-beeps": {
+    generator: medicine_006_monitor_beepsGenerator,
+    solver: medicine_006_monitor_beepsSolver,
+  },
   "mobility/001-bus-stops": {
     generator: mobility_001_bus_stopsGenerator,
     solver: mobility_001_bus_stopsSolver,
@@ -261,6 +307,10 @@ const challengeModules: Record<string, ChallengeModules> = {
     generator: mobility_005_festival_blockGenerator,
     solver: mobility_005_festival_blockSolver,
   },
+  "mobility/006-far-future-timetable": {
+    generator: mobility_006_far_future_timetableGenerator,
+    solver: mobility_006_far_future_timetableSolver,
+  },
   "music/001-playlist-length": {
     generator: music_001_playlist_lengthGenerator,
     solver: music_001_playlist_lengthSolver,
@@ -280,6 +330,10 @@ const challengeModules: Record<string, ChallengeModules> = {
   "music/005-piano-roll": {
     generator: music_005_piano_rollGenerator,
     solver: music_005_piano_rollSolver,
+  },
+  "music/006-autoplay": {
+    generator: music_006_autoplayGenerator,
+    solver: music_006_autoplaySolver,
   },
 };
 

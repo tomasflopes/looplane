@@ -49,6 +49,7 @@ const examples: Record<string, { value: unknown; answer: string }> = {
     },
     answer: "27 1",
   },
+  "ai-006": { value: { gpus: 2, files: [7, 2, 5, 10, 8] }, answer: "18" },
   "basketball-001": { value: ["X", "2", "3", "1", "X", "2"], answer: "8" },
   "basketball-002": {
     value: [
@@ -85,6 +86,7 @@ const examples: Record<string, { value: unknown; answer: string }> = {
     },
     answer: "1 2 3",
   },
+  "basketball-006": { value: [3, 4, 5], answer: "24" },
   "cars-001": {
     value: { limit: 50, speeds: [48, 52, 50, 61, 35, 51] },
     answer: "3",
@@ -123,6 +125,7 @@ const examples: Record<string, { value: unknown; answer: string }> = {
     },
     answer: "1 2 4",
   },
+  "cars-006": { value: ["3", "5", "15", "39", "100"], answer: "136" },
   "cyber-001": {
     value: [200, 401, 404, 403, 200, 500, 401, 302],
     answer: "3",
@@ -198,6 +201,14 @@ const examples: Record<string, { value: unknown; answer: string }> = {
     ],
     answer: "1 3",
   },
+  "f1-006": {
+    value: { first: 100, duration: "1000", laps: [90, 80, 95] },
+    answer: "11 15",
+  },
+  "cyber-006": {
+    value: { modulus: 33, exponent: "7", messages: [2, 5, 10] },
+    answer: "53",
+  },
   "football-001": { value: "WWDLW", answer: "10" },
   "football-002": {
     value: ["H2-1", "A0-3", "H1-1", "A2-0", "H0-2"],
@@ -227,6 +238,7 @@ const examples: Record<string, { value: unknown; answer: string }> = {
     ],
     answer: "4 5 2",
   },
+  "football-006": { value: ["2-1", "1-2", "3-1", "2-2"], answer: "3 3" },
   "medicine-001": { value: [72, 58, 100, 101, 60, 45], answer: "3" },
   "medicine-002": {
     value: [368, 380, 384, 379, 391, 382, 380, 370],
@@ -250,6 +262,10 @@ const examples: Record<string, { value: unknown; answer: string }> = {
       ],
     },
     answer: "2 4",
+  },
+  "medicine-006": {
+    value: { duration: "100", patients: ["4 6", "5 10", "7 9"] },
+    answer: "19 2",
   },
   "mobility-001": { value: [3, 7, 2, 5], answer: "17" },
   "mobility-002": {
@@ -294,6 +310,13 @@ const examples: Record<string, { value: unknown; answer: string }> = {
     },
     answer: "18 1 1",
   },
+  "mobility-006": {
+    value: {
+      minute: "100",
+      lines: ["10 0 1000", "7 2 50", "3 1 500", "25 5 1000"],
+    },
+    answer: "2 56",
+  },
   "music-001": { value: [200, 185, 3600], answer: "1:06:25" },
   "music-002": {
     value: {
@@ -318,10 +341,18 @@ const examples: Record<string, { value: unknown; answer: string }> = {
     ],
     answer: "7 4 2",
   },
+  "music-006": {
+    value: {
+      start: 1,
+      plays: "11",
+      songs: ["2 100", "3 200", "4 150", "2 50", "1 300"],
+    },
+    answer: "2 1500",
+  },
 };
 
 describe("challenge catalogue", () => {
-  it("has five challenges in every theme, ending on an advanced matrix one", async () => {
+  it("has six challenges in every theme: an advanced matrix one at level 5 and a brute-force trap at level 6", async () => {
     const definitions = await loadChallenges(true);
     const byTheme = new Map<string, typeof definitions>();
     for (const d of definitions)
@@ -341,10 +372,12 @@ describe("challenge catalogue", () => {
       "music",
     ]);
     for (const list of byTheme.values()) {
-      expect(list).toHaveLength(5);
-      const last = list.find((d) => d.metadata.sequence === 5)!;
-      expect(last.metadata.difficulty).toBe("advanced");
-      expect(last.metadata.input.type).toBe("integer-matrix");
+      expect(list).toHaveLength(6);
+      const matrix = list.find((d) => d.metadata.sequence === 5)!;
+      expect(matrix.metadata.difficulty).toBe("advanced");
+      expect(matrix.metadata.input.type).toBe("integer-matrix");
+      const trap = list.find((d) => d.metadata.sequence === 6)!;
+      expect(trap.metadata.difficulty).toBe("advanced");
       for (const d of list.filter((d) => d.metadata.sequence < 5))
         expect(d.metadata.difficulty).not.toBe("advanced");
     }
