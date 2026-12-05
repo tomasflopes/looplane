@@ -7,7 +7,7 @@ You start the app on song `S` and leave it running for **`K` plays**. The first 
 1. Which song is the **`K`-th** play.
 2. How many **seconds** of music were played in total over the `K` plays.
 
-`K` is huge, around **10¹⁵**. A loop that plays one song per step would need **days**, even at a billion steps per second. You need a smarter way.
+`K` is between 10¹⁴ and 10¹⁵.
 
 Your input starts with the number of songs, `S` and `K`. Then comes one line per song, from song 1 up: the song autoplay picks after it, and the song's length in seconds. Submit the song number and the total seconds.
 

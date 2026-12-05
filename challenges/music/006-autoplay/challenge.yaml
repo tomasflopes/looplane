@@ -1,10 +1,10 @@
-id: music-004
-version: 3
+id: music-006
+version: 1
 theme: music
-sequence: 4
+sequence: 6
 title: Autoplay
 subtitle: Find what is playing after a quadrillion songs
-difficulty: intermediate
+difficulty: advanced
 publishedAt: 2026-12-05T00:00:00Z
 input:
   type: string-list

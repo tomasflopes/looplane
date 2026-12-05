@@ -16,7 +16,7 @@ pnpm run challenges:sync
 pnpm run dev
 ```
 
-`db:seed` creates the four themes and the configured admin (`ADMIN_PASSWORD` must be at least 10 characters). `challenges:sync` validates and imports the 20 repository-owned challenges (5 per theme). Production deployment runs `pnpm run challenges:sync` before `pnpm run build` / `pnpm run start`.
+`db:seed` creates the four themes and the configured admin (`ADMIN_PASSWORD` must be at least 10 characters). `challenges:sync` validates and imports the repository-owned challenges (6 per theme). Production deployment runs `pnpm run challenges:sync` before `pnpm run build` / `pnpm run start`.
 
 Useful commands: `pnpm run challenges:validate`, `pnpm test`, `pnpm run build`, and `pnpm run start`.
 

@@ -1,0 +1,12 @@
+id: mobility-006
+version: 1
+theme: mobility
+sequence: 6
+title: Far-Future Timetable
+subtitle: Count bus departures without waiting for the buses
+difficulty: advanced
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

@@ -1,0 +1,12 @@
+id: cars-006
+version: 1
+theme: cars
+sequence: 6
+title: Faulty Odometer
+subtitle: Work out the real distance from an odometer that skips a digit
+difficulty: advanced
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: string-list
+output:
+  type: integer

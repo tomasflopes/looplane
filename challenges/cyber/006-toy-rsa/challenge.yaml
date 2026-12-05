@@ -1,0 +1,12 @@
+id: cyber-006
+version: 1
+theme: cyber
+sequence: 6
+title: Toy RSA
+subtitle: Encrypt messages with a huge exponent
+difficulty: advanced
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: integer-list
+output:
+  type: integer
