@@ -7,7 +7,7 @@ You find the loop by remembering, for each song, **which play it first appeared 
 Keep a second array of running totals: `total[i]` is the seconds of the first `i` plays. Then the rest is arithmetic:
 
 - `after = K − tail` plays happen after the tail.
-- `laps = after / loop` full loops, and `rest = after % loop` songs into one more.
+- `laps = after / loop` full loops and `rest = after % loop` songs into one more.
 - The seconds are `total[tail] + laps × loopSeconds + (total[tail + rest] − total[tail])`.
 
 ```java

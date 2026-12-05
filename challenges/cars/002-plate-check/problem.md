@@ -1,6 +1,6 @@
 # Plate Check
 
-A car park camera reads number plates, but it sometimes misreads them. A Portuguese plate has **three pairs** of characters separated by hyphens, like `AB-12-CD`. Each pair is either two **capital letters** or two **digits**, and only these four layouts exist:
+A car park camera reads number plates, but it sometimes misreads them. A Portuguese plate has **three pairs** of characters separated by hyphens, like `AB-12-CD`. Each pair is either two **capital letters** or two **digits** and only these four layouts exist:
 
 | Layout     | Example    |
 | ---------- | ---------- |
@@ -27,4 +27,4 @@ ab-12-cd
 AB-12-CD
 ```
 
-`AB-CD-12` and `12-34-56` use layouts that do not exist, and `ab-12-cd` is in lowercase. The answer is `3`.
+`AB-CD-12` and `12-34-56` use layouts that do not exist and `ab-12-cd` is in lowercase. The answer is `3`.

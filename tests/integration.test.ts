@@ -12,7 +12,7 @@ import { currentVersionOf, makeStudent, uniqueEmail } from "./helpers";
 
 /**
  * These exercise the paths that only break under a real database: the
- * per-student serialisation, the single-use invite, and the availability
+ * per-student serialisation, the single-use invite and the availability
  * rules. They go through the ports, so they are also the contract any new
  * database adapter has to pass.
  *

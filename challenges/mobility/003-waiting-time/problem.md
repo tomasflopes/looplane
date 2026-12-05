@@ -1,6 +1,6 @@
 # Waiting Time
 
-A bus line has a fixed timetable, and every bus has room for `C` passengers. Passengers arrive at the stop throughout the day and queue in the order they arrive.
+A bus line has a fixed timetable and every bus has room for `C` passengers. Passengers arrive at the stop throughout the day and queue in the order they arrive.
 
 When a bus departs, it takes passengers from the **front of the queue**, as long as they arrived **at or before** the departure time and there are seats left. Anyone who does not fit waits for the next bus.
 
@@ -11,7 +11,7 @@ For every passenger who gets on a bus, their **waiting time** is the departure t
 
 Submit both numbers on one line, separated by one space.
 
-Your input has five lines: `C`, the number of buses, the departure times, the number of passengers, and the arrival times. All times are `HH:MM` on the same day, and both lists are in time order.
+Your input has five lines: `C`, the number of buses, the departure times, the number of passengers and the arrival times. All times are `HH:MM` on the same day and both lists are in time order.
 
 Example input:
 

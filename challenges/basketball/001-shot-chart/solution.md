@@ -1,6 +1,6 @@
 # Mixed symbols
 
-The shots are a mix of a letter and digits, so read each one as a `String`. A miss adds nothing, and any other symbol is a number you can convert with `Integer.parseInt`.
+The shots are a mix of a letter and digits, so read each one as a `String`. A miss adds nothing and any other symbol is a number you can convert with `Integer.parseInt`.
 
 ```java
 Scanner in = new Scanner(System.in);

@@ -21,4 +21,4 @@ Example input:
 H2-1 A0-3 H1-1 A2-0 H0-2
 ```
 
-Your club scored 2, 3, 1, 0 and 0 goals, which is 6, and conceded 1, 0, 1, 2 and 2, which is also 6. Away, it scored 3 and 0. The answer is `0 3`.
+Your club scored 2, 3, 1, 0 and 0 goals, which is 6 and conceded 1, 0, 1, 2 and 2, which is also 6. Away, it scored 3 and 0. The answer is `0 3`.

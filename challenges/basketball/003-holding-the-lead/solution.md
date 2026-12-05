@@ -1,6 +1,6 @@
 # Turn the clock into elapsed time
 
-A countdown clock is awkward to subtract, so convert every basket into **seconds since the start of the game**. Quarter `q` ends at `q × 720` seconds, and the clock shows how much of it is left:
+A countdown clock is awkward to subtract, so convert every basket into **seconds since the start of the game**. Quarter `q` ends at `q × 720` seconds and the clock shows how much of it is left:
 
 ```text
 elapsed = q × 720 − (minutes × 60 + seconds)
@@ -8,7 +8,7 @@ elapsed = q × 720 − (minutes × 60 + seconds)
 
 Then keep the score and the time of the previous basket. Before applying a basket, the score has been the same since the previous one, so if the home team was ahead, add the gap. After the last basket, add the time until the final buzzer, 2,880 seconds.
 
-For lead changes, remember the **last team that led**, and ignore ties.
+For lead changes, remember the **last team that led** and ignore ties.
 
 ```java
 Scanner in = new Scanner(System.in);

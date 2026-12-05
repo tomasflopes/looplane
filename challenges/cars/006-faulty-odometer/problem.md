@@ -1,6 +1,6 @@
 # Faulty Odometer
 
-A batch of cars was fitted with a faulty odometer: it **never shows the digit 4**. When it should move to a number containing a 4, it **skips** to the next number without one. So after `3` it shows `5`, after `39` it shows `50`, and after `399` it shows `500`. Every skipped number is still one kilometre less than it looks.
+A batch of cars was fitted with a faulty odometer: it **never shows the digit 4**. When it should move to a number containing a 4, it **skips** to the next number without one. So after `3` it shows `5`, after `39` it shows `50` and after `399` it shows `500`. Every skipped number is still one kilometre less than it looks.
 
 For example, a reading of `15` means the car has really driven 13 km: the odometer showed 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 and 15, skipping 4 and 14.
 

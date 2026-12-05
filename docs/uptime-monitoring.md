@@ -1,7 +1,7 @@
 # Uptime monitoring
 
 Monitor `GET /api/health`. It runs `SELECT 1` against Postgres, is never cached
-(`force-dynamic`), and answers:
+(`force-dynamic`) and answers:
 
 | State                      | Status                     | Body                       |
 | -------------------------- | -------------------------- | -------------------------- |
@@ -24,7 +24,7 @@ page when you sign up.
 3. Name: `Looplane staging` (add a second monitor for production later).
 4. URL: `https://<your-domain>/api/health`
 5. Interval: 5 minutes. Request timeout: 30 seconds or lower if offered.
-6. Alert contacts: add at least two people. Enable email, and the mobile push
+6. Alert contacts: add at least two people. Enable email and the mobile push
    notification from the UptimeRobot app.
 7. Save, then check that the monitor shows **Up**.
 

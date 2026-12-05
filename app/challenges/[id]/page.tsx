@@ -158,7 +158,7 @@ export default async function ChallengePage({
               </p>
               <p className="mt-1 text-sm text-violet-700">
                 You revealed it on {status.revealedAt.toLocaleString()}. This
-                challenge no longer takes answers, and the next one in{" "}
+                challenge no longer takes answers and the next one in{" "}
                 {row.theme.name} is unlocked. Try writing the program yourself
                 from the walkthrough.
               </p>
@@ -192,7 +192,7 @@ export default async function ChallengePage({
                     </summary>
                     <p className="mt-2 text-sm text-slate-600">
                       This ends the challenge without solving it: it will no
-                      longer take answers, and your teacher will see that you
+                      longer take answers and your teacher will see that you
                       revealed it. The next challenge in {row.theme.name} will
                       unlock.
                     </p>

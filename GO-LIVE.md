@@ -21,7 +21,7 @@ person. Tick each box before real students sign in.
 - [ ] **Backups.** On Supabase use the Pro plan's backups (free has none and
       pauses when idle). With Docker, nothing backs up the `postgres_data` volume. Schedule
       `docker compose exec -T db pg_dump -U challenge_platform challenge_platform | gzip > backup.sql.gz`
-      off the machine, and do one restore test.
+      off the machine and do one restore test.
 - [x] **Privacy / consent.** Privacy notice is at `/privacy` (adults only, so
       no parental consent). Re-check it if a school adopts Looplane, or if the
       students' age, the hosting region or the retention rule changes. "Delete"

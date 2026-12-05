@@ -5,7 +5,7 @@ A box score tracks five stats for a player in each game: **points**, **rebounds*
 - A **double-double** is a game with **10 or more** in **at least two** of the five stats.
 - A **triple-double** is a game with 10 or more in **at least three** of them.
 
-A triple-double is also a double-double, so count it in both. Any two stats can make a double-double, including steals and blocks, and a game with four stats of 10 or more still counts once.
+A triple-double is also a double-double, so count it in both. Any two stats can make a double-double, including steals and blocks and a game with four stats of 10 or more still counts once.
 
 Your input starts with the number of games. Each line after that is one game: points, rebounds, assists, steals and blocks. Submit two numbers: the double-doubles, then the triple-doubles.
 

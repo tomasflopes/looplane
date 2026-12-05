@@ -30,4 +30,4 @@ The running totals after each lap are:
 | 2      | 84500 | 168700 | 253700 | 339300 |
 | 3      | 86000 | 168000 | 252800 | 338200 |
 
-Driver 2 leads after lap 1, then driver 3 leads after laps 2, 3 and 4. That is 1 lead change, and driver 3 led the most laps. The answer is `1 3`.
+Driver 2 leads after lap 1, then driver 3 leads after laps 2, 3 and 4. That is 1 lead change and driver 3 led the most laps. The answer is `1 3`.

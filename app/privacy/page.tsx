@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy notice - Looplane",
-  description: "What Looplane stores about you, why, and for how long.",
+  description: "What Looplane stores about you, why and for how long.",
 };
 
 export default function PrivacyPage() {
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Your work:</strong> every answer you submit, whether it was
-          correct, which attempt it was, and when you sent it. We also keep, for
+          correct, which attempt it was and when you sent it. We also keep, for
           each challenge, how many attempts you made, when you started and when
           you solved it.
         </li>
@@ -61,10 +61,10 @@ export default function PrivacyPage() {
       <h2>What we do not do</h2>
       <ul>
         <li>
-          No advertising, and we do not sell or share your data for profit.
+          No advertising and we do not sell or share your data for profit.
         </li>
         <li>
-          No analytics or tracking tools, and no third-party scripts or fonts in
+          No analytics or tracking tools and no third-party scripts or fonts in
           the pages.
         </li>
         <li>
@@ -82,7 +82,7 @@ export default function PrivacyPage() {
 
       <h2>Why we use your data</h2>
       <p>
-        To let you sign in, to show you your progress, and to let your teacher
+        To let you sign in, to show you your progress and to let your teacher
         see how the class is doing. Legal basis: our legitimate interest in
         running the course you signed up for. Because Looplane is for adults
         only, no parental consent is needed.
@@ -117,7 +117,7 @@ export default function PrivacyPage() {
       <h2>Your rights</h2>
       <p>
         You can ask us to show you the data we hold about you, correct it,
-        delete it, or stop using it for a purpose, and you can object to how it
+        delete it, or stop using it for a purpose and you can object to how it
         is used. Deleting a student account removes their name, email, answers,
         progress and class membership from Looplane. Ask by emailing the contact
         above. We will answer within one month.

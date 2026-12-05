@@ -18,7 +18,7 @@ export type AdminStudent = {
 /**
  * Every student with the roll-up a teacher needs on the students screen:
  * which class they are in, whether their invite has been redeemed, when they
- * were last seen, and how much they have solved.
+ * were last seen and how much they have solved.
  */
 export async function listStudents(): Promise<AdminStudent[]> {
   return (await database.reports.studentRollups()).map((r) => ({

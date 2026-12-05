@@ -21,7 +21,7 @@ Example input:
 
 The bright cells are the `5`, the `7` in row 2, the `8`, the `6` and the `7` in row 3.
 
-- Hot spots: the `7` in row 2 is brighter than all 8 cells around it, including the diagonal `5` and `6`. The `8` is brighter than its 5 neighbours. The `5` has a `7` diagonally next to it, the `6` has the `7` above-left, and the `7` in row 3 has the `8` above it. That gives 2.
+- Hot spots: the `7` in row 2 is brighter than all 8 cells around it, including the diagonal `5` and `6`. The `8` is brighter than its 5 neighbours. The `5` has a `7` diagonally next to it, the `6` has the `7` above-left and the `7` in row 3 has the `8` above it. That gives 2.
 - Edge cells: the `5`, the `7` in row 2, the `8` and the `6` all have a dim cell directly next to them. The `7` in row 3 is surrounded only by the `8`, the `6` and the outside, so it is not an edge cell. That gives 4.
 
 The answer is `2 4`.

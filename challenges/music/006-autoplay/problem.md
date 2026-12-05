@@ -9,7 +9,7 @@ You start the app on song `S` and leave it running for **`K` plays**. The first 
 
 `K` is between 10¹⁴ and 10¹⁵.
 
-Your input starts with the number of songs, `S` and `K`. Then comes one line per song, from song 1 up: the song autoplay picks after it, and the song's length in seconds. Submit the song number and the total seconds.
+Your input starts with the number of songs, `S` and `K`. Then comes one line per song, from song 1 up: the song autoplay picks after it and the song's length in seconds. Submit the song number and the total seconds.
 
 Example input:
 

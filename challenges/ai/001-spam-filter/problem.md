@@ -4,7 +4,7 @@ A spam filter labelled a batch of emails: `S` for spam and `H` for "ham", the na
 
 How many emails did the filter get **right**? An email counts when the filter's label and the correct label are the same.
 
-Your input has two lines of the same length. The first line is the filter's labels and the second is the correct labels, in the same order: the first letter of each line is the first email, and so on.
+Your input has two lines of the same length. The first line is the filter's labels and the second is the correct labels, in the same order: the first letter of each line is the first email and so on.
 
 Example input:
 

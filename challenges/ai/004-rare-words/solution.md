@@ -23,4 +23,4 @@ while (i < words.size()) {
 System.out.println(once + " " + distinct);
 ```
 
-Watch the empty string: when the text starts with a quote, `split` returns an empty first piece, which is not a word. Sorting costs **O(n log n)**, and the run count is one more pass.
+Watch the empty string: when the text starts with a quote, `split` returns an empty first piece, which is not a word. Sorting costs **O(n log n)** and the run count is one more pass.

@@ -1,6 +1,6 @@
 # Parsing each result
 
-Read each result as a `String`. Handle `DNF` first, then check for a trailing `F`, cut it off, and turn what is left into a number.
+Read each result as a `String`. Handle `DNF` first, then check for a trailing `F`, cut it off and turn what is left into a number.
 
 ```java
 int[] points = {25, 18, 15, 12, 10, 8, 6, 4, 2, 1};

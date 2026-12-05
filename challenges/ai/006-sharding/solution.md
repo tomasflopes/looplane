@@ -1,6 +1,6 @@
 # Guess the answer, then check it
 
-Turn the question around: given a size limit `X`, **can** the files be split into at most `K` shards of at most `X` bytes? That is easy to check greedily. Fill a GPU until the next file would go over `X`, then move on to a new GPU, and count the GPUs used.
+Turn the question around: given a size limit `X`, **can** the files be split into at most `K` shards of at most `X` bytes? That is easy to check greedily. Fill a GPU until the next file would go over `X`, then move on to a new GPU and count the GPUs used.
 
 If a limit works, every bigger limit works too. So **binary search** on `X`. The answer is at least the biggest file and at most the sum of all files. Halve that range until it is a single number.
 

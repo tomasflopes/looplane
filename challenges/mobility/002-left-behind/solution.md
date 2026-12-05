@@ -1,6 +1,6 @@
 # Simulating the bus
 
-Keep the current load and follow the rules in order: people get off first, then the free seats are `C - load`, and the number who board is the smaller of "waiting" and "free seats".
+Keep the current load and follow the rules in order: people get off first, then the free seats are `C - load` and the number who board is the smaller of "waiting" and "free seats".
 
 ```java
 Scanner in = new Scanner(System.in);

@@ -1,6 +1,6 @@
 # Indexes instead of names
 
-Keep the stock in an array of 8, and refer to each type by its position in the list `O- O+ A- A+ B- B+ AB- AB+`. A small method turns a name into its index, and another decides compatibility. The preference order is then just an array of indexes: `7, 6, 5, 4, 3, 2, 1, 0`, with the patient's own type tried first.
+Keep the stock in an array of 8 and refer to each type by its position in the list `O- O+ A- A+ B- B+ AB- AB+`. A small method turns a name into its index and another decides compatibility. The preference order is then just an array of indexes: `7, 6, 5, 4, 3, 2, 1, 0`, with the patient's own type tried first.
 
 ```java
 static String[] TYPES = {"O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"};

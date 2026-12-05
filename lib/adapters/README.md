@@ -20,7 +20,7 @@ cannot erode by accident.
 Database`.
 2. Implement every repository. The contract notes at the top of
    `lib/ports/index.ts` are binding: ordering, `UniqueViolationError` on
-   duplicates, cascading user deletion, and atomic `transaction`.
+   duplicates, cascading user deletion and atomic `transaction`.
 3. `transaction(work, { serializeOn })` must run `work` atomically and make
    transactions sharing a `serializeOn` key run one at a time. (Postgres: an
    advisory lock. Elsewhere: a row lock, a mutex, a queue.) The submission flow

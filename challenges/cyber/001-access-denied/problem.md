@@ -1,6 +1,6 @@
 # Access Denied
 
-A web server writes an HTTP **status code** for every request it answers. `200` means everything went fine, `404` means the page does not exist, and so on.
+A web server writes an HTTP **status code** for every request it answers. `200` means everything went fine, `404` means the page does not exist and so on.
 
 Two codes mean the server **refused** someone:
 

@@ -6,7 +6,7 @@ A **piano roll** shows music as a grid. Each row is one pitch and each column is
 - `1`: the pitch is sounding.
 - `2`: the pitch is **struck**: a new note starts here, even if the same pitch was already sounding just before.
 
-A **note** is a run of sounding cells in one row. It starts at a `2`, or at a `1` that comes right after a `0` (or at the start of the row). It goes on through the `1`s that follow, and ends at a `0`, at the next `2`, or at the end of the row. Its **length** is how many cells it covers.
+A **note** is a run of sounding cells in one row. It starts at a `2`, or at a `1` that comes right after a `0` (or at the start of the row). It goes on through the `1`s that follow and ends at a `0`, at the next `2`, or at the end of the row. Its **length** is how many cells it covers.
 
 Find three things:
 

@@ -1,6 +1,6 @@
 # Three loops, one after the other
 
-Build the feature map with four nested loops: two over the positions and two over the kernel. Apply ReLU with `Math.max(0, sum)` as you store each value. Then walk over the feature map in steps of 2, and stop while a full block still fits. That condition, `r + 1 < rows`, is what drops an odd last row or column.
+Build the feature map with four nested loops: two over the positions and two over the kernel. Apply ReLU with `Math.max(0, sum)` as you store each value. Then walk over the feature map in steps of 2 and stop while a full block still fits. That condition, `r + 1 < rows`, is what drops an odd last row or column.
 
 ```java
 Scanner in = new Scanner(System.in);

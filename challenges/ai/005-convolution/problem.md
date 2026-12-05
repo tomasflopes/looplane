@@ -6,9 +6,9 @@ A convolutional neural network looks at an image in three steps. You will run al
 
 **2. ReLU.** Replace every negative number in the feature map with 0.
 
-**3. Max pooling.** Cut the feature map into 2 × 2 blocks, starting at the top-left corner, and keep only the largest number of each block. If the feature map has an odd number of rows or columns, the **last row or column is dropped**: it never forms a full block.
+**3. Max pooling.** Cut the feature map into 2 × 2 blocks, starting at the top-left corner and keep only the largest number of each block. If the feature map has an odd number of rows or columns, the **last row or column is dropped**: it never forms a full block.
 
-Submit two numbers: the **sum** of the pooled map, and how many of its cells are **0**.
+Submit two numbers: the **sum** of the pooled map and how many of its cells are **0**.
 
 Your input starts with the kernel on 3 lines. Then comes a line with `R` and `C`, then the image, one row per line.
 

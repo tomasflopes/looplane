@@ -1,11 +1,11 @@
 # Purple Sectors
 
-A lap is split into **three sectors**, and the timing screen records the time of each one in milliseconds. During a long session the engineers track two things:
+A lap is split into **three sectors** and the timing screen records the time of each one in milliseconds. During a long session the engineers track two things:
 
 1. **Personal best laps.** A lap whose total time (the three sectors added up) is **strictly faster** than every earlier lap.
-2. **Purple sectors.** A sector time that is **strictly faster** than every earlier time **in that same sector**. Sector 1 is only compared with other sector 1 times, and so on.
+2. **Purple sectors.** A sector time that is **strictly faster** than every earlier time **in that same sector**. Sector 1 is only compared with other sector 1 times and so on.
 
-The first lap is always a personal best, and all three of its sectors are purple.
+The first lap is always a personal best and all three of its sectors are purple.
 
 Count both. Submit the number of personal best laps and the number of purple sectors on one line, separated by one space.
 

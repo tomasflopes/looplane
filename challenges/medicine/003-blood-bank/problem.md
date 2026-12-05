@@ -9,12 +9,12 @@ A donor type is **compatible** with a patient when **both** rules hold:
 
 Each request is handled like this:
 
-- If the total compatible stock is **less** than the units requested, the patient is **not served**, and no stock is used.
+- If the total compatible stock is **less** than the units requested, the patient is **not served** and no stock is used.
 - Otherwise the request is filled in full. Units come from the patient's **own type** first. If that is not enough, they come from the other compatible types in this order: `AB+`, `AB-`, `B+`, `B-`, `A+`, `A-`, `O+`, `O-`. This keeps `O-`, which anyone can receive, for last.
 
-How many patients were served, and how many `O-` units are left at the end? Submit both numbers on one line, separated by one space.
+How many patients were served and how many `O-` units are left at the end? Submit both numbers on one line, separated by one space.
 
-Your input starts with the stock of each type, in the order `O- O+ A- A+ B- B+ AB- AB+`. Then comes the number of requests, and one request per line: the patient's type and the units needed.
+Your input starts with the stock of each type, in the order `O- O+ A- A+ B- B+ AB- AB+`. Then comes the number of requests and one request per line: the patient's type and the units needed.
 
 Example input:
 

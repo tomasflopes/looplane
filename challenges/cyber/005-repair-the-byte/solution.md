@@ -2,7 +2,7 @@
 
 `Integer.parseInt(text, 16)` reads a hexadecimal number. Once the grid is in ordinary integers, finding the bad row and column works exactly like any checksum check.
 
-To repair the value, look at how far off the row is: `(actualSum - checksum) mod 256` is how much the damaged value grew by. Subtract it, and wrap round with mod 256 again. `String.format("%02X", n)` turns the answer back into two capital hex digits.
+To repair the value, look at how far off the row is: `(actualSum - checksum) mod 256` is how much the damaged value grew by. Subtract it and wrap round with mod 256 again. `String.format("%02X", n)` turns the answer back into two capital hex digits.
 
 ```java
 Scanner in = new Scanner(System.in);

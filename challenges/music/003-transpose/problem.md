@@ -6,7 +6,7 @@ Western music uses 12 notes that repeat in a circle:
 C  C#  D  D#  E  F  F#  G  G#  A  A#  B
 ```
 
-After `B` the circle starts again at `C`. Each step is one **semitone**. A `#` (sharp) raises a note by one semitone, and a `b` (flat) lowers it by one. So the same note can have two names: `Db` is `C#`, `Eb` is `D#`, `Gb` is `F#`, `Ab` is `G#` and `Bb` is `A#`.
+After `B` the circle starts again at `C`. Each step is one **semitone**. A `#` (sharp) raises a note by one semitone and a `b` (flat) lowers it by one. So the same note can have two names: `Db` is `C#`, `Eb` is `D#`, `Gb` is `F#`, `Ab` is `G#` and `Bb` is `A#`.
 
 To **transpose** a melody, move every note by the same number of semitones `K`. A positive `K` moves up and a negative one moves down. `K` can be more than 12 in either direction, which goes round the circle more than once.
 

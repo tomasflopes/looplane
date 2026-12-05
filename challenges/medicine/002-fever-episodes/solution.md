@@ -1,6 +1,6 @@
 # Spotting where a run starts
 
-A new episode starts on a fever reading whose run counter is still 0, which means the reading before it was normal. Count those starts, and track the length of the current run to find the longest.
+A new episode starts on a fever reading whose run counter is still 0, which means the reading before it was normal. Count those starts and track the length of the current run to find the longest.
 
 ```java
 Scanner in = new Scanner(System.in).useLocale(Locale.US);

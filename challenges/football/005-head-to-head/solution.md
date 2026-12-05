@@ -1,6 +1,6 @@
 # Visit each match once
 
-Each match appears twice in the grid, once from each side. Loop over the pairs with `j > i` so every match is counted exactly once, and read both scores from the two mirrored cells. Keep four arrays indexed by team: points, goals scored, goals conceded and draws.
+Each match appears twice in the grid, once from each side. Loop over the pairs with `j > i` so every match is counted exactly once and read both scores from the two mirrored cells. Keep four arrays indexed by team: points, goals scored, goals conceded and draws.
 
 Then pick the champion with one pass. A team replaces the current best only if it is **strictly** better by the rules, which keeps the lower number on a full tie.
 

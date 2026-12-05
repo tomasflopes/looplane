@@ -1,6 +1,6 @@
 # A window over the accepted requests
 
-Convert each time to seconds since midnight. Keep the accepted times in an array, in order, and an index `start` that marks the oldest one still inside the 60-second window. Before deciding on a new request, move `start` past everything that is 60 or more seconds old. The number of recent accepted requests is then `accepted - start`.
+Convert each time to seconds since midnight. Keep the accepted times in an array, in order and an index `start` that marks the oldest one still inside the 60-second window. Before deciding on a new request, move `start` past everything that is 60 or more seconds old. The number of recent accepted requests is then `accepted - start`.
 
 ```java
 static int seconds(String time) {

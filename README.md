@@ -1,6 +1,6 @@
 # Looplane programming challenge
 
-Looplane is a single Next.js + PostgreSQL application for students to solve short programming challenges by submitting **output text only**. It never compiles or executes student programs. Challenge definitions, generators, reference solvers, and Markdown live in the repository; PostgreSQL stores only product state and synchronized metadata.
+Looplane is a single Next.js + PostgreSQL application for students to solve short programming challenges by submitting **output text only**. It never compiles or executes student programs. Challenge definitions, generators, reference solvers and Markdown live in the repository; PostgreSQL stores only product state and synchronized metadata.
 
 ## Setup
 
@@ -18,7 +18,7 @@ pnpm run dev
 
 `db:seed` creates the four themes and the configured admin (`ADMIN_PASSWORD` must be at least 10 characters). `challenges:sync` validates and imports the repository-owned challenges (6 per theme). Production deployment runs `pnpm run challenges:sync` before `pnpm run build` / `pnpm run start`.
 
-Useful commands: `pnpm run challenges:validate`, `pnpm test`, `pnpm run build`, and `pnpm run start`.
+Useful commands: `pnpm run challenges:validate`, `pnpm test`, `pnpm run build` and `pnpm run start`.
 
 ### Docker Compose
 
@@ -28,7 +28,7 @@ The included Compose stack runs the Next.js app and PostgreSQL together. Copy `.
 docker compose up --build
 ```
 
-The app waits for PostgreSQL, applies migrations, idempotently seeds themes/admin, synchronizes challenge metadata, and starts at `http://localhost:3000`. PostgreSQL is also available to local Prisma commands at `localhost:${POSTGRES_PORT:-5432}`. Data survives container recreation in the named `postgres_data` volume. Stop it with `docker compose down`; append `-v` only when you explicitly want to remove all local database data.
+The app waits for PostgreSQL, applies migrations, idempotently seeds themes/admin, synchronizes challenge metadata and starts at `http://localhost:3000`. PostgreSQL is also available to local Prisma commands at `localhost:${POSTGRES_PORT:-5432}`. Data survives container recreation in the named `postgres_data` volume. Stop it with `docker compose down`; append `-v` only when you explicitly want to remove all local database data.
 
 `APP_PORT` changes the published port of the app (default `3000`). PostgreSQL is published on loopback only. The container runs as an unprivileged user, restarts itself, gives up with a clear error if migrations cannot apply (instead of looping forever) and exposes `GET /api/health` (a database round trip) to Docker and uptime monitors.
 
@@ -45,23 +45,23 @@ For a plain-HTTP demo on a LAN set `COOKIE_SECURE=false`, otherwise nobody can s
 
 ## Deploying on Vercel + Supabase
 
-The app runs as serverless functions on Vercel with Supabase as the database. Challenge files are bundled with the functions (`outputFileTracingIncludes`), `postinstall` generates the Prisma client, and `vercel-build` migrates, seeds and syncs challenges before building. Only **production** deploys touch the database; previews skip those steps.
+The app runs as serverless functions on Vercel with Supabase as the database. Challenge files are bundled with the functions (`outputFileTracingIncludes`), `postinstall` generates the Prisma client and `vercel-build` migrates, seeds and syncs challenges before building. Only **production** deploys touch the database; previews skip those steps.
 
 1. **Supabase**: create a project. Under _Connect_ copy two connection strings (replace the password; URL-encode special characters):
    - `DATABASE_URL` = **transaction pooler** (port `6543`), with `?pgbouncer=true&connection_limit=1` appended. Used by the running app.
    - `DIRECT_URL` = **session pooler** (port `5432`, same `*.pooler.supabase.com` host). Used only by migrations. Do not use the `db.<ref>.supabase.co` host: it is IPv6-only on the free plan and Vercel builds cannot reach it.
 2. **Vercel**: import the repository (it detects Next.js and pnpm). Add these environment variables for **Production only**: `DATABASE_URL`, `DIRECT_URL`, `SESSION_SECRET`, `CHALLENGE_SERVER_SECRET`, `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`. Leave `COOKIE_SECURE` unset. Pick the function region closest to your Supabase region.
-3. Deploy. The first production build creates the tables, the themes and the admin, and publishes the challenges. Sign in at `/login` with the admin email and password.
+3. Deploy. The first production build creates the tables, the themes and the admin and publishes the challenges. Sign in at `/login` with the admin email and password.
 
 Notes:
 
 - Row level security is enabled on every table (migration `enable_rls`), so Supabase's public REST API and anon key expose nothing. `tests/rls.test.ts` fails if a future migration adds a table without it.
-- Each production deploy re-applies migrations, resets the admin password from `ADMIN_PASSWORD`, and refuses to publish if a released challenge version changed on disk.
+- Each production deploy re-applies migrations, resets the admin password from `ADMIN_PASSWORD` and refuses to publish if a released challenge version changed on disk.
 - Free-tier Supabase projects pause after a week of inactivity and have no backups. For a real class use the Pro plan, or schedule your own `pg_dump`.
 
 ## Required configuration
 
-`DATABASE_URL`, `SESSION_SECRET`, and `CHALLENGE_SERVER_SECRET` are required by the server. The last two must be distinct, long random values; the server refuses to start if they are equal, or (in production) still carry the `.env.example` placeholder. Never rotate `CHALLENGE_SERVER_SECRET` after launch: it changes every student's input. `COOKIE_SECURE` is optional (see HTTPS). `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` are required for the seed command; the admin password is bcrypt-hashed. No server variable has a `NEXT_PUBLIC_` prefix.
+`DATABASE_URL`, `SESSION_SECRET` and `CHALLENGE_SERVER_SECRET` are required by the server. The last two must be distinct, long random values; the server refuses to start if they are equal, or (in production) still carry the `.env.example` placeholder. Never rotate `CHALLENGE_SERVER_SECRET` after launch: it changes every student's input. `COOKIE_SECURE` is optional (see HTTPS). `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` are required for the seed command; the admin password is bcrypt-hashed. No server variable has a `NEXT_PUBLIC_` prefix.
 
 ## Authentication and student provisioning
 
@@ -109,9 +109,9 @@ Password sign-in is rate limited per email (8 failures per 15 minutes, stored in
 
 Administrators get an **Admin** link in the navigation and three screens under `/admin`:
 
-- **Students** - add one student at a time; **Delete** erases a student and all of their submissions and progress (for data-removal requests). The invite code is generated and shown once with a copy button. The list shows each student's class, whether their invite has been redeemed, when they were last seen, and how much they have solved. **New code** issues a replacement if a code is lost.
+- **Students** - add one student at a time; **Delete** erases a student and all of their submissions and progress (for data-removal requests). The invite code is generated and shown once with a copy button. The list shows each student's class, whether their invite has been redeemed, when they were last seen and how much they have solved. **New code** issues a replacement if a code is lost.
 - **Classes** - create a class such as "Period 1" and move students in and out of it. Classes are optional and a student can belong to several.
-- **Submissions** - one row per student per challenge showing the status (solved, gave up, in progress, not started), the number of tries, and when they first tried, last tried and solved it. Every column sorts.
+- **Submissions** - one row per student per challenge showing the status (solved, gave up, in progress, not started), the number of tries and when they first tried, last tried and solved it. Every column sorts.
 
 Students see the newest version of a challenge that is already published, so scheduling a v2 for next week hides nothing today. Unlocking the next challenge needs the previous one finished in _any_ version, so publishing a new version never re-locks students who had already got past it. Finished means solved, or given up: after 5 wrong attempts a student can reveal the walkthrough, which closes that challenge without counting it as solved and unlocks the next one. A page left open across a republish is told to reload instead of recording an answer against the old version.
 
@@ -119,7 +119,7 @@ Only the `ADMIN` role can reach these screens; anyone else is redirected to thei
 
 ## Challenge authoring and publication
 
-Create `challenges/<theme>/<sequence>-<slug>/` with `challenge.yaml`, `problem.md`, `solution.md`, `generator.ts`, and `reference-solution.ts`. The directory name, the `theme` and the `sequence` in `challenge.yaml` must agree; `pnpm run challenges:sync` refuses to publish a definition that disagrees.
+Create `challenges/<theme>/<sequence>-<slug>/` with `challenge.yaml`, `problem.md`, `solution.md`, `generator.ts` and `reference-solution.ts`. The directory name, the `theme` and the `sequence` in `challenge.yaml` must agree; `pnpm run challenges:sync` refuses to publish a definition that disagrees.
 
 ```bash
 pnpm run challenges:manifest   # refreshes lib/challenges/modules.ts
@@ -137,11 +137,11 @@ Themes must number their challenges `1..N` with no gaps: a gap would leave the c
 
 ## Architecture: swappable persistence
 
-Application code never touches a database driver. It depends on the repository interfaces in `lib/ports` and the plain types in `lib/domain`, and gets its implementation from `lib/container.ts`. The only implementation today is `lib/adapters/prisma`. ESLint enforces the boundary. To change database or driver, write a new adapter and change one line; see `lib/adapters/README.md`. The submission flow's per-student serialisation is expressed as `transaction(work, { serializeOn })`, so how it is achieved (advisory lock, row lock) stays inside the adapter.
+Application code never touches a database driver. It depends on the repository interfaces in `lib/ports` and the plain types in `lib/domain` and gets its implementation from `lib/container.ts`. The only implementation today is `lib/adapters/prisma`. ESLint enforces the boundary. To change database or driver, write a new adapter and change one line; see `lib/adapters/README.md`. The submission flow's per-student serialisation is expressed as `transaction(work, { serializeOn })`, so how it is achieved (advisory lock, row lock) stays inside the adapter.
 
 ## Design decisions
 
-- Inputs are derived from `HMAC-SHA256(CHALLENGE_SERVER_SECRET, studentId:challengeId:version)` then a Mulberry32 PRNG. The seed, generator, solver, expected output, and validator are all server-only.
+- Inputs are derived from `HMAC-SHA256(CHALLENGE_SERVER_SECRET, studentId:challengeId:version)` then a Mulberry32 PRNG. The seed, generator, solver, expected output and validator are all server-only.
 - Answer matching converts CRLF/CR to LF and removes final newline characters only. Attempt 3+ gets strict numeric high/low feedback; attempts 1–2 get only correct/incorrect. An answer that is numerically right but formatted differently is reported as a formatting problem rather than as "too low".
 - PostgreSQL transactions plus an advisory transaction lock serialize a student's challenge submissions; accepted attempts have a five-second persisted cooldown. The transaction runs at `READ COMMITTED`: under `SERIALIZABLE` the snapshot is taken before the advisory lock is granted, so a waiting submission would read stale progress and be aborted by PostgreSQL.
 - Availability is centralized in `getChallengeStatus`; publication precedes sequential progression locking. Listing pages use `getChallengeStatuses`, which resolves many challenges with a fixed number of queries.
@@ -149,7 +149,7 @@ Application code never touches a database driver. It depends on the repository i
 
 ## Coverage
 
-`pnpm test` covers seeded PRNG repetition/bounds/different seeds, every challenge's worked example, input size (hundreds of values at least) and generator→reference-solver output across many seeds, the reveal-walkthrough unlock rule, exact output normalization, meaningful whitespace, strict numeric parsing, high/low behavior, and challenge authoring validation.
+`pnpm test` covers seeded PRNG repetition/bounds/different seeds, every challenge's worked example, input size (hundreds of values at least) and generator→reference-solver output across many seeds, the reveal-walkthrough unlock rule, exact output normalization, meaningful whitespace, strict numeric parsing, high/low behavior and challenge authoring validation.
 
 The database integration tests need a disposable PostgreSQL database and are skipped without one:
 

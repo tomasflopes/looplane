@@ -15,4 +15,4 @@ for (int i = 0; i < n; i++) {
 System.out.println(refused);
 ```
 
-A common slip is to write `code == 401 || 403`. In Java that does not compile, and in some other languages it is always true. Each side of `||` needs its own full comparison. **O(n)** time, **O(1)** extra space.
+A common slip is to write `code == 401 || 403`. In Java that does not compile and in some other languages it is always true. Each side of `||` needs its own full comparison. **O(n)** time, **O(1)** extra space.

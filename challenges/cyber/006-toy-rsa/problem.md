@@ -22,4 +22,4 @@ Example input (with a small `E`):
 2 5 10
 ```
 
-2⁷ = 128, and 128 mod 33 = 29. 5⁷ mod 33 = 14, and 10⁷ mod 33 = 10. The answer is `53`.
+2⁷ = 128 and 128 mod 33 = 29. 5⁷ mod 33 = 14 and 10⁷ mod 33 = 10. The answer is `53`.

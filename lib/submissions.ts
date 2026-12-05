@@ -116,7 +116,7 @@ export async function submitAnswer(
                 : "Incorrect.",
         };
       },
-      // One student's submissions to one challenge run one at a time, and the
+      // One student's submissions to one challenge run one at a time and the
       // others wait. (The Postgres adapter does this with an advisory lock at
       // READ COMMITTED: under SERIALIZABLE the snapshot is taken before the
       // lock is granted, so a waiter would read stale progress and abort.)

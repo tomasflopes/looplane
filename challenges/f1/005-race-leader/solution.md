@@ -1,6 +1,6 @@
 # Running totals down the columns
 
-Go through the laps one column at a time. Keep a running total for every driver, and after adding each driver's time for this lap, find the smallest total. Compare the leader with the previous lap's leader to count changes, and count laps led per driver in another array.
+Go through the laps one column at a time. Keep a running total for every driver and after adding each driver's time for this lap, find the smallest total. Compare the leader with the previous lap's leader to count changes and count laps led per driver in another array.
 
 ```java
 Scanner in = new Scanner(System.in);
@@ -32,4 +32,4 @@ for (int d = 1; d < drivers; d++) {
 System.out.println(changes + " " + (most + 1));
 ```
 
-There is a subtle point in the inner loop. `total[leader]` must already include this lap when it is compared. Because driver 0 is updated before anyone is compared with it, and every other driver is updated just before its own comparison, that holds. Starting `previous` at `-1` keeps lap 1 from counting as a change. **O(drivers × laps)** time.
+There is a subtle point in the inner loop. `total[leader]` must already include this lap when it is compared. Because driver 0 is updated before anyone is compared with it and every other driver is updated just before its own comparison, that holds. Starting `previous` at `-1` keeps lap 1 from counting as a change. **O(drivers × laps)** time.

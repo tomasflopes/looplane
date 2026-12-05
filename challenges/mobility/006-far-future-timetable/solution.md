@@ -23,4 +23,4 @@ for (int i = 0; i < n; i++) {
 System.out.println(atT + " " + total);
 ```
 
-Two traps: forgetting the `+ 1` for the first bus, and counting a retired line's bus at minute `T`. **O(n)** time, whatever `T` is.
+Two traps: forgetting the `+ 1` for the first bus and counting a retired line's bus at minute `T`. **O(n)** time, whatever `T` is.

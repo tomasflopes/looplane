@@ -1,6 +1,6 @@
 # It counts in base 9
 
-An odometer without the digit 4 has only 9 digits left: `0 1 2 3 5 6 7 8 9`. That makes it a counter in **base 9**, just with odd-looking digits. Give each digit its place among the nine: digits up to 3 keep their value, and 5 to 9 become 4 to 8. Then read the number in base 9, the same way you read a decimal number but multiplying by 9 instead of 10.
+An odometer without the digit 4 has only 9 digits left: `0 1 2 3 5 6 7 8 9`. That makes it a counter in **base 9**, just with odd-looking digits. Give each digit its place among the nine: digits up to 3 keep their value and 5 to 9 become 4 to 8. Then read the number in base 9, the same way you read a decimal number but multiplying by 9 instead of 10.
 
 `39` → digits 3 and 8 → 3 × 9 + 8 = 35. `100` → 1 × 81 = 81.
 

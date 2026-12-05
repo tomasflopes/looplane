@@ -22,4 +22,4 @@ Example input:
 0.610 0.58
 ```
 
-Epochs 3, 4 and 6 share the lowest validation loss, 0.58. Epochs 4 and 6 have the lower training loss, 0.610, and epoch 4 comes first. The answer is `4`.
+Epochs 3, 4 and 6 share the lowest validation loss, 0.58. Epochs 4 and 6 have the lower training loss, 0.610 and epoch 4 comes first. The answer is `4`.

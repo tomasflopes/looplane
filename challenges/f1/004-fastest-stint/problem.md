@@ -2,7 +2,7 @@
 
 The strategists want the driver's best stint: the **smallest total time** over any `K` **consecutive** laps.
 
-There is a catch. The lap list includes **pit stops**, written as `P`. A pit stop is not a lap, and it **breaks** the stint: a group of `K` laps only counts if no pit stop falls inside it. The laps either side of a pit stop are never in the same group.
+There is a catch. The lap list includes **pit stops**, written as `P`. A pit stop is not a lap and it **breaks** the stint: a group of `K` laps only counts if no pit stop falls inside it. The laps either side of a pit stop are never in the same group.
 
 Your input has three lines:
 

@@ -1,6 +1,6 @@
 # Notes as numbers from 0 to 11
 
-Turn each note into a number: `C` is 0, `C#` is 1, and so on up to `B` at 11. The letter gives the starting number, and a `#` or `b` after it adds or takes away 1. After adding `K`, wrap the result back into 0 to 11, then look the name up in an array of sharp names.
+Turn each note into a number: `C` is 0, `C#` is 1 and so on up to `B` at 11. The letter gives the starting number and a `#` or `b` after it adds or takes away 1. After adding `K`, wrap the result back into 0 to 11, then look the name up in an array of sharp names.
 
 Java's `%` keeps the sign of the left side, so `-3 % 12` is `-3`. Adding 12 and taking `%` again makes it positive. Use `Math.floorMod` for the same result in one call.
 

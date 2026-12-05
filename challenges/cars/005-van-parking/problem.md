@@ -2,11 +2,11 @@
 
 A parking garage is stored as a grid. Each **row** is a floor and each **column** is a space on that floor: `0` means free and `1` means taken.
 
-A queue of vans arrives, one after another. Van `i` needs `K` **free spaces next to each other on one floor**. Each van takes the **first** place that fits: the lowest floor number, and on that floor, the lowest starting space. Once a van parks, its spaces are taken for every van after it. If no place fits, the van is **turned away** and the next van tries.
+A queue of vans arrives, one after another. Van `i` needs `K` **free spaces next to each other on one floor**. Each van takes the **first** place that fits: the lowest floor number and on that floor, the lowest starting space. Once a van parks, its spaces are taken for every van after it. If no place fits, the van is **turned away** and the next van tries.
 
-Work out how many vans were turned away, and where the **last van that did park** ended up: its floor and its first space. Floors and spaces are numbered from **1**. Submit the three numbers on one line, separated by single spaces.
+Work out how many vans were turned away and where the **last van that did park** ended up: its floor and its first space. Floors and spaces are numbered from **1**. Submit the three numbers on one line, separated by single spaces.
 
-Your input starts with the number of floors and spaces per floor, then one line per floor. Then comes the number of vans, and a line with the number of spaces each van needs, in arrival order.
+Your input starts with the number of floors and spaces per floor, then one line per floor. Then comes the number of vans and a line with the number of spaces each van needs, in arrival order.
 
 Example input:
 

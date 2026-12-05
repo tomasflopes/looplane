@@ -36,4 +36,4 @@ for (int r = 0; r + k <= rows; r++) {
 System.out.println(best + " " + bestRow + " " + bestCol);
 ```
 
-`break` only leaves the **inner** loop, so the outer loop also checks `!blocked` to stop early. Scanning corners row by row, and replacing the best only on a strictly larger sum, gives the tie-break for free. This is **O(rows × cols × K²)**. With much bigger grids you would want a 2D running-total table, which finds any square's sum in constant time.
+`break` only leaves the **inner** loop, so the outer loop also checks `!blocked` to stop early. Scanning corners row by row and replacing the best only on a strictly larger sum, gives the tie-break for free. This is **O(rows × cols × K²)**. With much bigger grids you would want a 2D running-total table, which finds any square's sum in constant time.

@@ -8,7 +8,7 @@ The security team's rule is:
 
 Successful logins in between do not reset anything. Only that user's own failures count.
 
-Work out how many different users get flagged, and the time of the **first alarm**: the earliest moment any user's `K`-th failure inside such a window happened. Submit the number of flagged users and that time, as `HH:MM:SS`, on one line separated by one space. If nobody is flagged, submit `0 --:--:--`.
+Work out how many different users get flagged and the time of the **first alarm**: the earliest moment any user's `K`-th failure inside such a window happened. Submit the number of flagged users and that time, as `HH:MM:SS`, on one line separated by one space. If nobody is flagged, submit `0 --:--:--`.
 
 Your input starts with `K` and `W`, then the number of attempts, then one attempt per line.
 

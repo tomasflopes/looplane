@@ -1,6 +1,6 @@
 # A sliding window that resets
 
-Keep the total of the last `K` laps as you go. Add each new lap, and once the window holds more than `K` laps, subtract the lap that drops out. A pit stop empties the window completely, so the next stint starts from nothing.
+Keep the total of the last `K` laps as you go. Add each new lap and once the window holds more than `K` laps, subtract the lap that drops out. A pit stop empties the window completely, so the next stint starts from nothing.
 
 ```java
 Scanner in = new Scanner(System.in);

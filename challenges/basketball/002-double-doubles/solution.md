@@ -17,4 +17,4 @@ for (int g = 0; g < n; g++) {
 System.out.println(doubles + " " + triples);
 ```
 
-Two mistakes to avoid: using `> 10` instead of `>= 10`, and an `else if` that stops a triple-double from also counting as a double-double. **O(n)** time.
+Two mistakes to avoid: using `> 10` instead of `>= 10` and an `else if` that stops a triple-double from also counting as a double-double. **O(n)** time.

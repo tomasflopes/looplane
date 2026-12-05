@@ -1,6 +1,6 @@
-# Row passes, a column pass, and averages without decimals
+# Row passes, a column pass and averages without decimals
 
-**Rows** give you the averages and the streaks. For each player, add up their points and count the games played, skipping `-1`. In the same loop keep a running streak: add 1 on a game of 20 or more, reset to 0 on a game below 20, and do nothing on `-1`.
+**Rows** give you the averages and the streaks. For each player, add up their points and count the games played, skipping `-1`. In the same loop keep a running streak: add 1 on a game of 20 or more, reset to 0 on a game below 20 and do nothing on `-1`.
 
 To compare averages exactly, don't divide. `a / b > c / d` is the same as `a × d > c × b` when the game counts are positive, so cross-multiply. That also avoids rounding ties into wins.
 

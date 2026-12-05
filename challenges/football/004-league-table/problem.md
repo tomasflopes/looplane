@@ -32,4 +32,4 @@ Cadiz 0-1 Douro
 | Braga | 3      | 2      | 3        | −1         |
 | Cadiz | 3      | 2      | 3        | −1         |
 
-Avila and Douro tie on points and goal difference, and Avila scored more. Braga and Cadiz tie on everything, so Braga ranks higher by name and Cadiz is last. The answer is `Avila Cadiz`.
+Avila and Douro tie on points and goal difference and Avila scored more. Braga and Cadiz tie on everything, so Braga ranks higher by name and Cadiz is last. The answer is `Avila Cadiz`.

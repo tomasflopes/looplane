@@ -9,9 +9,9 @@ It has two settings: the **patience** `P` and the **minimum improvement** `D`.
 - An epoch that does not improve adds 1 to a counter. An improving epoch resets the counter to 0.
 - Training **stops** at the epoch where the counter reaches `P`. If that never happens, training runs to the last epoch.
 
-Watch out: an epoch can be a little lower than the best loss without improving. It still adds 1 to the counter, and it does **not** become the best loss.
+Watch out: an epoch can be a little lower than the best loss without improving. It still adds 1 to the counter and it does **not** become the best loss.
 
-Your input starts with `P` and `D`, then the number of epochs, then the validation losses in order. Submit two numbers: the epoch where training stopped, and the epoch with the best loss at that moment. Epochs are numbered from 1.
+Your input starts with `P` and `D`, then the number of epochs, then the validation losses in order. Submit two numbers: the epoch where training stopped and the epoch with the best loss at that moment. Epochs are numbered from 1.
 
 Example input:
 

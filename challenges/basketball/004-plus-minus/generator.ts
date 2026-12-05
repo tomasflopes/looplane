@@ -2,7 +2,7 @@ import type { DeterministicRng } from "@/lib/rng";
 
 export function generate(rng: DeterministicRng) {
   const onCourt = [1, 2, 3, 4, 5];
-  // Players 11 and 12 rarely come in, and sometimes not at all.
+  // Players 11 and 12 rarely come in and sometimes not at all.
   const bench = [6, 7, 8, 9, 10, 11, 12];
   const events: string[] = [];
   for (let i = rng.nextInt(300, 500); i > 0; i--) {

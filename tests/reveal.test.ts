@@ -12,7 +12,7 @@ const enabled = Boolean(process.env.TEST_DATABASE_URL);
 
 /**
  * Two consecutive challenges far past the real ones, so the first has no
- * predecessor and is open, and the second depends on it.
+ * predecessor and is open and the second depends on it.
  */
 async function makeChain() {
   const theme = await database.themes.findBySlug("medicine");

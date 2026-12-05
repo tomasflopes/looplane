@@ -1,4 +1,4 @@
-# Times as numbers, and a queue as an index
+# Times as numbers and a queue as an index
 
 `HH:MM` is hard to subtract, but minutes since midnight are easy: `h * 60 + m`. Convert every time once.
 

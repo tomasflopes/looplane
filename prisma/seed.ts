@@ -13,7 +13,7 @@ async function main() {
     {
       slug: "mobility",
       name: "Mobility",
-      description: "Everyday transport, numbers, and patterns.",
+      description: "Everyday transport, numbers and patterns.",
     },
     {
       slug: "cars",
@@ -55,7 +55,7 @@ async function main() {
   const { ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
   if (!ADMIN_NAME || !ADMIN_EMAIL || !ADMIN_PASSWORD)
     throw new Error(
-      "ADMIN_NAME, ADMIN_EMAIL, and ADMIN_PASSWORD are required for seeding.",
+      "ADMIN_NAME, ADMIN_EMAIL and ADMIN_PASSWORD are required for seeding.",
     );
   const problem = passwordProblem(ADMIN_PASSWORD);
   if (problem) throw new Error(`ADMIN_PASSWORD rejected: ${problem}`);

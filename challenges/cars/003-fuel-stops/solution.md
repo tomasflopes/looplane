@@ -1,6 +1,6 @@
 # Sort first, then be greedy
 
-Once the stations are in order, the best plan is **greedy**: drive as far as the tank allows, and refuel at the last station you passed. Stopping earlier never helps. If there is no station within reach at all, the trip is impossible.
+Once the stations are in order, the best plan is **greedy**: drive as far as the tank allows and refuel at the last station you passed. Stopping earlier never helps. If there is no station within reach at all, the trip is impossible.
 
 ```java
 Scanner in = new Scanner(System.in);

@@ -33,4 +33,4 @@ for (int i = 1; i <= n; i++) {
 System.out.println(best + " " + bestWays);
 ```
 
-Cells with `a > h` are never filled, so they stay 0, which is the rule. Listing orders takes up to **2⁶⁰** steps. The grid takes **31 × 31**, and the biggest count, about 3.8 × 10¹⁵, still fits in a `long`.
+Cells with `a > h` are never filled, so they stay 0, which is the rule. Listing orders takes up to **2⁶⁰** steps. The grid takes **31 × 31** and the biggest count, about 3.8 × 10¹⁵, still fits in a `long`.
