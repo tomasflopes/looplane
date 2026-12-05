@@ -7,8 +7,8 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
         Something went wrong
       </h1>
       <p className="mt-3 text-slate-600">
-        The page could not be loaded. Your progress is safe. Try again and if
-        it keeps happening tell your teacher.
+        The page could not be loaded. Your progress is safe. Try again and if it
+        keeps happening tell your teacher.
       </p>
       <button onClick={reset} className="btn-primary mt-6">
         Try again
