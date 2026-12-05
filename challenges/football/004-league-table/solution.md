@@ -1,8 +1,30 @@
-# Parallel arrays and a custom sort
+# Keep a table in arrays, then sort with the four rules
 
-Give each team a **number**: its position in the list of names. Then keep the table in arrays indexed by that number, one for points, one for goals scored and one for goals conceded. To find a team's number, look its name up in the list. With fewer than 20 teams, a simple loop is fast enough.
+## The idea
 
-Finally, sort the team numbers with a comparator that applies the four rules in order.
+You need to look up teams by name often, so give each team a **number**: its position in the list of names. Keep the table in arrays indexed by that number, one for points, one for goals scored and one for goals conceded. `indexOf(teams, name)` finds a team's number by walking through the names. With fewer than 20 teams, that is fast enough.
+
+For each match `Home 2-1 Away`:
+
+1. Look up both team numbers, and cut the score at the hyphen.
+2. Add the goals to each team's scored and conceded.
+3. A win gives 3 points to the winner. A draw gives 1 point to each team.
+
+Then sort the team numbers with a **comparator**, a function that says which of two teams ranks higher. Apply the rules in order, each one only when the rules before it tie: points, then goal difference, then goals scored, then name. The champion is the first in the sorted order and the last team is the final one.
+
+## Tracing the example
+
+Example 2 has three teams and four matches. After the matches:
+
+| Team  | Points | Scored | Conceded | Difference |
+| ----- | ------ | ------ | -------- | ---------- |
+| Gaia  | 5      | 4      | 2        | +2         |
+| Faro  | 5      | 3      | 1        | +2         |
+| Elvas | 0      | 1      | 5        | -4         |
+
+Gaia and Faro have the same points and the same goal difference, so the third rule decides: Gaia scored 4 against 3. Gaia is the champion and Elvas is last. The answer is `Gaia Elvas`.
+
+## The code
 
 ```java
 static int indexOf(String[] teams, String name) {
@@ -43,4 +65,8 @@ public static void main(String[] args) {
 }
 ```
 
-`order` is an `Integer[]`, not an `int[]`, because `Arrays.sort` only takes a comparator for objects. **O(M × T)** for the lookups and **O(T log T)** for the sort.
+## Worth knowing
+
+`order` is an `Integer[]` and not an `int[]`, because `Arrays.sort` accepts a comparator only for objects. In the comparator, returning `points[y] - points[x]` puts the team with more points first.
+
+Looking up names costs **O(M × T)** over all the matches, and the sort costs **O(T log T)**.

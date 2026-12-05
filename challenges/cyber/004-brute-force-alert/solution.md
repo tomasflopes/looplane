@@ -1,6 +1,27 @@
-# One user at a time
+# Check one user at a time
 
-User IDs are small whole numbers, so you can deal with the users one by one. For each user, collect their failure times in order (the log is already sorted by time). Then slide a window of `K` failures along them: failures `i - K + 1` to `i` raise the alarm if the last is less than `W` seconds after the first.
+## The idea
+
+The log mixes all users, but the rule only looks at one user's own failures. So separate them: for each user ID, build the list of that user's failure times, in order. The log is already in time order, so the list is too. Successful logins are ignored by leaving them out.
+
+Then use a sliding window of size `K` over that list. The `K` failures ending at position `i` are the failures `i - K + 1` to `i`. If the last of them is less than `W` seconds after the first (`fails[i] - fails[i - K + 1] < W`), the user is flagged, and the alarm goes off at time `fails[i]`.
+
+Stop looking at a user after the first alarm with `break`. That counts each user once, and it gives the earliest alarm for that user. The first alarm of the day is the smallest of those.
+
+At the end, print the time as `HH:MM:SS` with `printf("%02d:%02d:%02d")`. The `02` pads with a zero, so 9 seconds shows as `09`.
+
+## Tracing the example
+
+Example 1 has `K = 3` and `W = 60`.
+
+- User 4 fails at 10:00:00, 10:00:30 and 10:00:55. For the third failure the first of the window is 10:00:00, and 55 < 60, so the user is flagged at 10:00:55. The success at 10:00:40 is not in the list at all.
+- User 7 fails at 10:00:20, 10:01:10 and 10:02:00. The window is 100 seconds wide, which is not less than 60. No alarm.
+
+One user is flagged and the first alarm is 10:00:55.
+
+Example 3 shows the strict comparison. Two failures exactly 10 seconds apart with `W = 10` give `10 < 10`, which is false, so nobody is flagged and the output is `0 --:--:--`.
+
+## The code
 
 ```java
 static int seconds(String time) {
@@ -45,4 +66,6 @@ public static void main(String[] args) {
 }
 ```
 
-The `break` stops at a user's **first** alarm, which is both why they are counted once and why that time is the right one to compare for the earliest alarm. Going through the log once per user costs **O(users × n)**, which is fine for a few dozen users.
+## Worth knowing
+
+Going through the whole log once for every user costs **O(users × n)**, which is fine because user IDs are small numbers. `first` starts at the biggest `int`, so any real alarm time is smaller.

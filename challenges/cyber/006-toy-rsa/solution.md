@@ -1,8 +1,32 @@
 # Square and multiply
 
-The trick is that squaring doubles the exponent. Starting from `M`, squaring gives `M²`, then `M⁴`, `M⁸`, `M¹⁶`, … so after only 60 squarings you reach `M` to the power of about 10¹⁸.
+## The idea
 
-Any `E` is a sum of powers of 2: its **binary digits**. For example, 13 is 8 + 4 + 1, so `M¹³ = M⁸ × M⁴ × M¹`. Walk through the bits of `E` from the lowest: whenever a bit is 1, multiply the current square into the result. Take `mod N` after **every** multiplication so the numbers never grow.
+A loop that multiplies `M` by itself `E` times is out of the question when `E` is about 10¹⁸. The way out is to **square** instead. Squaring doubles the exponent: `M`, `M²`, `M⁴`, `M⁸`, `M¹⁶` and so on, so only about 60 squarings reach an exponent of 10¹⁸.
+
+Any exponent is a sum of powers of 2, which is just its binary form. For example `13 = 8 + 4 + 1`, so `M¹³ = M⁸ × M⁴ × M¹`.
+
+So walk through the bits of `E` from the lowest:
+
+1. If the current bit is 1 (`e % 2 == 1`), multiply the result by the current `base`.
+2. Square the `base`, so it becomes the next power.
+3. Halve `e` (`e /= 2`), which moves on to the next bit.
+
+Take `% n` after **every** multiplication. That is allowed because the remainder of a product only depends on the remainders of the factors, and it keeps every number below `n`, so a `long` never overflows.
+
+## Tracing the example
+
+Example 1: `N = 33`, `E = 7`, which is `111` in binary, and `M = 2`.
+
+| e   | bit | result                            | base after squaring |
+| --- | --- | --------------------------------- | ------------------- |
+| 7   | 1   | 1 × 2 = 2                         | 4                   |
+| 3   | 1   | 2 × 4 = 8                         | 16                  |
+| 1   | 1   | 8 × 16 = 128, and 128 mod 33 = 29 | 256 mod 33 = 25     |
+
+So `2⁷ mod 33 = 29`. The same method gives 14 for `M = 5` and 10 for `M = 10`. The total is 29 + 14 + 10 = 53.
+
+## The code
 
 ```java
 Scanner in = new Scanner(System.in);
@@ -23,4 +47,8 @@ for (int i = 0; i < count; i++) {
 System.out.println(total);
 ```
 
-Each message takes about 60 steps instead of 10¹⁸: **O(log E)**. This is exactly how real encryption libraries do it, only with much bigger numbers.
+## Worth knowing
+
+The base is reduced with `% n` before the loop starts, in case a message is as big as `N`. The two numbers multiplied are each below `N`, which is under 2 × 10⁹, so their product fits in a `long`.
+
+Each message needs about 60 steps instead of 10¹⁸, which is **O(log E)**. This is how real encryption libraries do it, only with much bigger numbers.

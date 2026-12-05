@@ -1,6 +1,31 @@
-# Searching every square, with a veto
+# Try every square, and reject the blocked ones
 
-Try every top-left corner where a `K` × `K` square fits. For each one, add up its cells, but stop as soon as you find a `-1`, because that square is not allowed. Keep the best total and where it was.
+## The idea
+
+The grid is small enough to try every possible square. A square is named by its top-left corner `(r, c)`. It fits inside the grid when `r + K <= rows` and `c + K <= cols`, which gives the two outer loops.
+
+For one corner, add up the `K × K` cells. If you meet a `-1`, the square contains roadworks, so mark it as blocked and stop adding. A blocked square can never win.
+
+Keep the best total found so far with its corner. Replace it only when a square is **strictly** better. Because you go through corners row by row, left to right, the first square to reach the best total is the one with the smallest row and then the smallest column, so the tie-break comes for free.
+
+`best` starts at `-1`. Every allowed square has a total of 0 or more, so the first allowed square will always beat it.
+
+## Tracing the example
+
+Example 1 with `K = 2` on a 3 × 4 grid. The rows are `1 5 2 0`, `3 9 -1 4` and `2 2 8 5`.
+
+| Top-left (row, col) | Cells    | Result  |
+| ------------------- | -------- | ------- |
+| (1, 1)              | 1 5 3 9  | 18      |
+| (1, 2)              | 5 2 9 -1 | blocked |
+| (1, 3)              | 2 0 -1 4 | blocked |
+| (2, 1)              | 3 9 2 2  | 16      |
+| (2, 2)              | 9 -1 2 8 | blocked |
+| (2, 3)              | -1 4 8 5 | blocked |
+
+The best is 18 at (1, 1), so the answer is `18 1 1`.
+
+## The code
 
 ```java
 Scanner in = new Scanner(System.in);
@@ -36,4 +61,8 @@ for (int r = 0; r + k <= rows; r++) {
 System.out.println(best + " " + bestRow + " " + bestCol);
 ```
 
-`break` only leaves the **inner** loop, so the outer loop also checks `!blocked` to stop early. Scanning corners row by row and replacing the best only on a strictly larger sum, gives the tie-break for free. This is **O(rows × cols × K²)**. With much bigger grids you would want a 2D running-total table, which finds any square's sum in constant time.
+## Worth knowing
+
+The `break` only leaves the inner loop. That is why the outer loop also checks `!blocked`: without it the program would keep adding rows of a square it has already thrown away.
+
+The cost is **O(rows × cols × K²)**, which is fine for the grid sizes here.

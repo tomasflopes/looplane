@@ -1,8 +1,32 @@
 # One pass with a two-level comparison
 
-Keep the best epoch seen so far, together with its two losses. A new epoch replaces it only if it is **strictly** better: a lower validation loss, or the same validation loss with a lower training loss. Because a full tie never replaces the current best, the earliest epoch wins rule 3 for free.
+## The idea
 
-Comparing decimals with `==` can go wrong because of rounding, so turn each loss into a whole number of thousandths first.
+Remember the best epoch seen so far, together with its two losses. A new epoch replaces it only when it is **strictly** better, which means one of these:
+
+- its validation loss is lower, or
+- its validation loss is the same and its training loss is lower.
+
+If both losses are the same, the new epoch does not replace the old one. That is how rule 3 (the earliest epoch wins) works without any extra code. If you wrote `<=` instead, the **last** of the tied epochs would win.
+
+The losses are decimals, and comparing decimals with `==` can fail because of tiny rounding errors. Avoid that by converting every loss to a whole number of thousandths straight away: `Math.round(value * 1000)`. Then all comparisons are between whole numbers.
+
+## Tracing the example
+
+Example 1, in thousandths:
+
+| Epoch | Train | Validation | Replaces the best?                   |
+| ----- | ----- | ---------- | ------------------------------------ |
+| 1     | 950   | 910        | yes, first epoch                     |
+| 2     | 700   | 620        | yes, 620 < 910                       |
+| 3     | 640   | 580        | yes, 580 < 620                       |
+| 4     | 610   | 580        | yes, same validation, lower training |
+| 5     | 590   | 600        | no, validation is higher             |
+| 6     | 610   | 580        | no, a full tie with epoch 4          |
+
+The answer is `4`.
+
+## The code
 
 ```java
 Scanner in = new Scanner(System.in);
@@ -21,4 +45,8 @@ for (int i = 1; i <= n; i++) {
 System.out.println(best);
 ```
 
-A common mistake is using `<=`, which keeps the **last** of the tied epochs instead of the first. **O(n)** time.
+## Worth knowing
+
+Notice epoch 5: it has the lowest training loss of all, but it loses on validation. The validation loss is the one that matters, since it shows how the model does on data it has not seen.
+
+One pass gives **O(n)** time.

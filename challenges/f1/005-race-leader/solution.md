@@ -1,6 +1,31 @@
-# Running totals down the columns
+# Running totals, one lap at a time
 
-Go through the laps one column at a time. Keep a running total for every driver and after adding each driver's time for this lap, find the smallest total. Compare the leader with the previous lap's leader to count changes and count laps led per driver in another array.
+## The idea
+
+The grid has drivers in rows and laps in columns, but the race is read lap by lap. So walk across the columns. For each lap:
+
+1. Add each driver's lap time to their running total.
+2. Find the driver with the smallest total. That is the leader after this lap.
+3. If the leader differs from the previous lap's leader, count a lead change.
+4. Add 1 to the "laps led" counter of the leader.
+
+When two totals are equal, the lower driver number must win. Scanning the drivers from number 1 upwards and replacing the leader only when a total is **strictly** smaller gives that for free, because the first driver reaching a given total keeps the lead.
+
+At the end, find the driver with the largest "laps led" counter, again scanning from the start and replacing only on a strictly larger value.
+
+## Tracing the example
+
+Example 2 has three drivers and three laps.
+
+| After lap | Totals (1, 2, 3)       | Leader | Change?        |
+| --------- | ---------------------- | ------ | -------------- |
+| 1         | 80000, 81000, 79500    | 3      | no, race start |
+| 2         | 160000, 160000, 160500 | 1      | yes, 3 to 1    |
+| 3         | 240000, 240500, 240500 | 1      | no             |
+
+Driver 1 and driver 2 tie on 160000 after lap 2, and driver 1 wins the tie. Laps led are 1 for driver 3 and 2 for driver 1. The answer is `1 1`.
+
+## The code
 
 ```java
 Scanner in = new Scanner(System.in);
@@ -32,4 +57,8 @@ for (int d = 1; d < drivers; d++) {
 System.out.println(changes + " " + (most + 1));
 ```
 
-There is a subtle point in the inner loop. `total[leader]` must already include this lap when it is compared. Because driver 0 is updated before anyone is compared with it and every other driver is updated just before its own comparison, that holds. Starting `previous` at `-1` keeps lap 1 from counting as a change. **O(drivers × laps)** time.
+## Worth knowing
+
+`previous` starts at `-1` so lap 1 is never counted as a change. The inner loop compares against `total[leader]`, which must already include this lap. It does, because drivers are updated in order and each driver is compared right after being updated, while the current leader was updated earlier in the same loop.
+
+The work is **O(drivers × laps)**, one step for every cell of the grid.

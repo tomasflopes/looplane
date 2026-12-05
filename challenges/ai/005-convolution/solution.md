@@ -1,6 +1,35 @@
-# Three loops, one after the other
+# Convolution, ReLU, pooling: three small steps
 
-Build the feature map with four nested loops: two over the positions and two over the kernel. Apply ReLU with `Math.max(0, sum)` as you store each value. Then walk over the feature map in steps of 2 and stop while a full block still fits. That condition, `r + 1 < rows`, is what drops an odd last row or column.
+## The idea
+
+Each of the three steps of the statement becomes its own piece of code.
+
+**Step 1, convolution.** The feature map has `R - 2` rows and `C - 2` columns. For each position `(r, c)`, place the kernel with its top-left corner there. Add up `kernel[i][j] * image[r + i][c + j]` for `i` and `j` from 0 to 2. That is four loops: two to choose the position and two to walk over the kernel.
+
+**Step 2, ReLU.** Replace a negative sum with 0. `Math.max(0, sum)` does this in one go, so do it right when you store the value.
+
+**Step 3, max pooling.** Walk over the feature map in steps of 2, in both directions. At each step take the largest of the four cells in the 2 × 2 block starting there. Add it to the total, and count it as a zero when it is 0.
+
+The loops for pooling continue while `r + 1 < rows` and `c + 1 < cols`. That means a full block still fits, and it is what drops an odd last row or column.
+
+## Tracing the example
+
+Example 3 uses a kernel that is 0 everywhere except a `-1` in the middle, so each output is minus the middle pixel of its patch. For the 4 × 4 image
+
+```text
+1 2 3 4
+5 6 7 8
+9 1 2 3
+4 5 6 7
+```
+
+the feature map is the 2 × 2 grid `-6 -7 / -1 -2`.
+
+ReLU turns every one of them into 0. Pooling then makes a single block, and its largest value is 0. The pooled map has one value, the sum is 0 and one value is 0. The answer is `0 1`.
+
+Example 1 follows the same steps on a 5 × 6 image: a 3 × 4 feature map, then ReLU, then the third row is dropped because it can't make a full block. Its two blocks give 27 and 0, so the answer is `27 1`.
+
+## The code
 
 ```java
 Scanner in = new Scanner(System.in);
@@ -34,4 +63,8 @@ for (int r = 0; r + 1 < rows; r += 2)
 System.out.println(total + " " + zeros);
 ```
 
-Applying ReLU **before** pooling matters only for counting zeros here, but in a real network the order is fixed, so keep it. The work is **O(R × C)**, with 9 multiplications per cell.
+## Worth knowing
+
+In the pooling loops the step is `r += 2` and `c += 2`. In the convolution loops the step is 1, because the kernel slides one pixel at a time.
+
+The convolution costs 9 multiplications per cell, so the whole thing is **O(R × C)**.

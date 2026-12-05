@@ -1,6 +1,35 @@
-# Indexes instead of names
+# Eight types, an array and a preference order
 
-Keep the stock in an array of 8 and refer to each type by its position in the list `O- O+ A- A+ B- B+ AB- AB+`. A small method turns a name into its index and another decides compatibility. The preference order is then just an array of indexes: `7, 6, 5, 4, 3, 2, 1, 0`, with the patient's own type tried first.
+## The idea
+
+There are only eight blood types, so keep the stock in an array of 8 and refer to each type by its position in the list `O-  O+  A-  A+  B-  B+  AB-  AB+`. A small function `index` turns a name into its position.
+
+Two more pieces are needed.
+
+**Compatibility.** The function `compatible(donor, patient)` checks the two rules. Strip the `+` or `-` to get the group. The group rule holds when the donor is `O`, or the groups are equal, or the patient is `AB`. The Rh rule holds when the donor is `-` or the patient is `+`. Both must hold.
+
+**The order of use.** For a request, the types are tried in this order: the patient's own type first, then `AB+, AB-, B+, B-, A+, A-, O+, O-`, skipping the patient's own type the second time. In an array that is simply the indexes 7 down to 0, with the patient's own index put in front. Building it is a small loop.
+
+The request is handled in two passes over that order:
+
+1. Add up the stock of every compatible type. If the total is less than what was asked, skip the patient. Nothing is taken.
+2. Otherwise go through the order again. For each compatible type, take `min(needed, stock)` bags and reduce `needed`.
+
+Because the check comes first, a patient who can't be served never takes any bags.
+
+## Tracing the example
+
+Take example 2. The stock is `O- = 5` and `AB+ = 3`, with the others at 0.
+
+| Request | Compatible stock                      | Bags taken                 | Stock after |
+| ------- | ------------------------------------- | -------------------------- | ----------- |
+| `AB+ 4` | 5 + 3 = 8                             | 3 from AB+, then 1 from O- | O- 4, AB+ 0 |
+| `O+ 3`  | only O+ and O-: 0 + 4 = 4             | 3 from O-                  | O- 1        |
+| `A- 3`  | only A- and O-: 0 + 1 = 1, not enough | none                       | O- 1        |
+
+Two patients were served and one `O-` bag is left. The answer is `2 1`.
+
+## The code
 
 ```java
 static String[] TYPES = {"O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"};
@@ -49,4 +78,8 @@ public static void main(String[] args) {
 }
 ```
 
-Checking the total **before** taking anything is what makes "no stock is used" true for patients who cannot be served. Without it, a half-filled request would waste units. **O(n)** time, with 8 types per request.
+## Worth knowing
+
+`O-` is last in the order because anyone can receive it. Using it only when nothing else is left keeps it for the patients who can't take anything else.
+
+Each request looks at 8 types a fixed number of times, so the total work is **O(n)**.

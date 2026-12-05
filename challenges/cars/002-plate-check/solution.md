@@ -1,6 +1,33 @@
-# Describing a string by its shape
+# Check the shape of each plate
 
-Check the shape first: 8 characters with hyphens in positions 2 and 5. Then turn each pair into one letter, `L` for two capitals or `D` for two digits, which gives a short "layout" string like `LDD`. A plate is valid only if its layout is one of the four allowed ones.
+## The idea
+
+Checking a plate in one step is hard, so split the job in two.
+
+**First, the shape.** A valid plate has exactly 8 characters, with a hyphen at index 2 and another at index 5. Check the length before looking at those positions, because asking for `charAt(5)` on a short plate crashes the program.
+
+**Then, the pairs.** The three pairs start at index 0, 3 and 6. Describe each pair with one letter: `L` if both characters are capital letters, `D` if both are digits. If a pair is neither, such as `A1` or `ab`, the plate is invalid right away.
+
+That turns a plate into a short word like `LDD`. Only four words are allowed: `LDD`, `DLD`, `DDL` and `LDL`. Everything else, such as `LLD` or `DDD`, is a misread.
+
+For capital letters, compare with `'A'` and `'Z'` directly. `Character.isUpperCase` would also accept letters such as `É`, which are not on a plate.
+
+## Tracing the example
+
+Take example 1.
+
+| Plate      | Shape OK? | Layout                  | Valid?                    |
+| ---------- | --------- | ----------------------- | ------------------------- |
+| `AB-12-34` | yes       | LDD                     | yes                       |
+| `12-AB-34` | yes       | DLD                     | yes                       |
+| `AB-CD-12` | yes       | LLD                     | no, not an allowed layout |
+| `12-34-56` | yes       | DDD                     | no                        |
+| `ab-12-cd` | yes       | first pair is lowercase | no                        |
+| `AB-12-CD` | yes       | LDL                     | yes                       |
+
+Three plates are invalid, so the answer is `3`.
+
+## The code
 
 ```java
 static boolean bothLetters(char a, char b) {
@@ -33,4 +60,8 @@ public static void main(String[] args) {
 }
 ```
 
-Checking the length **before** reading `charAt(2)` and `charAt(5)` matters: on a 6-character plate, `charAt(6)` would crash. `Character.isUpperCase` would also accept letters like `É`, which is why the letter test compares with `'A'` and `'Z'`. **O(n)** time.
+## Worth knowing
+
+The helper methods `bothLetters`, `bothDigits` and `valid` each do one small job. Splitting a problem into small functions like this makes it much easier to find a bug.
+
+Every plate has a fixed length, so each check takes constant time and the total is **O(n)**.

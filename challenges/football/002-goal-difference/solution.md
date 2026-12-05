@@ -1,6 +1,32 @@
-# Flip the score when you play away
+# Flip the score when your club plays away
 
-Split each result into the letter and the two numbers. At home your goals are the first number. Away they are the second. Once you know which is which, both totals are simple sums.
+## The idea
+
+Each result looks like `H2-1` or `A0-3`. The first letter tells you where your club played. The rest is the scoreboard, home goals first.
+
+So for each result:
+
+1. Take the first character to see if the club was at home (`H`) or away (`A`).
+2. Take the rest with `substring(1)` and cut it at the hyphen with `split("-")`. The two pieces are the home team's goals and the away team's goals.
+3. If your club was at home, it scored the first number and conceded the second. If it was away, it is the other way round.
+
+Then both answers are plain sums: add `scored - conceded` to the goal difference, and when the club was away, add `scored` to the away goals.
+
+## Tracing the example
+
+Example 1:
+
+| Result | Club was | Home goals | Away goals | Scored | Conceded |
+| ------ | -------- | ---------- | ---------- | ------ | -------- |
+| H2-1   | home     | 2          | 1          | 2      | 1        |
+| A0-3   | away     | 0          | 3          | 3      | 0        |
+| H1-1   | home     | 1          | 1          | 1      | 1        |
+| A2-0   | away     | 2          | 0          | 0      | 2        |
+| H0-2   | home     | 0          | 2          | 0      | 2        |
+
+The club scored 6 and conceded 6, so the goal difference is 0. Its away goals are 3 + 0 = 3. The answer is `0 3`.
+
+## The code
 
 ```java
 Scanner in = new Scanner(System.in);
@@ -20,4 +46,8 @@ for (int i = 0; i < n; i++) {
 System.out.println(difference + " " + awayGoals);
 ```
 
-The trap is `A2-0`: it looks like a win, but your club was the away team and lost 0–2. **O(n)** time.
+## Worth knowing
+
+The result to be careful with is `A2-0`. It looks like a 2-0 win, but the club was the away team, so it scored 0 and lost.
+
+Each result takes a fixed amount of work, so the total is **O(n)**.

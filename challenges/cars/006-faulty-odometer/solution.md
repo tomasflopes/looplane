@@ -1,8 +1,29 @@
-# It counts in base 9
+# The odometer counts in base 9
 
-An odometer without the digit 4 has only 9 digits left: `0 1 2 3 5 6 7 8 9`. That makes it a counter in **base 9**, just with odd-looking digits. Give each digit its place among the nine: digits up to 3 keep their value and 5 to 9 become 4 to 8. Then read the number in base 9, the same way you read a decimal number but multiplying by 9 instead of 10.
+## The idea
 
-`39` → digits 3 and 8 → 3 × 9 + 8 = 35. `100` → 1 × 81 = 81.
+Counting one kilometre at a time is out of the question when a reading has 16 digits. Look for a pattern instead.
+
+Without the digit 4, each digit of the odometer has only nine values: `0 1 2 3 5 6 7 8 9`. A counter with nine values per digit is a counter in **base 9**. Only the names of the digits look odd.
+
+So give each digit its position in that list of nine:
+
+| Digit shown | 0   | 1   | 2   | 3   | 5   | 6   | 7   | 8   | 9   |
+| ----------- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Value       | 0   | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   |
+
+Digits up to 3 keep their value, and digits 5 to 9 are one less. Then read the number the way you read any number in another base. Go through the digits from left to right, and for each one do `km = km * 9 + value`. In decimal, you would multiply by 10 instead.
+
+## Tracing the example
+
+Take the reading `39`.
+
+- Digit 3 has value 3, so `km = 0 * 9 + 3 = 3`.
+- Digit 9 has value 8, so `km = 3 * 9 + 8 = 35`.
+
+And `100` gives 1, then 9, then 81. The five readings in example 1 are worth 3, 4, 13, 35 and 81 km, which add up to 136.
+
+## The code
 
 ```java
 Scanner in = new Scanner(System.in);
@@ -21,4 +42,8 @@ for (int i = 0; i < n; i++) {
 System.out.println(total);
 ```
 
-A 16-digit reading is below 9¹⁶, about 1.9 × 10¹⁵, so a `long` holds the total easily. Each reading takes one step per digit: **O(digits)** instead of **O(kilometres)**.
+## Worth knowing
+
+A 16-digit reading is below 9¹⁶, about 1.9 × 10¹⁵, so `long` can hold each reading and the total. Read each reading as a `String` rather than a number, so you can look at its digits one by one.
+
+Each reading takes one step per digit, which is **O(digits)**. Counting kilometre by kilometre would take as many steps as the reading itself.

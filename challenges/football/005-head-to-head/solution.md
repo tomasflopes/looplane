@@ -1,8 +1,37 @@
 # Visit each match once
 
-Each match appears twice in the grid, once from each side. Loop over the pairs with `j > i` so every match is counted exactly once and read both scores from the two mirrored cells. Keep four arrays indexed by team: points, goals scored, goals conceded and draws.
+## The idea
 
-Then pick the champion with one pass. A team replaces the current best only if it is **strictly** better by the rules, which keeps the lower number on a full tie.
+The grid has every match twice: team `i`'s goals against `j` are in row `i`, column `j`, and team `j`'s goals against `i` are in row `j`, column `i`. If you loop over all pairs, every match is counted twice and every total is doubled.
+
+Avoid that by looping over pairs with `j > i`. For each pair, read both scores, `a = g[i][j]` and `b = g[j][i]`, and update both teams:
+
+- goals scored and conceded,
+- 3 points for the winner, or 1 point each and one more draw for each team if `a == b`.
+
+Keep four arrays indexed by team: points, scored, conceded and draws.
+
+Then choose the champion in one pass over the teams. Start with team 1 as the best. A team replaces the best only if it is **strictly** better: more points, or the same points and a better goal difference, or both the same and more goals scored. A complete tie never replaces, so the lower team number stays.
+
+## Tracing the example
+
+Example 2:
+
+```text
+0 2 1
+2 0 0
+1 3 0
+```
+
+| Pair    | Scores  | Result      |
+| ------- | ------- | ----------- |
+| 1 and 2 | 2 and 2 | draw        |
+| 1 and 3 | 1 and 1 | draw        |
+| 2 and 3 | 0 and 3 | team 3 wins |
+
+Team 1 has 2 points, team 2 has 1 and team 3 has 3 + 1 = 4. Team 3 is champion with 4 points and one draw. The answer is `3 4 1`.
+
+## The code
 
 ```java
 Scanner in = new Scanner(System.in);
@@ -34,4 +63,8 @@ for (int t = 1; t < n; t++) {
 System.out.println((best + 1) + " " + points[best] + " " + draws[best]);
 ```
 
-Looping over all `i` and `j` would count every match twice and double every total. **O(n²)** time.
+## Worth knowing
+
+The diagonal of the grid is always 0 and is never used, because `j` starts at `i + 1`.
+
+The work is one step per pair of teams: **O(n²)**.

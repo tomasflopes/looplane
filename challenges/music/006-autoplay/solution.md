@@ -1,14 +1,40 @@
-# Find the loop, then skip it
+# Find the loop, then skip over it
 
-Follow autoplay from `S` one song at a time. There are only so many songs, so sooner or later a song comes back. From then on the same **loop** repeats forever. The plays are always a **tail** that is played once, followed by a loop that repeats.
+## The idea
 
-You find the loop by remembering, for each song, **which play it first appeared at**. Song numbers are small, so an array does the job. The first time you reach a song that already has a play number, the loop starts at that play.
+`K` is up to 10¹⁵, so you can't play that many songs one by one. But there are only a few songs, so autoplay must soon reach a song it has played before. From then on it repeats the same **loop** forever. The plays are a **tail**, played once, followed by a loop that repeats.
 
-Keep a second array of running totals: `total[i]` is the seconds of the first `i` plays. Then the rest is arithmetic:
+**Find the loop.** Follow autoplay from `S`. For each song, remember the number of the play where it first appeared, in `firstPlay`. Also record the song of each play in `order` and a running total of the seconds in `total`, where `total[i]` is the length of the first `i` plays. Stop when you reach a song that already has a play number. That play number is where the loop starts, so `tail = firstPlay[song]` and `loop = played - tail`.
 
-- `after = K − tail` plays happen after the tail.
-- `laps = after / loop` full loops and `rest = after % loop` songs into one more.
-- The seconds are `total[tail] + laps × loopSeconds + (total[tail + rest] − total[tail])`.
+If you reach `K` plays before any song repeats, answer directly from `order` and `total`.
+
+**Skip ahead.** After the tail, `after = K - tail` plays remain. They make `laps = after / loop` full loops, plus `rest = after % loop` songs of one more. So:
+
+- The seconds are `total[tail] + laps * loopSeconds + (total[tail + rest] - total[tail])`.
+- The last song played is the one at position `tail + (rest + loop - 1) % loop` in `order`. When `rest` is 0, this is the final song of a loop, not the first.
+
+## Tracing the example
+
+Example 1: `S = 1`, `K = 11`. Autoplay goes 1 to 2 to 3 to 4 and then back to 2.
+
+The walk stops at the second visit to song 2:
+
+| Play | Song | Seconds | Total so far |
+| ---- | ---- | ------- | ------------ |
+| 0    | 1    | 100     | 100          |
+| 1    | 2    | 200     | 300          |
+| 2    | 3    | 150     | 450          |
+| 3    | 4    | 50      | 500          |
+
+Song 2 first played at play 1, so `tail = 1`. We have played 4 songs, so `loop = 3`, and one loop takes 500 - 100 = 400 seconds.
+
+- `after = 11 - 1 = 10`, so `laps = 3` and `rest = 1`.
+- The last song is at position `1 + (1 + 3 - 1) % 3 = 1`, which is song 2.
+- The seconds are `100 + 3 * 400 + (300 - 100) = 1500`.
+
+The answer is `2 1500`.
+
+## The code
 
 ```java
 Scanner in = new Scanner(System.in);
@@ -49,6 +75,8 @@ long sum = total[tail] + laps * loopSeconds + (total[tail + rest] - total[tail])
 System.out.println(last + " " + sum);
 ```
 
-The walk visits each song at most once before the loop shows up, so it takes at most `n` steps, whatever `K` is. That is **O(n)** instead of **O(K)**.
+## Worth knowing
 
-Two details: when `rest` is 0, the last play is the **end** of a loop, which the `(rest + loop − 1) % loop` handles. And `K` and the total need a `long`.
+The walk visits each song at most once before the loop shows up, so it takes at most `n` steps whatever `K` is. That is **O(n)** instead of **O(K)**.
+
+`K` and the total are bigger than an `int`, so they are `long`. Example 3 is the early exit: with `K = 2` the walk reaches two plays before any song repeats.

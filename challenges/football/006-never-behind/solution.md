@@ -1,14 +1,37 @@
-# Walk on a grid
+# Count paths on a grid
 
-Think of the score as a point on a grid: `h` home goals and `a` away goals. Each goal moves one step: right for a home goal, down for an away goal. An order of goals is a **path** from 0–0 to the final score. "Never behind" means the path never enters a cell where `a > h`.
+## The idea
 
-To reach `h`–`a`, the last goal was either a home goal from `(h − 1)`–`a`, or an away goal from `h`–`(a − 1)`. So:
+Think of the score as a point on a grid. Put home goals on one axis and away goals on the other. Each goal is a single step: a home goal moves `h` up by 1 and an away goal moves `a` up by 1. A particular order of goals is then a **path** from 0-0 to the final score.
+
+"Never behind" means the path never goes through a cell where `a > h`.
+
+To count the paths, ask how the last goal was scored. To reach `h`-`a`, the last goal was either a home goal, coming from `(h - 1)`-`a`, or an away goal, coming from `h`-`(a - 1)`. So:
 
 ```text
-ways[h][a] = ways[h − 1][a] + ways[h][a − 1]
+ways[h][a] = ways[h - 1][a] + ways[h][a - 1]
 ```
 
-with `ways[0][0] = 1` and `ways[h][a] = 0` whenever `a > h`. Fill a 31 × 31 grid once, then every match is a lookup.
+The start is `ways[0][0] = 1`. Cells with `a > h` are forbidden, so they stay 0. Fill a 31 × 31 table once, row by row, and answer every match with a lookup. The input never has more than 30 goals for a team.
+
+For the answer, go through the matches in order and replace the best only on a **strictly** larger count, so the earliest match wins ties.
+
+## Tracing the example
+
+Filling the first cells:
+
+|       | a = 0 | a = 1     | a = 2     | a = 3     |
+| ----- | ----- | --------- | --------- | --------- |
+| h = 0 | 1     | forbidden | forbidden | forbidden |
+| h = 1 | 1     | 1         | forbidden | forbidden |
+| h = 2 | 1     | 2         | 2         | forbidden |
+| h = 3 | 1     | 3         | 5         | 5         |
+
+For example `ways[2][1] = ways[1][1] + ways[2][0] = 1 + 1 = 2`, matching the two orders `HHA` and `HAH` in the statement. And `ways[3][3] = 5`, the five orders listed in example 2.
+
+In example 1, the scores 2-1, 1-2, 3-1 and 2-2 have 2, 0, 3 and 2 orders. Match 3 has the most, so the answer is `3 3`.
+
+## The code
 
 ```java
 long[][] ways = new long[31][31];
@@ -33,4 +56,6 @@ for (int i = 1; i <= n; i++) {
 System.out.println(best + " " + bestWays);
 ```
 
-Cells with `a > h` are never filled, so they stay 0, which is the rule. Listing orders takes up to **2⁶⁰** steps. The grid takes **31 × 31** and the biggest count, about 3.8 × 10¹⁵, still fits in a `long`.
+## Worth knowing
+
+Listing all orders would take up to about 2⁶⁰ steps. The table needs only 31 × 31 cells, and the biggest value, about 3.8 × 10¹⁵, still fits in a `long`.

@@ -7,7 +7,7 @@ export function solve(value: unknown) {
     const [every, first, end] = line.split(" ").map(BigInt);
     const last = end < t ? end : t;
     if (last >= first) total += (last - first) / every + 1n;
-    if (t <= end && (t - first) % every === 0n) atT++;
+    if (t <= end && t >= first && (t - first) % every === 0n) atT++;
   }
   return `${atT} ${total}`;
 }

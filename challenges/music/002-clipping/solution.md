@@ -1,6 +1,31 @@
-# Count the start of each run
+# Count where each run of clipping starts
 
-Keep the length of the current run of clipped samples. A clipped sample adds 1 to it and any other sample resets it to 0. An event starts exactly when the run goes from 0 to 1, so count those moments. The longest event is the largest run you ever see.
+## The idea
+
+Keep `run`, the length of the current run of clipped samples.
+
+- A sample is clipped when its size is at least the limit: `Math.abs(sample) >= limit`. `Math.abs` removes the sign, so `-130` is as loud as `130`.
+- A clipped sample makes the run one longer. If the run has just become 1, a **new event** has started, so count it. Keep the longest run seen.
+- A sample that isn't clipped sets `run = 0`.
+
+An event can switch between positive and negative and still be one event, which is why the sign is ignored rather than checked.
+
+## Tracing the example
+
+Example 2 has `L = 50` and samples `-50 50 49 -60 0 70`.
+
+| Sample | Clipped? | run | events | longest |
+| ------ | -------- | --- | ------ | ------- |
+| -50    | yes      | 1   | 1      | 1       |
+| 50     | yes      | 2   | 1      | 2       |
+| 49     | no       | 0   | 1      | 2       |
+| -60    | yes      | 1   | 2      | 2       |
+| 0      | no       | 0   | 2      | 2       |
+| 70     | yes      | 1   | 3      | 2       |
+
+The answer is `3 2`.
+
+## The code
 
 ```java
 Scanner in = new Scanner(System.in);
@@ -20,4 +45,8 @@ for (int i = 0; i < n; i++) {
 System.out.println(events + " " + longest);
 ```
 
-Two traps: checking only `sample >= limit` misses the negative side and counting every clipped sample counts each event many times. **O(n)** time.
+## Worth knowing
+
+Two ways to go wrong: testing only `sample >= limit`, which misses the negative side, and counting every clipped sample, which counts each event many times.
+
+One pass over the samples is **O(n)**.

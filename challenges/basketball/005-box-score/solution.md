@@ -1,10 +1,32 @@
-# Row passes, a column pass and averages without decimals
+# Row passes, a column pass, and averages without decimals
 
-**Rows** give you the averages and the streaks. For each player, add up their points and count the games played, skipping `-1`. In the same loop keep a running streak: add 1 on a game of 20 or more, reset to 0 on a game below 20 and do nothing on `-1`.
+## The idea
 
-To compare averages exactly, don't divide. `a / b > c / d` is the same as `a × d > c × b` when the game counts are positive, so cross-multiply. That also avoids rounding ties into wins.
+The three answers need the grid in two different directions.
 
-**Columns** give you the best game: add up each column, skipping `-1`.
+**Rows (one player each)** give the average and the streak. For each player, go through their games and skip every `-1` with `continue`. That one `continue` does two jobs: a missed game doesn't count as a game played, and it leaves the streak alone, which is the rule. For the other games, add the points to `total`, add 1 to `played`, and update the streak: `run = points >= 20 ? run + 1 : 0`. Keep the longest streak over all players.
+
+**Comparing averages.** Dividing gives decimals, which can round the wrong way. Compare fractions by cross-multiplying instead: `total / played > bestTotal / bestPlayed` is the same as `total * bestPlayed > bestTotal * played`, because the game counts are positive. Only players with `played >= M` can be the best, and a strictly larger fraction is needed to replace the best, so ties keep the lower player number.
+
+**Columns (one game each)** give the best game. For each game, add up the points of all players, ignoring `-1`. The first game with the largest total wins ties.
+
+## Tracing the example
+
+Example 1 with `M = 3`:
+
+| Player | Played | Points                 | Qualifies? | Longest streak                 |
+| ------ | ------ | ---------------------- | ---------- | ------------------------------ |
+| 1      | 3      | 20 + 22 + 25 = 67      | yes        | 3 (the missed game is skipped) |
+| 2      | 1      | 40                     | no         |                                |
+| 3      | 4      | 10 + 12 + 30 + 21 = 73 | yes        | 2                              |
+
+Between players 1 and 3: `67 * 4 = 268` is bigger than `73 * 3 = 219`, so player 1 has the better average (22.33 against 18.25).
+
+The game totals are 30, 52, 52 and 46. Games 2 and 3 tie, so game 2. The longest streak is 3.
+
+The answer is `1 2 3`.
+
+## The code
 
 ```java
 Scanner in = new Scanner(System.in);
@@ -48,4 +70,8 @@ for (int g = 0; g < G; g++) {
 System.out.println(bestPlayer + " " + bestGame + " " + streak);
 ```
 
-The `continue` on `-1` does double duty: it keeps missed games out of the average and leaves the streak untouched. **O(P × G)** time.
+## Worth knowing
+
+Player 2 shows why `M` exists: one game of 40 points is a higher average than anyone, but it is not enough games to count.
+
+Every cell is visited a fixed number of times, so the work is **O(P × G)**.

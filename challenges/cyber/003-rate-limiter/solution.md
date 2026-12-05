@@ -1,6 +1,34 @@
-# A window over the accepted requests
+# A window that only holds accepted requests
 
-Convert each time to seconds since midnight. Keep the accepted times in an array, in order and an index `start` that marks the oldest one still inside the 60-second window. Before deciding on a new request, move `start` past everything that is 60 or more seconds old. The number of recent accepted requests is then `accepted - start`.
+## The idea
+
+Start by turning each `HH:MM:SS` into seconds since midnight, so that comparing times is just comparing numbers.
+
+The rule only cares about **accepted** requests in the last 60 seconds. So keep an array `accepted` of the accepted times, in order. A rejected request is never stored, which is exactly the rule "rejected requests don't count".
+
+An index `start` marks the oldest accepted request that still counts. For each new request at time `t`:
+
+1. Move `start` forward while the request at `start` is 60 or more seconds old (`t - accepted[start] >= 60`). Exactly 60 seconds old no longer counts.
+2. The number of accepted requests still in the window is `count - start`. If it is less than `K`, accept the request and store it. Otherwise it is rejected.
+
+Requests in the same second have the same `t`, so they are all in the window, as the statement says.
+
+## Tracing the example
+
+Example 1 has `K = 2`.
+
+| Request  | Window of accepted requests                                            | In window | Result   |
+| -------- | ---------------------------------------------------------------------- | --------- | -------- |
+| 10:00:00 | empty                                                                  | 0         | accepted |
+| 10:00:10 | 10:00:00                                                               | 1         | accepted |
+| 10:00:20 | 10:00:00, 10:00:10                                                     | 2         | rejected |
+| 10:00:59 | 10:00:00 (59 s old), 10:00:10                                          | 2         | rejected |
+| 10:01:00 | 10:00:00 is exactly 60 s old, so `start` moves past it; 10:00:10 stays | 1         | accepted |
+| 10:01:05 | 10:00:10, 10:01:00                                                     | 2         | rejected |
+
+Three requests were rejected.
+
+## The code
 
 ```java
 static int seconds(String time) {
@@ -28,4 +56,6 @@ public static void main(String[] args) {
 }
 ```
 
-Only **accepted** requests go into the array, which is the "rejected requests never count" rule. `start` only ever moves forward, so the whole log takes **O(n)** time, even though it looks like a loop inside a loop.
+## Worth knowing
+
+`start` only moves forward and never past `count`, so the `while` loop looks like a loop inside a loop but does **O(n)** work in total. Each request enters the window once and leaves it once.
