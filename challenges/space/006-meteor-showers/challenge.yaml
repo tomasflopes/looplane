@@ -1,0 +1,12 @@
+id: space-006
+version: 1
+theme: space
+sequence: 6
+title: Meteor Showers
+subtitle: Count the nights with showers over a huge span of time
+difficulty: advanced
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

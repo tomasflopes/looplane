@@ -1,0 +1,12 @@
+id: space-002
+version: 1
+theme: space
+sequence: 2
+title: Longest Silence
+subtitle: Find the biggest gap between radio messages
+difficulty: intermediate
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

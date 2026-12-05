@@ -1,0 +1,12 @@
+id: biology-006
+version: 1
+theme: biology
+sequence: 6
+title: GC in the Giant Genome
+subtitle: Count letters in a genome that repeats a short motif
+difficulty: advanced
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

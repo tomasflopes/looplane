@@ -1,0 +1,12 @@
+id: biology-003
+version: 1
+theme: biology
+sequence: 3
+title: Restriction Sites
+subtitle: Find every place a short pattern appears in a strand
+difficulty: intermediate
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

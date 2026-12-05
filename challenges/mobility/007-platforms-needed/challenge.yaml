@@ -1,0 +1,12 @@
+id: mobility-007
+version: 1
+theme: mobility
+sequence: 7
+title: Platforms Needed
+subtitle: Find how many station platforms a timetable requires
+difficulty: intermediate
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: string-list
+output:
+  type: integer

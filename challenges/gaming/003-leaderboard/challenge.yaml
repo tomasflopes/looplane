@@ -1,0 +1,12 @@
+id: gaming-003
+version: 1
+theme: gaming
+sequence: 3
+title: Leaderboard
+subtitle: Add up scores per player and find the champion
+difficulty: intermediate
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

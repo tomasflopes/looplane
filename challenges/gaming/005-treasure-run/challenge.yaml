@@ -1,0 +1,12 @@
+id: gaming-005
+version: 1
+theme: gaming
+sequence: 5
+title: Treasure Run
+subtitle: Collect the most treasure walking right and down
+difficulty: advanced
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: integer-matrix
+output:
+  type: integer

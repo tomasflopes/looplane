@@ -1,0 +1,12 @@
+id: biology-002
+version: 1
+theme: biology
+sequence: 2
+title: Reverse Complement
+subtitle: Write the opposite strand of a DNA molecule
+difficulty: intermediate
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: string
+output:
+  type: text

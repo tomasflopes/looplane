@@ -1,0 +1,12 @@
+id: space-004
+version: 1
+theme: space
+sequence: 4
+title: Cargo Shuttle
+subtitle: Pair up crates to make the fewest trips
+difficulty: intermediate
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: integer-list
+output:
+  type: integer

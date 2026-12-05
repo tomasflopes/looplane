@@ -1,0 +1,12 @@
+id: mobility-008
+version: 1
+theme: mobility
+sequence: 8
+title: Gate Assignment
+subtitle: Give every flight the lowest free gate at an airport
+difficulty: intermediate
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

@@ -1,0 +1,12 @@
+id: finance-006
+version: 1
+theme: finance
+sequence: 6
+title: Total Payroll
+subtitle: Add up salaries that rise every month for a huge number of months
+difficulty: advanced
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

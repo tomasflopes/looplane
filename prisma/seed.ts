@@ -50,6 +50,26 @@ async function main() {
       name: "Music",
       description: "Playlists, audio samples, melodies and piano rolls.",
     },
+    {
+      slug: "space",
+      name: "Space",
+      description: "Telescopes, shuttles, meteor showers and star surveys.",
+    },
+    {
+      slug: "gaming",
+      name: "Gaming",
+      description: "Loot, health bars, leaderboards, inventories and dungeons.",
+    },
+    {
+      slug: "finance",
+      name: "Finance",
+      description: "Accounts, exchange rates, fees, share prices and payroll.",
+    },
+    {
+      slug: "biology",
+      name: "Biology",
+      description: "DNA strands, mutations, gene expression and genomes.",
+    },
   ];
   for (const theme of themes) await database.themes.upsert(theme);
   const { ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;

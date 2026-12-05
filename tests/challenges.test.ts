@@ -349,6 +349,101 @@ const examples: Record<string, { value: unknown; answer: string }> = {
     },
     answer: "2 1500",
   },
+  "space-001": { value: ["5", "12 40 7 40 19"], answer: "40 2" },
+  "space-002": {
+    value: ["4", "00:00:10 00:01:00 00:01:30 00:05:00"],
+    answer: "210 00:01:30",
+  },
+  "space-003": {
+    value: [
+      "11",
+      "1 4",
+      "3 5",
+      "0 6",
+      "5 7",
+      "3 9",
+      "5 9",
+      "6 10",
+      "8 11",
+      "8 12",
+      "2 14",
+      "12 16",
+    ],
+    answer: "4 16",
+  },
+  "space-004": { value: ["100", "5", "70 50 80 30 20"], answer: "3" },
+  "space-005": {
+    value: [
+      "3 4",
+      "1 2 3 4",
+      "5 6 7 8",
+      "9 10 11 12",
+      "2",
+      "1 1 2 2",
+      "2 2 3 4",
+    ],
+    answer: "68 54",
+  },
+  "space-006": { value: ["1", "30 2 3 5"], answer: "22 1" },
+  "gaming-001": { value: ["CCURE"], answer: "127" },
+  "gaming-002": {
+    value: ["7", "D 30", "D 50", "H 10", "D 40", "D 80", "H 50", "D 10"],
+    answer: "1 60",
+  },
+  "gaming-003": {
+    value: ["5", "Ana 50", "Bruno 70", "Ana 30", "Cleo 80", "Bruno 20"],
+    answer: "Bruno 90 3",
+  },
+  "gaming-004": {
+    value: [
+      "3",
+      "16 64 8",
+      "5",
+      "+ 1 20",
+      "+ 2 64",
+      "+ 3 9",
+      "- 1 10",
+      "- 3 100",
+    ],
+    answer: "5 2",
+  },
+  "gaming-005": { value: ["3 3", "0 5 -1", "2 -1 7", "3 4 1"], answer: "10" },
+  "gaming-006": { value: ["2 3", "3", "20 21 4"], answer: "5 3" },
+  "finance-001": { value: ["4", "1250 -300 -450 2000"], answer: "2500" },
+  "finance-002": { value: ["1.0875", "3", "10.00 2.50 0.01"], answer: "13.61" },
+  "finance-003": {
+    value: ["10000", "5", "-4000 -7000 2000 -1000 100"],
+    answer: "2 -900",
+  },
+  "finance-004": {
+    value: ["2 3", "9", "10 10 10 12 14 9 8 15 16"],
+    answer: "2 4",
+  },
+  "finance-005": {
+    value: ["3 5", "10 12 9 15 11", "20 18 17 21 25", "8 7 6 5 4"],
+    answer: "2 8 4",
+  },
+  "finance-006": { value: ["2", "100 10 3", "50 5 4"], answer: "560" },
+  "biology-001": { value: ["ACGTTA"], answer: "2 1 1 2" },
+  "biology-002": { value: ["ATGC"], answer: "GCAT" },
+  "biology-003": { value: ["GAATTC", "GAATTCGAATTC"], answer: "2 1" },
+  "biology-004": { value: ["ACGTACGT", "ACGAACTT"], answer: "2 0 3" },
+  "biology-005": {
+    value: ["3 4", "10 2 4 4", "3 9 9 3", "5 5 1 20"],
+    answer: "3 2 1",
+  },
+  "biology-006": {
+    value: ["GATTACA", "3", "1 7", "2 14", "1 1000000000000000000"],
+    answer: "285714285714285715 3",
+  },
+  "mobility-007": {
+    value: ["3", "09:00 09:10", "09:05 09:30", "09:10 09:20"],
+    answer: "2",
+  },
+  "mobility-008": {
+    value: ["4", "08:00 09:00", "08:30 09:30", "09:00 10:00", "09:15 09:45"],
+    answer: "3 2",
+  },
 };
 
 /** The other worked examples in each problem statement. */
@@ -754,10 +849,73 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
       answer: "2 300",
     },
   ],
+  "space-002": [
+    { value: ["3", "01:00:00 01:00:00 02:30:15"], answer: "5415 01:00:00" },
+    { value: ["3", "00:00:00 00:00:20 00:00:40"], answer: "20 00:00:00" },
+  ],
+  "space-003": [{ value: ["3", "0 10", "0 5", "5 10"], answer: "2 10" }],
+  "space-004": [
+    { value: ["10", "4", "6 6 6 6"], answer: "4" },
+    { value: ["10", "5", "5 5 5 5 5"], answer: "3" },
+  ],
+  "space-005": [
+    {
+      value: ["2 2", "3 0", "0 4", "3", "1 1 2 2", "1 2 1 2", "2 2 2 2"],
+      answer: "11 7",
+    },
+  ],
+  "space-006": [
+    { value: ["2", "30 2 3 5", "10 4 6 10"], answer: "26 1" },
+    { value: ["1", "1000000000000000000 1 1 1"], answer: "49 49" },
+  ],
+  "gaming-002": [
+    { value: ["4", "H 20", "D 100", "D 99", "H 5"], answer: "1 6" },
+  ],
+  "gaming-003": [
+    { value: ["2", "Zed 10", "Amy 10"], answer: "Amy 10 2" },
+    { value: ["4", "Rui 5", "Rui 5", "Sara 6", "Sara 3"], answer: "Rui 10 2" },
+  ],
+  "gaming-004": [
+    { value: ["1", "10", "3", "+ 1 5", "+ 1 6", "- 1 2"], answer: "2 1" },
+  ],
+  "gaming-005": [
+    { value: ["2 2", "0 -1", "-1 0"], answer: "-1" },
+    { value: ["2 3", "1 2 3", "4 5 6"], answer: "16" },
+  ],
+  "gaming-006": [{ value: ["1 0", "2", "100 1"], answer: "14 13" }],
+  "finance-002": [{ value: ["0.9000", "2", "1.05 3.30"], answer: "3.92" }],
+  "finance-003": [{ value: ["0", "2", "-100 -50"], answer: "2 -1150" }],
+  "finance-004": [
+    { value: ["1 2", "3", "5 6 4"], answer: "0 0" },
+    { value: ["1 2", "5", "5 4 6 3 7"], answer: "2 3" },
+  ],
+  "finance-005": [{ value: ["2 3", "5 5 5", "1 2 3"], answer: "2 2 3" }],
+  "finance-006": [
+    { value: ["1", "5 0 4"], answer: "20" },
+    { value: ["1", "1 0 1000000000000000000"], answer: "49" },
+  ],
+  "biology-002": [
+    { value: ["AACCG"], answer: "CGGTT" },
+    { value: ["GATTACA"], answer: "TGTAATC" },
+  ],
+  "biology-003": [
+    { value: ["AA", "AAAA"], answer: "3 1" },
+    { value: ["GG", "ACGT"], answer: "0 0" },
+  ],
+  "biology-004": [{ value: ["AAGG", "GACA"], answer: "3 2 1" }],
+  "biology-005": [{ value: ["2 2", "1 1", "1 1"], answer: "1 1 0" }],
+  "biology-006": [{ value: ["GC", "3", "1 3", "4 4", "2 5"], answer: "4 3" }],
+  "mobility-007": [
+    { value: ["2", "08:00 08:30", "08:30 09:00"], answer: "1" },
+    { value: ["3", "10:00 10:15", "10:00 10:15", "10:00 10:15"], answer: "3" },
+  ],
+  "mobility-008": [
+    { value: ["2", "10:00 10:30", "11:00 11:20"], answer: "1 2" },
+  ],
 };
 
 describe("challenge catalogue", () => {
-  it("has six challenges in every theme: an advanced matrix one at level 5 and a brute-force trap at level 6", async () => {
+  it("has six challenges in every theme (eight in mobility): an advanced matrix one at level 5 and a brute-force trap at level 6", async () => {
     const definitions = await loadChallenges(true);
     const byTheme = new Map<string, typeof definitions>();
     for (const d of definitions)
@@ -768,16 +926,21 @@ describe("challenge catalogue", () => {
     expect([...byTheme.keys()].sort()).toEqual([
       "ai",
       "basketball",
+      "biology",
       "cars",
       "cyber",
       "f1",
+      "finance",
       "football",
+      "gaming",
       "medicine",
       "mobility",
       "music",
+      "space",
     ]);
-    for (const list of byTheme.values()) {
-      expect(list).toHaveLength(6);
+    for (const [theme, list] of byTheme) {
+      // Mobility has two bonus levels after the main six: trains and airports.
+      expect(list).toHaveLength(theme === "mobility" ? 8 : 6);
       const matrix = list.find((d) => d.metadata.sequence === 5)!;
       expect(matrix.metadata.difficulty).toBe("advanced");
       expect(matrix.metadata.input.type).toBe("integer-matrix");

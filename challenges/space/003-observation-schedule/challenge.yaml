@@ -1,0 +1,12 @@
+id: space-003
+version: 1
+theme: space
+sequence: 3
+title: Observation Schedule
+subtitle: Fit in as many telescope observations as possible
+difficulty: intermediate
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

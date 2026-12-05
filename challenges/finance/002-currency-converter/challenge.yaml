@@ -1,0 +1,12 @@
+id: finance-002
+version: 1
+theme: finance
+sequence: 2
+title: Currency Converter
+subtitle: Convert amounts with a rate and round correctly
+difficulty: intermediate
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

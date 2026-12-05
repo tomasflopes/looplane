@@ -1,0 +1,12 @@
+id: finance-003
+version: 1
+theme: finance
+sequence: 3
+title: Overdraft Fees
+subtitle: Charge a fee each time a withdrawal leaves the account negative
+difficulty: intermediate
+publishedAt: 2026-12-05T00:00:00Z
+input:
+  type: string-list
+output:
+  type: text

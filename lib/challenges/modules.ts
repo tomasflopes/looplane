@@ -25,6 +25,18 @@ import * as basketball_005_box_scoreGenerator from "../../challenges/basketball/
 import * as basketball_005_box_scoreSolver from "../../challenges/basketball/005-box-score/reference-solution";
 import * as basketball_006_scoring_sequencesGenerator from "../../challenges/basketball/006-scoring-sequences/generator";
 import * as basketball_006_scoring_sequencesSolver from "../../challenges/basketball/006-scoring-sequences/reference-solution";
+import * as biology_001_base_countGenerator from "../../challenges/biology/001-base-count/generator";
+import * as biology_001_base_countSolver from "../../challenges/biology/001-base-count/reference-solution";
+import * as biology_002_reverse_complementGenerator from "../../challenges/biology/002-reverse-complement/generator";
+import * as biology_002_reverse_complementSolver from "../../challenges/biology/002-reverse-complement/reference-solution";
+import * as biology_003_restriction_sitesGenerator from "../../challenges/biology/003-restriction-sites/generator";
+import * as biology_003_restriction_sitesSolver from "../../challenges/biology/003-restriction-sites/reference-solution";
+import * as biology_004_mutation_scanGenerator from "../../challenges/biology/004-mutation-scan/generator";
+import * as biology_004_mutation_scanSolver from "../../challenges/biology/004-mutation-scan/reference-solution";
+import * as biology_005_expression_heatmapGenerator from "../../challenges/biology/005-expression-heatmap/generator";
+import * as biology_005_expression_heatmapSolver from "../../challenges/biology/005-expression-heatmap/reference-solution";
+import * as biology_006_gc_in_the_giant_genomeGenerator from "../../challenges/biology/006-gc-in-the-giant-genome/generator";
+import * as biology_006_gc_in_the_giant_genomeSolver from "../../challenges/biology/006-gc-in-the-giant-genome/reference-solution";
 import * as cars_001_speed_checkGenerator from "../../challenges/cars/001-speed-check/generator";
 import * as cars_001_speed_checkSolver from "../../challenges/cars/001-speed-check/reference-solution";
 import * as cars_002_plate_checkGenerator from "../../challenges/cars/002-plate-check/generator";
@@ -61,6 +73,18 @@ import * as f1_005_race_leaderGenerator from "../../challenges/f1/005-race-leade
 import * as f1_005_race_leaderSolver from "../../challenges/f1/005-race-leader/reference-solution";
 import * as f1_006_endurance_raceGenerator from "../../challenges/f1/006-endurance-race/generator";
 import * as f1_006_endurance_raceSolver from "../../challenges/f1/006-endurance-race/reference-solution";
+import * as finance_001_account_totalGenerator from "../../challenges/finance/001-account-total/generator";
+import * as finance_001_account_totalSolver from "../../challenges/finance/001-account-total/reference-solution";
+import * as finance_002_currency_converterGenerator from "../../challenges/finance/002-currency-converter/generator";
+import * as finance_002_currency_converterSolver from "../../challenges/finance/002-currency-converter/reference-solution";
+import * as finance_003_overdraft_feesGenerator from "../../challenges/finance/003-overdraft-fees/generator";
+import * as finance_003_overdraft_feesSolver from "../../challenges/finance/003-overdraft-fees/reference-solution";
+import * as finance_004_golden_crossGenerator from "../../challenges/finance/004-golden-cross/generator";
+import * as finance_004_golden_crossSolver from "../../challenges/finance/004-golden-cross/reference-solution";
+import * as finance_005_portfolio_gridGenerator from "../../challenges/finance/005-portfolio-grid/generator";
+import * as finance_005_portfolio_gridSolver from "../../challenges/finance/005-portfolio-grid/reference-solution";
+import * as finance_006_total_payrollGenerator from "../../challenges/finance/006-total-payroll/generator";
+import * as finance_006_total_payrollSolver from "../../challenges/finance/006-total-payroll/reference-solution";
 import * as football_001_league_pointsGenerator from "../../challenges/football/001-league-points/generator";
 import * as football_001_league_pointsSolver from "../../challenges/football/001-league-points/reference-solution";
 import * as football_002_goal_differenceGenerator from "../../challenges/football/002-goal-difference/generator";
@@ -73,6 +97,18 @@ import * as football_005_head_to_headGenerator from "../../challenges/football/0
 import * as football_005_head_to_headSolver from "../../challenges/football/005-head-to-head/reference-solution";
 import * as football_006_never_behindGenerator from "../../challenges/football/006-never-behind/generator";
 import * as football_006_never_behindSolver from "../../challenges/football/006-never-behind/reference-solution";
+import * as gaming_001_loot_valueGenerator from "../../challenges/gaming/001-loot-value/generator";
+import * as gaming_001_loot_valueSolver from "../../challenges/gaming/001-loot-value/reference-solution";
+import * as gaming_002_health_barGenerator from "../../challenges/gaming/002-health-bar/generator";
+import * as gaming_002_health_barSolver from "../../challenges/gaming/002-health-bar/reference-solution";
+import * as gaming_003_leaderboardGenerator from "../../challenges/gaming/003-leaderboard/generator";
+import * as gaming_003_leaderboardSolver from "../../challenges/gaming/003-leaderboard/reference-solution";
+import * as gaming_004_inventory_slotsGenerator from "../../challenges/gaming/004-inventory-slots/generator";
+import * as gaming_004_inventory_slotsSolver from "../../challenges/gaming/004-inventory-slots/reference-solution";
+import * as gaming_005_treasure_runGenerator from "../../challenges/gaming/005-treasure-run/generator";
+import * as gaming_005_treasure_runSolver from "../../challenges/gaming/005-treasure-run/reference-solution";
+import * as gaming_006_level_upGenerator from "../../challenges/gaming/006-level-up/generator";
+import * as gaming_006_level_upSolver from "../../challenges/gaming/006-level-up/reference-solution";
 import * as medicine_001_heart_rateGenerator from "../../challenges/medicine/001-heart-rate/generator";
 import * as medicine_001_heart_rateSolver from "../../challenges/medicine/001-heart-rate/reference-solution";
 import * as medicine_002_fever_episodesGenerator from "../../challenges/medicine/002-fever-episodes/generator";
@@ -97,6 +133,10 @@ import * as mobility_005_festival_blockGenerator from "../../challenges/mobility
 import * as mobility_005_festival_blockSolver from "../../challenges/mobility/005-festival-block/reference-solution";
 import * as mobility_006_far_future_timetableGenerator from "../../challenges/mobility/006-far-future-timetable/generator";
 import * as mobility_006_far_future_timetableSolver from "../../challenges/mobility/006-far-future-timetable/reference-solution";
+import * as mobility_007_platforms_neededGenerator from "../../challenges/mobility/007-platforms-needed/generator";
+import * as mobility_007_platforms_neededSolver from "../../challenges/mobility/007-platforms-needed/reference-solution";
+import * as mobility_008_gate_assignmentGenerator from "../../challenges/mobility/008-gate-assignment/generator";
+import * as mobility_008_gate_assignmentSolver from "../../challenges/mobility/008-gate-assignment/reference-solution";
 import * as music_001_playlist_lengthGenerator from "../../challenges/music/001-playlist-length/generator";
 import * as music_001_playlist_lengthSolver from "../../challenges/music/001-playlist-length/reference-solution";
 import * as music_002_clippingGenerator from "../../challenges/music/002-clipping/generator";
@@ -109,6 +149,18 @@ import * as music_005_piano_rollGenerator from "../../challenges/music/005-piano
 import * as music_005_piano_rollSolver from "../../challenges/music/005-piano-roll/reference-solution";
 import * as music_006_autoplayGenerator from "../../challenges/music/006-autoplay/generator";
 import * as music_006_autoplaySolver from "../../challenges/music/006-autoplay/reference-solution";
+import * as space_001_brightest_starGenerator from "../../challenges/space/001-brightest-star/generator";
+import * as space_001_brightest_starSolver from "../../challenges/space/001-brightest-star/reference-solution";
+import * as space_002_longest_silenceGenerator from "../../challenges/space/002-longest-silence/generator";
+import * as space_002_longest_silenceSolver from "../../challenges/space/002-longest-silence/reference-solution";
+import * as space_003_observation_scheduleGenerator from "../../challenges/space/003-observation-schedule/generator";
+import * as space_003_observation_scheduleSolver from "../../challenges/space/003-observation-schedule/reference-solution";
+import * as space_004_cargo_shuttleGenerator from "../../challenges/space/004-cargo-shuttle/generator";
+import * as space_004_cargo_shuttleSolver from "../../challenges/space/004-cargo-shuttle/reference-solution";
+import * as space_005_star_surveyGenerator from "../../challenges/space/005-star-survey/generator";
+import * as space_005_star_surveySolver from "../../challenges/space/005-star-survey/reference-solution";
+import * as space_006_meteor_showersGenerator from "../../challenges/space/006-meteor-showers/generator";
+import * as space_006_meteor_showersSolver from "../../challenges/space/006-meteor-showers/reference-solution";
 
 type ChallengeModules = {
   generator: { generate(rng: DeterministicRng): GeneratedChallengeInput };
@@ -166,6 +218,30 @@ const challengeModules: Record<string, ChallengeModules> = {
   "basketball/006-scoring-sequences": {
     generator: basketball_006_scoring_sequencesGenerator,
     solver: basketball_006_scoring_sequencesSolver,
+  },
+  "biology/001-base-count": {
+    generator: biology_001_base_countGenerator,
+    solver: biology_001_base_countSolver,
+  },
+  "biology/002-reverse-complement": {
+    generator: biology_002_reverse_complementGenerator,
+    solver: biology_002_reverse_complementSolver,
+  },
+  "biology/003-restriction-sites": {
+    generator: biology_003_restriction_sitesGenerator,
+    solver: biology_003_restriction_sitesSolver,
+  },
+  "biology/004-mutation-scan": {
+    generator: biology_004_mutation_scanGenerator,
+    solver: biology_004_mutation_scanSolver,
+  },
+  "biology/005-expression-heatmap": {
+    generator: biology_005_expression_heatmapGenerator,
+    solver: biology_005_expression_heatmapSolver,
+  },
+  "biology/006-gc-in-the-giant-genome": {
+    generator: biology_006_gc_in_the_giant_genomeGenerator,
+    solver: biology_006_gc_in_the_giant_genomeSolver,
   },
   "cars/001-speed-check": {
     generator: cars_001_speed_checkGenerator,
@@ -239,6 +315,30 @@ const challengeModules: Record<string, ChallengeModules> = {
     generator: f1_006_endurance_raceGenerator,
     solver: f1_006_endurance_raceSolver,
   },
+  "finance/001-account-total": {
+    generator: finance_001_account_totalGenerator,
+    solver: finance_001_account_totalSolver,
+  },
+  "finance/002-currency-converter": {
+    generator: finance_002_currency_converterGenerator,
+    solver: finance_002_currency_converterSolver,
+  },
+  "finance/003-overdraft-fees": {
+    generator: finance_003_overdraft_feesGenerator,
+    solver: finance_003_overdraft_feesSolver,
+  },
+  "finance/004-golden-cross": {
+    generator: finance_004_golden_crossGenerator,
+    solver: finance_004_golden_crossSolver,
+  },
+  "finance/005-portfolio-grid": {
+    generator: finance_005_portfolio_gridGenerator,
+    solver: finance_005_portfolio_gridSolver,
+  },
+  "finance/006-total-payroll": {
+    generator: finance_006_total_payrollGenerator,
+    solver: finance_006_total_payrollSolver,
+  },
   "football/001-league-points": {
     generator: football_001_league_pointsGenerator,
     solver: football_001_league_pointsSolver,
@@ -262,6 +362,30 @@ const challengeModules: Record<string, ChallengeModules> = {
   "football/006-never-behind": {
     generator: football_006_never_behindGenerator,
     solver: football_006_never_behindSolver,
+  },
+  "gaming/001-loot-value": {
+    generator: gaming_001_loot_valueGenerator,
+    solver: gaming_001_loot_valueSolver,
+  },
+  "gaming/002-health-bar": {
+    generator: gaming_002_health_barGenerator,
+    solver: gaming_002_health_barSolver,
+  },
+  "gaming/003-leaderboard": {
+    generator: gaming_003_leaderboardGenerator,
+    solver: gaming_003_leaderboardSolver,
+  },
+  "gaming/004-inventory-slots": {
+    generator: gaming_004_inventory_slotsGenerator,
+    solver: gaming_004_inventory_slotsSolver,
+  },
+  "gaming/005-treasure-run": {
+    generator: gaming_005_treasure_runGenerator,
+    solver: gaming_005_treasure_runSolver,
+  },
+  "gaming/006-level-up": {
+    generator: gaming_006_level_upGenerator,
+    solver: gaming_006_level_upSolver,
   },
   "medicine/001-heart-rate": {
     generator: medicine_001_heart_rateGenerator,
@@ -311,6 +435,14 @@ const challengeModules: Record<string, ChallengeModules> = {
     generator: mobility_006_far_future_timetableGenerator,
     solver: mobility_006_far_future_timetableSolver,
   },
+  "mobility/007-platforms-needed": {
+    generator: mobility_007_platforms_neededGenerator,
+    solver: mobility_007_platforms_neededSolver,
+  },
+  "mobility/008-gate-assignment": {
+    generator: mobility_008_gate_assignmentGenerator,
+    solver: mobility_008_gate_assignmentSolver,
+  },
   "music/001-playlist-length": {
     generator: music_001_playlist_lengthGenerator,
     solver: music_001_playlist_lengthSolver,
@@ -334,6 +466,30 @@ const challengeModules: Record<string, ChallengeModules> = {
   "music/006-autoplay": {
     generator: music_006_autoplayGenerator,
     solver: music_006_autoplaySolver,
+  },
+  "space/001-brightest-star": {
+    generator: space_001_brightest_starGenerator,
+    solver: space_001_brightest_starSolver,
+  },
+  "space/002-longest-silence": {
+    generator: space_002_longest_silenceGenerator,
+    solver: space_002_longest_silenceSolver,
+  },
+  "space/003-observation-schedule": {
+    generator: space_003_observation_scheduleGenerator,
+    solver: space_003_observation_scheduleSolver,
+  },
+  "space/004-cargo-shuttle": {
+    generator: space_004_cargo_shuttleGenerator,
+    solver: space_004_cargo_shuttleSolver,
+  },
+  "space/005-star-survey": {
+    generator: space_005_star_surveyGenerator,
+    solver: space_005_star_surveySolver,
+  },
+  "space/006-meteor-showers": {
+    generator: space_006_meteor_showersGenerator,
+    solver: space_006_meteor_showersSolver,
   },
 };
 
