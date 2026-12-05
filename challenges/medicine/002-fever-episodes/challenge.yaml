@@ -1,11 +1,11 @@
 id: medicine-002
-version: 2
+version: 3
 theme: medicine
 sequence: 2
 title: Fever Episodes
 subtitle: Group fever readings into episodes
 difficulty: beginner
-publishedAt: 2026-12-04T00:00:00Z
+publishedAt: 2026-12-05T00:00:00Z
 input:
   type: string-list
 output:

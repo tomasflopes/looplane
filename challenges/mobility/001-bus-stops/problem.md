@@ -1,16 +1,22 @@
 # Bus Stops
 
-A city bus runs all day. At every stop, some passengers board. Add the passenger counts from all stops to find how many people boarded in total.
+A city bus runs its route all day and at every stop a counter records how many passengers got on. How many people boarded the bus in total?
 
-The first line of your input is how many stops follow. The second line has one count per stop, separated by spaces. Submit the total number of passengers.
+## Input
 
-Example input:
+The first line says how many stops there are. The second line has the number of passengers who boarded at each stop, separated by spaces.
+
+## Output
+
+The total number of passengers.
+
+## Example
 
 ```text
 4
 3 7 2 5
 ```
 
-The answer is `17`.
+3 + 7 + 2 + 5 = 17. The answer is `17`.
 
-Your real input has between 500 and 900 stops, so write a program to read it.
+Your real input has between 500 and 900 stops, so you will want a program to read it.

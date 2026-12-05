@@ -1,11 +1,11 @@
 id: ai-004
-version: 2
+version: 3
 theme: ai
 sequence: 4
 title: Rare Words
 subtitle: Count the words a messy text uses only once
 difficulty: intermediate
-publishedAt: 2026-12-04T00:00:00Z
+publishedAt: 2026-12-05T00:00:00Z
 input:
   type: string
 output:

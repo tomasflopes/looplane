@@ -1,11 +1,11 @@
 id: music-002
-version: 2
+version: 3
 theme: music
 sequence: 2
 title: Clipping
 subtitle: Find the bursts where a recording distorts
 difficulty: beginner
-publishedAt: 2026-12-04T00:00:00Z
+publishedAt: 2026-12-05T00:00:00Z
 input:
   type: integer-list
 output:

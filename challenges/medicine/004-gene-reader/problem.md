@@ -1,19 +1,51 @@
 # Gene Reader
 
-A strand of DNA is a long string of the letters `A`, `C`, `G` and `T`. A **gene** inside it is read in groups of three letters, called **codons**:
+DNA is written with four letters, `A`, `C`, `G` and `T`. A strand of DNA is a long string of them. Somewhere inside it is a **gene** and a cell reads a gene three letters at a time. Each group of three letters is called a **codon**.
 
-1. The gene **starts** at the first place where `ATG` appears in the strand. It can start at any position, not just a multiple of 3.
-2. From there, read codons three letters at a time: `ATG`, then the next three letters and so on.
-3. The gene **ends** with the first **stop codon** read this way: `TAA`, `TAG` or `TGA`. The stop codon is part of the gene. A stop codon that is split across two codons does not count.
+Here is how to find and read the gene:
 
-Work out how many codons the gene has, including `ATG` and the stop codon and which codon appears **most often** in it. If several codons are tied, choose the one that comes first alphabetically. Submit both on one line, separated by one space.
+1. The gene **starts** at the first place in the strand where `ATG` appears. That can be anywhere, not just at a position that's a multiple of 3.
+2. From there, cut the strand into codons: `ATG` first, then the next three letters, then the next three and so on.
+3. The gene **ends** at the first **stop codon** you cut out: `TAA`, `TAG` or `TGA`. The stop codon is the last codon of the gene.
 
-Your input is one line of DNA. It always contains a complete gene.
+Only the codons you actually cut out count. If the letters `TAA` appear in the strand but are split across two codons, like `CTA AGG`, that is not a stop.
 
-Example input:
+Work out how many codons the gene has, counting `ATG` and the stop codon and which codon appears most often in it. If several codons tie, pick the one that comes first in alphabetical order.
+
+## Input
+
+One line of DNA. It always contains a complete gene.
+
+## Output
+
+The number of codons, then the most common codon, separated by a space.
+
+## Example 1
 
 ```text
 CCATGAAAGGGAAATAGCC
 ```
 
-The gene starts at the `ATG` after `CC`. Its codons are `ATG AAA GGG AAA TAG`: 5 codons and `AAA` appears twice. The answer is `5 AAA`.
+The first `ATG` comes after `CC`. Cutting from there:
+
+```text
+CC | ATG AAA GGG AAA TAG | CC
+```
+
+`TAG` is a stop codon, so the gene is 5 codons long. `AAA` appears twice and everything else once. The answer is `5 AAA`.
+
+## Example 2
+
+```text
+TTATGTAGATGCCC
+```
+
+The gene starts at the first `ATG` and the very next codon is `TAG`, a stop. So the gene is just `ATG TAG`, 2 codons. They appear once each and `ATG` comes first alphabetically. The second `ATG` in the strand doesn't matter. The answer is `2 ATG`.
+
+## Example 3
+
+```text
+ATGCTAAGGTGA
+```
+
+The codons are `ATG CTA AGG TGA`. The letters `TAA` appear across `CTA` and `AGG`, but that's not a codon, so the gene carries on until `TGA`. All four codons appear once and `AGG` is first alphabetically. The answer is `4 AGG`.

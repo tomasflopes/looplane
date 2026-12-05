@@ -1,16 +1,22 @@
 # Parking Fees
 
-A car park logs every car's number plate, the time it came in and the time it left, all on the same day. These are the rules on the price board:
+A car park writes down the number plate of every car, the time it came in and the time it left. All the times are on the same day. The price board says:
 
-1. A stay of **30 minutes or less** is **free**.
-2. Otherwise, the car pays **€1.50 for every started hour** of the **whole** stay. 31 minutes counts as 1 hour and 61 minutes counts as 2 hours.
-3. Nobody pays more than **€12.00** for a day.
+1. If you stay **30 minutes or less**, parking is free.
+2. Otherwise you pay **€1.50 for every hour or part of an hour** of your whole stay. The 30 free minutes are not taken off, so 31 minutes costs one hour and 61 minutes costs two hours.
+3. Nobody pays more than **€12.00** in a day.
 
-How much money did the car park take? Submit the total in **cents** (€1.50 is 150 cents), as a whole number.
+How much money did the car park take?
 
-The first line of your input is how many cars follow. Each line after that is one car: its plate, its entry time and its exit time, as `HH:MM`.
+## Input
 
-Example input:
+The first line says how many cars there are. Each line after that is one car: its plate, the time it came in and the time it left, as `HH:MM`.
+
+## Output
+
+The total takings in **cents**, as a whole number. €1.50 is 150 cents.
+
+## Example 1
 
 ```text
 4
@@ -20,9 +26,26 @@ AB-34-56 09:15 11:16
 11-22-ZZ 07:00 19:30
 ```
 
-- 25 minutes is free.
-- 31 minutes is 1 started hour: 150.
-- 2 hours 1 minute is 3 started hours: 450.
-- 12 hours 30 minutes is 13 started hours, which would be 1950, but the daily maximum is 1200.
+- 25 minutes: free.
+- 31 minutes: one started hour, 150.
+- 2 hours and 1 minute: three started hours, 450.
+- 12 hours and 30 minutes: thirteen started hours would be 1950, but the daily maximum is 1200.
 
-The answer is `1800`.
+150 + 450 + 1200 = 1800. The answer is `1800`.
+
+## Example 2
+
+```text
+4
+AA-11-BB 10:00 10:30
+BB-22-CC 10:00 11:00
+CC-33-DD 10:00 11:01
+DD-44-EE 06:00 14:00
+```
+
+- Exactly 30 minutes is still free.
+- Exactly 60 minutes is one hour, 150.
+- 61 minutes has started a second hour, 300.
+- 8 hours is 8 × 150 = 1200, which is exactly the maximum.
+
+The answer is `1650`.

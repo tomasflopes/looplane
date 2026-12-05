@@ -1,19 +1,30 @@
 # Early Stopping
 
-Training a model for too long makes it memorise its data instead of learning from it. **Early stopping** watches the validation loss after each epoch and stops training once it stops improving.
+If you train a model for too long, it starts memorising its training data instead of learning general patterns and it gets worse on new data. **Early stopping** guards against this: after every epoch it checks the validation loss and once the loss stops improving for a while, it stops training.
 
-It has two settings: the **patience** `P` and the **minimum improvement** `D`.
+It has two settings:
 
-- The **best loss** starts as the loss of epoch 1.
-- An epoch **improves** only if its loss is lower than the best loss by **more than** `D`. Then it becomes the new best loss.
-- An epoch that does not improve adds 1 to a counter. An improving epoch resets the counter to 0.
-- Training **stops** at the epoch where the counter reaches `P`. If that never happens, training runs to the last epoch.
+- the **minimum improvement** `D`: how much lower the loss must get to count as real progress, and
+- the **patience** `P`: how many epochs in a row without progress it will put up with.
 
-Watch out: an epoch can be a little lower than the best loss without improving. It still adds 1 to the counter and it does **not** become the best loss.
+It works like this:
 
-Your input starts with `P` and `D`, then the number of epochs, then the validation losses in order. Submit two numbers: the epoch where training stopped and the epoch with the best loss at that moment. Epochs are numbered from 1.
+- The **best loss** starts as the loss of epoch 1 and a counter starts at 0.
+- For each later epoch, if its loss is lower than the best loss by **more than** `D`, that's an improvement. The epoch's loss becomes the new best loss and the counter goes back to 0.
+- Otherwise, the counter goes up by 1.
+- Training stops at the epoch where the counter reaches `P`. If that never happens, it runs to the last epoch.
 
-Example input:
+Watch out for epochs that are a little better, but not by more than `D`. They are not an improvement: the counter still goes up and the best loss stays where it was.
+
+## Input
+
+The first line has `P` and `D`. The second line says how many epochs there are and the third has the validation losses in order.
+
+## Output
+
+Two numbers separated by a space: the epoch where training stopped and the epoch that had the best loss at that point. Epochs are numbered from 1.
+
+## Example 1
 
 ```text
 2 0.010
@@ -21,10 +32,33 @@ Example input:
 0.900 0.850 0.845 0.830 0.835 0.825 0.821
 ```
 
-- Epoch 2 improves by 0.050, so the best loss is 0.850.
-- Epoch 3 is only 0.005 lower: the counter goes to 1.
-- Epoch 4 improves by 0.020: the best loss is 0.830 and the counter is back to 0.
-- Epoch 5 is higher: the counter goes to 1.
-- Epoch 6 is only 0.005 lower: the counter reaches 2 and training stops.
+| Epoch | Loss  | Better than the best by | Improvement? | Best loss | Counter |
+| ----- | ----- | ----------------------- | ------------ | --------- | ------- |
+| 1     | 0.900 |                         |              | 0.900     | 0       |
+| 2     | 0.850 | 0.050                   | yes          | 0.850     | 0       |
+| 3     | 0.845 | 0.005                   | no           | 0.850     | 1       |
+| 4     | 0.830 | 0.020                   | yes          | 0.830     | 0       |
+| 5     | 0.835 | worse                   | no           | 0.830     | 1       |
+| 6     | 0.825 | 0.005                   | no           | 0.830     | 2       |
 
-The answer is `6 4`.
+The counter reaches 2 at epoch 6, so training stops there. The best loss came from epoch 4. The answer is `6 4`.
+
+## Example 2
+
+```text
+3 0.000
+7
+0.500 0.400 0.400 0.390 0.395 0.392 0.391
+```
+
+With `D` at 0, any drop is an improvement, but equal is not. Epoch 2 improves. Epoch 3 only equals it, so the counter goes to 1. Epoch 4 improves and resets it. Epochs 5, 6 and 7 are all above 0.390, so the counter climbs to 3 at epoch 7. The answer is `7 4`.
+
+## Example 3
+
+```text
+5 0.010
+3
+0.900 0.800 0.700
+```
+
+Every epoch improves, so training never stops early and runs to epoch 3. The answer is `3 3`.

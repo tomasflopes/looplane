@@ -1,11 +1,11 @@
 id: music-005
-version: 2
+version: 3
 theme: music
 sequence: 5
 title: Piano Roll
 subtitle: Count notes, including ones struck again while held
 difficulty: advanced
-publishedAt: 2026-12-04T00:00:00Z
+publishedAt: 2026-12-05T00:00:00Z
 input:
   type: integer-matrix
 output:

@@ -1,11 +1,11 @@
 id: ai-005
-version: 2
+version: 3
 theme: ai
 sequence: 5
 title: Image Convolution
 subtitle: Run a tiny neural network layer with a filter, ReLU and pooling
 difficulty: advanced
-publishedAt: 2026-12-04T00:00:00Z
+publishedAt: 2026-12-05T00:00:00Z
 input:
   type: integer-matrix
 output:

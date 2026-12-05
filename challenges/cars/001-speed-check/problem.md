@@ -1,14 +1,18 @@
 # Speed Check
 
-A speed camera recorded every car that drove past it, in km/h. Count how many cars were **over** the speed limit. A car driving exactly at the limit is not speeding.
+A speed camera on a main road recorded the speed of every car that drove past, in km/h. How many cars were over the speed limit? A car going exactly at the limit is not speeding.
 
-Your input has three lines:
+## Input
 
 1. The speed limit.
 2. How many speeds follow.
 3. The recorded speeds, separated by spaces.
 
-Example input:
+## Output
+
+The number of cars that were speeding.
+
+## Example
 
 ```text
 50
@@ -16,4 +20,4 @@ Example input:
 48 52 50 61 35 51
 ```
 
-The cars at 52, 61 and 51 km/h were speeding. The answer is `3`.
+52, 61 and 51 are over 50. The car at exactly 50 is fine. The answer is `3`.

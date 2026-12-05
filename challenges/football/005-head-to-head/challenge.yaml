@@ -1,11 +1,11 @@
 id: football-005
-version: 2
+version: 3
 theme: football
 sequence: 5
 title: Head to Head
 subtitle: Find the champion of a round-robin from a score grid
 difficulty: advanced
-publishedAt: 2026-12-04T00:00:00Z
+publishedAt: 2026-12-05T00:00:00Z
 input:
   type: integer-matrix
 output:

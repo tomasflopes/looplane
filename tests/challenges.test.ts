@@ -351,6 +351,411 @@ const examples: Record<string, { value: unknown; answer: string }> = {
   },
 };
 
+/** The other worked examples in each problem statement. */
+const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
+  "ai-002": [
+    {
+      value: ["0.500 0.40", "0.450 0.40", "0.450 0.40", "0.300 0.41"],
+      answer: "2",
+    },
+  ],
+  "ai-003": [
+    {
+      value: {
+        patience: 3,
+        minDelta: "0.000",
+        losses: ["0.500", "0.400", "0.400", "0.390", "0.395", "0.392", "0.391"],
+      },
+      answer: "7 4",
+    },
+    {
+      value: {
+        patience: 5,
+        minDelta: "0.010",
+        losses: ["0.900", "0.800", "0.700"],
+      },
+      answer: "3 3",
+    },
+  ],
+  "ai-004": [{ value: '"Hello," said Bob. HELLO bob!', answer: "1 3" }],
+  "ai-005": [
+    {
+      value: {
+        kernel: [
+          [0, 0, 0],
+          [0, 1, 0],
+          [0, 0, 0],
+        ],
+        image: [
+          [1, 2, 3, 4],
+          [5, 6, 7, 8],
+          [9, 1, 2, 3],
+          [4, 5, 6, 7],
+        ],
+      },
+      answer: "7 0",
+    },
+    {
+      value: {
+        kernel: [
+          [0, 0, 0],
+          [0, -1, 0],
+          [0, 0, 0],
+        ],
+        image: [
+          [1, 2, 3, 4],
+          [5, 6, 7, 8],
+          [9, 1, 2, 3],
+          [4, 5, 6, 7],
+        ],
+      },
+      answer: "0 1",
+    },
+  ],
+  "ai-006": [
+    { value: { gpus: 3, files: [10, 1, 1, 1, 10, 10] }, answer: "12" },
+  ],
+  "basketball-002": [
+    {
+      value: [
+        "10 10 0 0 0",
+        "9 10 10 0 0",
+        "0 0 0 10 10",
+        "10 10 10 10 10",
+        "9 9 9 9 9",
+      ],
+      answer: "4 1",
+    },
+  ],
+  "basketball-003": [
+    {
+      value: ["1 12:00 A 2", "1 06:00 H 3", "3 00:00 A 1", "4 12:00 H 2"],
+      answer: "2520 1",
+    },
+  ],
+  "basketball-004": [
+    {
+      value: ["SUB 12 5", "A 3", "SUB 5 1", "H 2", "SUB 1 12", "A 1"],
+      answer: "5 1 1 -4",
+    },
+  ],
+  "basketball-005": [
+    {
+      value: {
+        minGames: 2,
+        grid: [
+          [30, -1, 30, 10],
+          [25, 25, -1, -1],
+          [-1, -1, -1, 50],
+        ],
+      },
+      answer: "2 4 2",
+    },
+  ],
+  "basketball-006": [{ value: [1, 2, 6], answer: "27" }],
+  "cars-002": [
+    {
+      value: [
+        "XZ-34-91",
+        "XZ-34-9",
+        "X1-34-91",
+        "07-88-LM",
+        "07-88-lm",
+        "0788LM",
+        "AB-12-CD",
+      ],
+      answer: "4",
+    },
+  ],
+  "cars-003": [
+    {
+      value: { length: 300, range: 100, stations: [250, 50, 100, 200, 150] },
+      answer: "2",
+    },
+    { value: { length: 400, range: 150, stations: [100, 300] }, answer: "-1" },
+  ],
+  "cars-004": [
+    {
+      value: [
+        "AA-11-BB 10:00 10:30",
+        "BB-22-CC 10:00 11:00",
+        "CC-33-DD 10:00 11:01",
+        "DD-44-EE 06:00 14:00",
+      ],
+      answer: "1650",
+    },
+  ],
+  "cars-005": [
+    {
+      value: {
+        grid: [
+          [1, 0, 0, 0],
+          [0, 0, 1, 0],
+        ],
+        vans: [3, 2, 2, 1, 1],
+      },
+      answer: "2 2 4",
+    },
+  ],
+  "cars-006": [{ value: ["9", "10", "20", "53"], answer: "74" }],
+  "cyber-002": [
+    {
+      value: { key: "LEMON", cipher: "LXFOPV EF RNHR" },
+      answer: "ATTACK AT DAWN",
+    },
+  ],
+  "cyber-003": [
+    {
+      value: {
+        limit: 3,
+        times: [
+          "12:00:00",
+          "12:00:00",
+          "12:00:00",
+          "12:00:00",
+          "12:00:30",
+          "12:01:00",
+          "12:01:00",
+        ],
+      },
+      answer: "2",
+    },
+  ],
+  "cyber-004": [
+    {
+      value: {
+        limit: 2,
+        window: 30,
+        lines: [
+          "09:00:00 1 FAIL",
+          "09:00:10 2 FAIL",
+          "09:00:30 1 FAIL",
+          "09:00:35 2 FAIL",
+          "09:00:40 1 FAIL",
+        ],
+      },
+      answer: "2 09:00:35",
+    },
+    {
+      value: {
+        limit: 2,
+        window: 10,
+        lines: ["09:00:00 1 FAIL", "09:00:10 1 FAIL", "09:00:20 1 OK"],
+      },
+      answer: "0 --:--:--",
+    },
+  ],
+  "cyber-005": [
+    {
+      value: {
+        data: [
+          [200, 110],
+          [50, 60],
+        ],
+        rowSums: [44, 110],
+        colSums: [250, 160],
+      },
+      answer: "1 2 64",
+    },
+  ],
+  "cyber-006": [
+    { value: { modulus: 10, exponent: "13", messages: [3, 4] }, answer: "7" },
+  ],
+  "f1-002": [{ value: ["DNF", "11F", "5F", "10", "1"], answer: "37" }],
+  "f1-003": [
+    {
+      value: [
+        [31000, 30000, 29000],
+        [30500, 30500, 28500],
+        [30000, 29000, 30000],
+        [29000, 31000, 29000],
+      ],
+      answer: "3 8",
+    },
+  ],
+  "f1-004": [
+    {
+      value: {
+        stint: 3,
+        laps: [
+          "88000",
+          "P",
+          "86000",
+          "87000",
+          "P",
+          "85000",
+          "86000",
+          "84000",
+          "90000",
+        ],
+      },
+      answer: "255000",
+    },
+  ],
+  "f1-005": [
+    {
+      value: [
+        [80000, 80000, 80000],
+        [81000, 79000, 80500],
+        [79500, 81000, 80000],
+      ],
+      answer: "1 1",
+    },
+  ],
+  "f1-006": [
+    {
+      value: { first: 50, duration: "500", laps: [100, 150] },
+      answer: "4 100",
+    },
+    { value: { first: 300, duration: "250", laps: [100] }, answer: "0 250" },
+  ],
+  "football-002": [{ value: ["A3-1", "A1-1", "H0-0", "H4-0"], answer: "2 2" }],
+  "football-003": [{ value: "LLLLLLLLLL-WWW", answer: "9 0" }],
+  "football-004": [
+    {
+      value: {
+        teams: ["Gaia", "Faro", "Elvas"],
+        matches: [
+          "Faro 1-1 Gaia",
+          "Elvas 0-2 Faro",
+          "Gaia 3-1 Elvas",
+          "Gaia 0-0 Faro",
+        ],
+      },
+      answer: "Gaia Elvas",
+    },
+  ],
+  "football-005": [
+    {
+      value: [
+        [0, 2, 1],
+        [2, 0, 0],
+        [1, 3, 0],
+      ],
+      answer: "3 4 1",
+    },
+  ],
+  "football-006": [{ value: ["0-0", "3-3", "3-0", "1-3"], answer: "2 5" }],
+  "medicine-002": [
+    { value: [380, 379, 385, 390, 370, 380, 380, 380, 380], answer: "3 4" },
+  ],
+  "medicine-003": [
+    {
+      value: {
+        stock: [5, 0, 0, 0, 0, 0, 0, 3],
+        requests: ["AB+ 4", "O+ 3", "A- 3"],
+      },
+      answer: "2 1",
+    },
+  ],
+  "medicine-004": [
+    { value: "TTATGTAGATGCCC", answer: "2 ATG" },
+    { value: "ATGCTAAGGTGA", answer: "4 AGG" },
+  ],
+  "medicine-005": [
+    {
+      value: {
+        threshold: 4,
+        grid: [
+          [4, 4, 0],
+          [0, 9, 0],
+          [4, 0, 5],
+        ],
+      },
+      answer: "1 5",
+    },
+  ],
+  "medicine-006": [
+    {
+      value: { duration: "60", patients: ["6 4", "20 30", "5 7"] },
+      answer: "7 1",
+    },
+  ],
+  "mobility-002": [
+    {
+      value: {
+        capacity: 5,
+        stops: [
+          [3, 0],
+          [4, 1],
+          [0, 3],
+          [6, 2],
+          [2, 4],
+        ],
+      },
+      answer: "2",
+    },
+  ],
+  "mobility-003": [
+    {
+      value: {
+        capacity: 3,
+        buses: ["09:00", "09:15"],
+        passengers: ["08:40", "08:50", "08:55", "08:58", "09:00", "09:20"],
+      },
+      answer: "67 1",
+    },
+  ],
+  "mobility-004": [
+    {
+      value: {
+        length: 60,
+        lights: [
+          [10, 5, 5, 0],
+          [30, 10, 10, 3],
+        ],
+      },
+      answer: "67",
+    },
+  ],
+  "mobility-005": [
+    {
+      value: {
+        size: 2,
+        grid: [
+          [5, 1, 5],
+          [1, 5, 1],
+          [-1, 1, 5],
+        ],
+      },
+      answer: "12 1 1",
+    },
+  ],
+  "mobility-006": [
+    {
+      value: { minute: "30", lines: ["5 0 20", "4 2 100", "6 0 30"] },
+      answer: "2 19",
+    },
+  ],
+  "music-002": [
+    { value: { limit: 50, samples: [-50, 50, 49, -60, 0, 70] }, answer: "3 2" },
+  ],
+  "music-003": [{ value: { shift: 14, notes: "B E Ab" }, answer: "C# F# A#" }],
+  "music-004": [
+    { value: { library: 4, plays: [2, 2, 3, 4, 1, 3, 2] }, answer: "3 4" },
+  ],
+  "music-005": [
+    {
+      value: [
+        [2, 2, 2],
+        [1, 1, 1],
+        [0, 1, 2],
+      ],
+      answer: "6 3 2",
+    },
+  ],
+  "music-006": [
+    {
+      value: { start: 3, plays: "7", songs: ["1 60", "3 90", "2 120"] },
+      answer: "3 750",
+    },
+    {
+      value: { start: 1, plays: "2", songs: ["2 100", "3 200", "3 50"] },
+      answer: "2 300",
+    },
+  ],
+};
+
 describe("challenge catalogue", () => {
   it("has six challenges in every theme: an advanced matrix one at level 5 and a brute-force trap at level 6", async () => {
     const definitions = await loadChallenges(true);
@@ -394,6 +799,17 @@ describe("challenge catalogue", () => {
       // The answer the statement gives must appear in it.
       expect(d.problem, d.metadata.id).toContain(`\`${example.answer}\``);
     }
+  });
+
+  it("solves the other worked examples in every problem statement", async () => {
+    const definitions = await loadChallenges(true);
+    const ids = definitions.map((d) => d.metadata.id);
+    for (const id of Object.keys(moreExamples)) expect(ids).toContain(id);
+    for (const d of definitions)
+      for (const example of moreExamples[d.metadata.id] ?? []) {
+        expect(d.solve(example.value), d.metadata.id).toBe(example.answer);
+        expect(d.problem, d.metadata.id).toContain(`\`${example.answer}\``);
+      }
   });
 
   it("generates inputs too large to solve by hand", async () => {

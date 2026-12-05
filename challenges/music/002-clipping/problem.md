@@ -1,14 +1,20 @@
 # Clipping
 
-A digital recording stores sound as a list of **samples**: numbers that can be positive or negative. When a sound is too loud, samples hit the recorder's limit and the sound **clips**, which makes a harsh crackle.
+A digital recording stores sound as a long list of **samples**, numbers that can be positive or negative. Loud sounds have samples far from 0. Every recorder has a limit and when the sound is too loud the samples hit that limit and get cut off. That's called **clipping** and you hear it as a harsh crackle.
 
-A sample is **clipped** when its size, ignoring the sign, is **at least** the limit `L`. A **clipping event** is a run of clipped samples **in a row**. A run can jump between positive and negative samples, like `31000 -31000` and still be one event.
+A sample is **clipped** if its size, ignoring the sign, is at least the limit `L`. So with `L = 100`, both `100` and `-130` are clipped, but `99` isn't.
 
-Submit two numbers: how many clipping events the recording has and the length of the **longest** one.
+A **clipping event** is a run of clipped samples one after another. The run can switch between positive and negative and still be one event: `120 -130` is a single event of length 2. Count the clipping events and find the length of the longest one.
 
-Your input starts with `L`, then the number of samples, then the samples separated by spaces.
+## Input
 
-Example input:
+The first line is `L`. The second line says how many samples there are and the third has the samples, separated by spaces.
+
+## Output
+
+Two numbers separated by a space: the number of clipping events, then the length of the longest.
+
+## Example 1
 
 ```text
 100
@@ -16,4 +22,21 @@ Example input:
 50 120 -130 40 100 99 -100 -100 -101 0
 ```
 
-The clipped runs are `120 -130`, then `100`, then `-100 -100 -101`. `99` is just under the limit and ends the second run. The answer is `3 3`.
+Marking clipped samples with a `C`:
+
+```text
+50  120  -130  40  100  99  -100  -100  -101  0
+     C     C        C        C     C     C
+```
+
+The events are `120 -130`, then `100`, then `-100 -100 -101`. The `99` is just under the limit, so it separates the second and third events. The answer is `3 3`.
+
+## Example 2
+
+```text
+50
+6
+-50 50 49 -60 0 70
+```
+
+The events are `-50 50`, `-60` and `70`. The answer is `3 2`.

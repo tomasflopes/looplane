@@ -1,11 +1,11 @@
 id: cyber-002
-version: 2
+version: 3
 theme: cyber
 sequence: 2
 title: Vigenère Cipher
 subtitle: Decode a message encrypted with a keyword
 difficulty: beginner
-publishedAt: 2026-12-04T00:00:00Z
+publishedAt: 2026-12-05T00:00:00Z
 input:
   type: string
 output:

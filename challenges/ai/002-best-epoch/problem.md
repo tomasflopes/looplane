@@ -1,16 +1,25 @@
 # The Best Epoch
 
-A model is trained in rounds called **epochs**. After each epoch, two losses are measured: the **training loss** (how well the model fits the data it learns from) and the **validation loss** (how well it does on data it has never seen). Lower is better for both.
+A machine learning model learns in rounds. Each round, called an **epoch**, it goes through all its training data once and adjusts itself a little. After each epoch two numbers are measured and for both of them lower is better:
 
-You saved a checkpoint after every epoch and can only keep one. Pick it with these rules:
+- The **training loss**: how badly the model does on the data it learns from.
+- The **validation loss**: how badly it does on data it has never seen. This is the one that really matters, because it shows how the model will do in real use.
 
-1. Keep the epoch with the **lowest validation loss**.
-2. If several epochs share that validation loss, keep the one with the **lower training loss**.
-3. If they still tie, keep the **earliest** of them.
+You saved a copy of the model, called a **checkpoint**, after every epoch, but you can only keep one. Pick it with these rules:
 
-Your input starts with the number of epochs. Each line after that is one epoch, in order: its training loss and its validation loss, as decimals. Epochs are numbered from 1. Submit the number of the epoch to keep.
+1. Keep the epoch with the lowest validation loss.
+2. If several epochs share that validation loss, keep the one with the lower training loss.
+3. If they are still tied, keep the earliest one.
 
-Example input:
+## Input
+
+The first line says how many epochs there are. Each line after that is one epoch, in order: its training loss and its validation loss, as decimals. Epochs are numbered from 1.
+
+## Output
+
+The number of the epoch to keep.
+
+## Example 1
 
 ```text
 6
@@ -22,4 +31,16 @@ Example input:
 0.610 0.58
 ```
 
-Epochs 3, 4 and 6 share the lowest validation loss, 0.58. Epochs 4 and 6 have the lower training loss, 0.610 and epoch 4 comes first. The answer is `4`.
+The lowest validation loss is 0.58, shared by epochs 3, 4 and 6. Of those, epochs 4 and 6 have the lowest training loss, 0.610. They are still tied, so we keep the earlier one. The answer is `4`.
+
+## Example 2
+
+```text
+4
+0.500 0.40
+0.450 0.40
+0.450 0.40
+0.300 0.41
+```
+
+Epoch 4 has by far the lowest training loss, but its validation loss is worse, so it's out. Epochs 1 to 3 share 0.40. Epochs 2 and 3 tie on training loss and epoch 2 comes first. The answer is `2`.

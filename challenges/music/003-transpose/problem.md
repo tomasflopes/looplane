@@ -6,17 +6,44 @@ Western music uses 12 notes that repeat in a circle:
 C  C#  D  D#  E  F  F#  G  G#  A  A#  B
 ```
 
-After `B` the circle starts again at `C`. Each step is one **semitone**. A `#` (sharp) raises a note by one semitone and a `b` (flat) lowers it by one. So the same note can have two names: `Db` is `C#`, `Eb` is `D#`, `Gb` is `F#`, `Ab` is `G#` and `Bb` is `A#`.
+After `B` the circle starts again at `C`. Each step along the circle is called a **semitone**.
 
-To **transpose** a melody, move every note by the same number of semitones `K`. A positive `K` moves up and a negative one moves down. `K` can be more than 12 in either direction, which goes round the circle more than once.
+A `#` (sharp) after a letter raises the note by one semitone and a `b` (flat) lowers it by one. That means some notes have two names: `Db` is the same note as `C#`, `Eb` is `D#`, `Gb` is `F#`, `Ab` is `G#` and `Bb` is `A#`.
 
-Your input starts with `K`, then the melody on one line, with notes written in sharps or flats. Submit the transposed melody on one line, written **only with sharps**, using the names in the circle above.
+To **transpose** a melody, you move every note by the same number of semitones `K`. A positive `K` moves up the circle and a negative `K` moves down. `K` can be bigger than 12 in either direction, which simply goes round the circle more than once. Moving 14 semitones up lands on the same note as moving 2 up.
 
-Example input:
+## Input
+
+The first line is `K`. The second line is the melody, with the notes separated by spaces. Notes can be written with sharps or with flats.
+
+## Output
+
+The transposed melody on one line, using only the names in the circle above. So write `C#`, never `Db`.
+
+## Example 1
 
 ```text
 -3
 C Eb F# Bb A
 ```
 
-Moving each note 3 semitones down: `C` becomes `A`, `Eb` becomes `C`, `F#` becomes `D#`, `Bb` becomes `G` and `A` becomes `F#`. The answer is `A C D# G F#`.
+Moving each note 3 semitones down:
+
+| Note | Same as | 3 down |
+| ---- | ------- | ------ |
+| C    | C       | A      |
+| Eb   | D#      | C      |
+| F#   | F#      | D#     |
+| Bb   | A#      | G      |
+| A    | A       | F#     |
+
+Going down from `C` wraps round the end of the circle: `C`, `B`, `A#`, `A`. The answer is `A C D# G F#`.
+
+## Example 2
+
+```text
+14
+B E Ab
+```
+
+14 semitones up is a full circle plus 2. `B` goes up 2 to `C#`, `E` to `F#` and `Ab`, which is `G#`, to `A#`. The answer is `C# F# A#`.

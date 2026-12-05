@@ -1,16 +1,25 @@
 # Rate Limiter
 
-To slow down attackers, a server limits how fast one address can send requests. The rule is:
+Attackers often try to guess passwords by sending thousands of requests very fast. To slow them down, a server limits how many requests one address may make in a minute. This is called a **rate limiter** and this one follows a single rule:
 
-> A request is **accepted** only if **fewer than `K`** requests were **accepted** in the **60 seconds before it**. Otherwise it is **rejected**.
+> A request is **accepted** only if fewer than `K` requests were **accepted** in the 60 seconds before it. Otherwise it is **rejected**.
 
-"In the 60 seconds before it" means less than 60 seconds earlier: a request exactly 60 seconds older no longer counts. **Rejected requests never count** towards the limit.
+Two details decide the answer:
+
+- "In the 60 seconds before it" means less than 60 seconds earlier. A request that is exactly 60 seconds older no longer counts. Requests in the same second do count.
+- Only **accepted** requests count towards the limit. A rejected request is ignored completely, so hammering the server doesn't make the wait any longer.
 
 You have every request from one address, in time order. How many were rejected?
 
-Your input starts with `K`, then the number of requests, then one request time per line as `HH:MM:SS`. Several requests can share the same second.
+## Input
 
-Example input:
+The first line is `K`. The second line says how many requests there are. Each line after that is the time of one request, as `HH:MM:SS`. Several requests can share the same second.
+
+## Output
+
+The number of rejected requests.
+
+## Example 1
 
 ```text
 2
@@ -23,9 +32,29 @@ Example input:
 10:01:05
 ```
 
-- `10:00:00` and `10:00:10` are accepted.
-- `10:00:20` and `10:00:59` are rejected: 2 requests were already accepted in the last 60 seconds.
-- `10:01:00` is accepted: `10:00:00` is now exactly 60 seconds old and no longer counts, so only 1 accepted request is recent.
-- `10:01:05` is rejected: `10:00:10` and `10:01:00` are both recent.
+| Request  | Accepted in the 60 s before it          | Result   |
+| -------- | --------------------------------------- | -------- |
+| 10:00:00 | none                                    | accepted |
+| 10:00:10 | 10:00:00                                | accepted |
+| 10:00:20 | 10:00:00, 10:00:10                      | rejected |
+| 10:00:59 | 10:00:00, 10:00:10                      | rejected |
+| 10:01:00 | 10:00:10 (10:00:00 is exactly 60 s old) | accepted |
+| 10:01:05 | 10:00:10, 10:01:00                      | rejected |
 
 The answer is `3`.
+
+## Example 2
+
+```text
+3
+7
+12:00:00
+12:00:00
+12:00:00
+12:00:00
+12:00:30
+12:01:00
+12:01:00
+```
+
+The first three requests at 12:00:00 are accepted, which uses up the limit. The fourth one in that same second is rejected and so is the one at 12:00:30. At 12:01:00 the three accepted requests are exactly 60 seconds old, so they no longer count. Both requests at 12:01:00 are accepted. The answer is `2`.

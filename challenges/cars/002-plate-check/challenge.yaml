@@ -1,11 +1,11 @@
 id: cars-002
-version: 2
+version: 3
 theme: cars
 sequence: 2
 title: Plate Check
 subtitle: Spot number plates in an impossible format
 difficulty: beginner
-publishedAt: 2026-12-04T00:00:00Z
+publishedAt: 2026-12-05T00:00:00Z
 input:
   type: string-list
 output:

@@ -1,19 +1,38 @@
 # Repair the Byte
 
-A grid of bytes was sent over a noisy network. Every value is written in **hexadecimal** (base 16) with two digits, from `00` to `FF`. For example, `0A` is 10, `3C` is 60 and `FF` is 255.
+A grid of bytes was sent over a noisy network and one value was damaged on the way. Your job is to find it and put it back.
+
+## Hexadecimal
+
+Every value is a byte, a number from 0 to 255, written in **hexadecimal** (base 16) with two digits. Hexadecimal uses the digits `0` to `9` and then `A` to `F` for 10 to 15. A two-digit value is worth first digit × 16 + second digit:
+
+| Hex  | Decimal            |
+| ---- | ------------------ |
+| `0A` | 0 × 16 + 10 = 10   |
+| `3C` | 3 × 16 + 12 = 60   |
+| `96` | 9 × 16 + 6 = 150   |
+| `FF` | 15 × 16 + 15 = 255 |
+
+## Checksums
 
 To detect damage, the sender added **checksums**:
 
-- At the end of every row, the **row checksum**: the sum of that row's values, modulo 256.
-- Below the grid, one extra line with a **column checksum** for every column, worked out the same way.
+- At the end of each row, a **row checksum**: the sum of the row's values, modulo 256. "Modulo 256" means the remainder after dividing by 256, so a sum of 310 gives a checksum of 54.
+- Under the grid, one extra line with a **column checksum** for each column, worked out the same way.
 
-On the way, **exactly one** data value was damaged. The checksums themselves arrived intact. Find the damaged value **and repair it**: work out what the value must have been for its row checksum to be right again.
+Exactly one data value was changed on the way. The checksums themselves arrived intact. So exactly one row and one column will have a sum that doesn't match its checksum and the damaged value is where they cross.
 
-Submit the row and the column of the damaged value (counting from **1**) and its **original** value as two hexadecimal digits in capitals, separated by single spaces.
+To repair it, work out what that value must have been for its row to add up to the checksum again.
 
-Your input starts with the number of data rows `R` and data columns `C`, in ordinary decimal. Then come `R` lines, each with `C` data values and that row's checksum. The last line has the `C` column checksums.
+## Input
 
-Example input:
+The first line has the number of data rows and data columns, in ordinary decimal. Then come the rows, each with its data values followed by the row checksum. The last line has the column checksums.
+
+## Output
+
+The row and column of the damaged value, counting from 1 and its **original** value as two hexadecimal digits in capitals. Separate them with spaces.
+
+## Example 1
 
 ```text
 2 3
@@ -22,4 +41,36 @@ Example input:
 32 46 5A
 ```
 
-Row 2 adds up to 40 + 55 + 60 = 155, but its checksum `96` is 150. Column 2 adds up to 20 + 55 = 75, but its checksum `46` is 70. So the damaged value is in row 2, column 2. It is 5 too big, so it was 55 − 5 = 50, which is `32` in hexadecimal. The answer is `2 2 32`.
+In decimal, the grid is:
+
+```text
+10 20 30 | 60
+40 55 60 | 150
+---------
+50 70 90
+```
+
+- Row 1 adds up to 60, which matches. Row 2 adds up to 155, but its checksum says 150.
+- Column 1 adds up to 50 and column 3 to 90, which match. Column 2 adds up to 75, but its checksum says 70.
+
+So the damaged value is in row 2, column 2. It's 5 too big, so it was 55 − 5 = 50, which is `32` in hexadecimal. The answer is `2 2 32`.
+
+## Example 2
+
+```text
+2 2
+C8 6E 2C
+32 3C 6E
+FA A0
+```
+
+In decimal:
+
+```text
+200 110 | 44
+ 50  60 | 110
+--------
+250 160
+```
+
+Row 1 adds up to 310 and 310 mod 256 is 54, but the checksum says 44. Column 2 adds up to 170, but its checksum says 160. So row 1, column 2 is 10 too big and it was 100, which is `64`. The answer is `1 2 64`.

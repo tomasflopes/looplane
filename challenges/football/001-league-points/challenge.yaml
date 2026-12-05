@@ -1,11 +1,11 @@
 id: football-001
-version: 1
+version: 2
 theme: football
 sequence: 1
 title: League Points
 subtitle: Turn wins, draws and losses into points
 difficulty: beginner
-publishedAt: 2026-12-03T00:00:00Z
+publishedAt: 2026-12-05T00:00:00Z
 input:
   type: string
 output:

@@ -1,11 +1,11 @@
 id: mobility-002
-version: 2
+version: 3
 theme: mobility
 sequence: 2
 title: Left Behind
 subtitle: Count the passengers a full bus leaves at the stop
 difficulty: beginner
-publishedAt: 2026-12-04T00:00:00Z
+publishedAt: 2026-12-05T00:00:00Z
 input:
   type: integer-list
 output:

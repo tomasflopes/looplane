@@ -1,11 +1,11 @@
 id: music-003
-version: 2
+version: 3
 theme: music
 sequence: 3
 title: Transpose
 subtitle: Move a melody up or down and respell it in sharps
 difficulty: intermediate
-publishedAt: 2026-12-04T00:00:00Z
+publishedAt: 2026-12-05T00:00:00Z
 input:
   type: string
 output:

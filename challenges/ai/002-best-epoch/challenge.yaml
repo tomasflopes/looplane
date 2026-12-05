@@ -1,11 +1,11 @@
 id: ai-002
-version: 2
+version: 3
 theme: ai
 sequence: 2
 title: The Best Epoch
 subtitle: Pick the checkpoint to keep, with tie-breaks
 difficulty: beginner
-publishedAt: 2026-12-04T00:00:00Z
+publishedAt: 2026-12-05T00:00:00Z
 input:
   type: string-list
 output:

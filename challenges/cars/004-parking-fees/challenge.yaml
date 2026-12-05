@@ -1,11 +1,11 @@
 id: cars-004
-version: 2
+version: 3
 theme: cars
 sequence: 4
 title: Parking Fees
 subtitle: Charge every car by the rules of the car park
 difficulty: intermediate
-publishedAt: 2026-12-04T00:00:00Z
+publishedAt: 2026-12-05T00:00:00Z
 input:
   type: string-list
 output:

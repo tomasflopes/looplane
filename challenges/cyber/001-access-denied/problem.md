@@ -1,17 +1,23 @@
 # Access Denied
 
-A web server writes an HTTP **status code** for every request it answers. `200` means everything went fine, `404` means the page does not exist and so on.
+Every time a web server answers a request, it writes a three-digit **status code** in its log. `200` means everything went fine, `404` means the page doesn't exist and so on.
 
-Two codes mean the server **refused** someone:
+Two codes mean the server refused to let someone in:
 
-- `401` (Unauthorized): the visitor is not logged in.
-- `403` (Forbidden): the visitor is logged in but is not allowed to see the page.
+- `401` (Unauthorized): the visitor isn't logged in.
+- `403` (Forbidden): the visitor is logged in, but isn't allowed to see that page.
 
-A sudden pile of these is often the first sign that someone is poking at pages they should not. Count how many requests in the log got a `401` or a `403`.
+A sudden pile of these is often the first sign that someone is poking around where they shouldn't. How many requests in the log got a `401` or a `403`?
 
-The first line of your input is how many status codes follow. The second line has the codes, separated by spaces.
+## Input
 
-Example input:
+The first line says how many status codes there are. The second line has the codes, separated by spaces.
+
+## Output
+
+The number of `401` and `403` codes.
+
+## Example
 
 ```text
 8

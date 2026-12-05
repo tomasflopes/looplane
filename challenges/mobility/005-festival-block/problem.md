@@ -1,14 +1,22 @@
 # Festival Block
 
-The city is a grid of intersections and a camera at each one counted the cars that passed in an hour. The council wants to close a **`K` × `K` square** of intersections for a street festival. To plan the diversions, it needs the square with the **most traffic**.
+The city is laid out as a grid of intersections and a traffic camera at each one counted the cars that went through it in an hour. The council wants to close a square block of `K` × `K` intersections for a street festival. Closing busy streets causes the most trouble, so to plan the diversions it first needs to know which square has the **most** traffic.
 
-Some intersections are already closed for **roadworks**, shown as `-1`. The festival square **cannot include** any of them.
+Some intersections are already closed for roadworks. They show `-1` instead of a count and the festival square is not allowed to include any of them.
 
-Find the open `K` × `K` square with the largest total. Submit the total, then the row and the column of its **top-left** cell, all separated by single spaces. Rows and columns are numbered from **1**. If several squares share the largest total, choose the one with the smallest row and then the smallest column.
+A square is described by its **top-left** intersection. For a 2 × 2 square with its top-left at row 1, column 1, the four intersections are (1, 1), (1, 2), (2, 1) and (2, 2). Its traffic is the sum of their four counts.
 
-Your input starts with `K`, then a line with the number of rows and columns, then one line per row.
+Look at every possible `K` × `K` square that fits inside the grid and has no roadworks and find the one with the largest total. If several squares tie, pick the one with the smallest row and among those, the smallest column. Rows and columns are numbered from 1.
 
-Example input:
+## Input
+
+The first line is `K`. The second line has the number of rows and columns. Each line after that is one row of the grid.
+
+## Output
+
+Three numbers separated by spaces: the largest total, then the row and the column of that square's top-left intersection.
+
+## Example 1
 
 ```text
 2
@@ -18,4 +26,21 @@ Example input:
 2 2 8 5
 ```
 
-Every 2 × 2 square that touches column 3 contains the roadworks. Of the two that remain, the one with top-left at row 1, column 1 has 1 + 5 + 3 + 9 = 18 and the one at row 2, column 1 has 3 + 9 + 2 + 2 = 16. The answer is `18 1 1`.
+A 3 × 4 grid holds six 2 × 2 squares. Four of them include the `-1` in row 2, column 3, so they are not allowed. The other two are:
+
+- top-left at row 1, column 1: 1 + 5 + 3 + 9 = 18
+- top-left at row 2, column 1: 3 + 9 + 2 + 2 = 16
+
+The answer is `18 1 1`.
+
+## Example 2
+
+```text
+2
+3 3
+5 1 5
+1 5 1
+-1 1 5
+```
+
+The square at row 2, column 1 includes the roadworks. The other three squares all total 12: (1, 1) is 5 + 1 + 1 + 5, (1, 2) is 1 + 5 + 5 + 1 and (2, 2) is 5 + 1 + 1 + 5. On a tie we take the smallest row, then the smallest column. The answer is `12 1 1`.

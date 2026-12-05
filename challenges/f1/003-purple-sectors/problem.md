@@ -1,17 +1,24 @@
 # Purple Sectors
 
-A lap is split into **three sectors** and the timing screen records the time of each one in milliseconds. During a long session the engineers track two things:
+A racing lap is split into three parts called **sectors** and the timing screen shows the time for each one. Engineers love this, because it tells them where on the track a driver is quick and where they are losing time.
 
-1. **Personal best laps.** A lap whose total time (the three sectors added up) is **strictly faster** than every earlier lap.
-2. **Purple sectors.** A sector time that is **strictly faster** than every earlier time **in that same sector**. Sector 1 is only compared with other sector 1 times and so on.
+During a long session they keep an eye on two kinds of records.
 
-The first lap is always a personal best and all three of its sectors are purple.
+**Personal best laps.** Add up a lap's three sector times to get its lap time. A lap is a personal best if its lap time is faster than every lap before it. Matching the best time isn't enough: it has to be strictly faster.
 
-Count both. Submit the number of personal best laps and the number of purple sectors on one line, separated by one space.
+**Purple sectors.** The timing screen paints a sector time purple when it is the fastest time so far in that sector. Each sector is only compared with the same sector on earlier laps, so a sector 2 time is compared with the earlier sector 2 times and so on. Again, it has to be strictly faster.
 
-The first line of your input is how many laps follow. Each line after that is one lap: its sector 1, 2 and 3 times.
+The first lap has nothing to compare with, so it is always a personal best and all three of its sectors are purple.
 
-Example input:
+## Input
+
+The first line says how many laps there are. Each line after that is one lap, with its sector 1, sector 2 and sector 3 times in milliseconds.
+
+## Output
+
+Two numbers separated by a space: how many laps were personal bests and how many sector times were purple.
+
+## Example 1
 
 ```text
 4
@@ -21,9 +28,29 @@ Example input:
 29950 34900 24800
 ```
 
-- Lap 1 is a personal best (90000) with 3 purple sectors.
-- Lap 2 also totals 90000. Only equalling the best does not count. Its sector 1 (29900) is purple.
-- Lap 3 totals 90000 again. Its sector 2 (34800) is purple.
-- Lap 4 totals 89650, a personal best. Only its sector 3 (24800) is purple, because 29950 and 34900 are slower than the best sector 1 and sector 2 times so far.
+| Lap | Sector 1 | Sector 2 | Sector 3 | Lap time | Personal best? | Purple sectors |
+| --- | -------- | -------- | -------- | -------- | -------------- | -------------- |
+| 1   | 30000    | 35000    | 25000    | 90000    | yes            | all 3          |
+| 2   | 29900    | 35100    | 25000    | 90000    | no, only equal | sector 1       |
+| 3   | 30100    | 34800    | 25100    | 90000    | no             | sector 2       |
+| 4   | 29950    | 34900    | 24800    | 89650    | yes            | sector 3       |
 
-That is 2 personal best laps and 6 purple sectors. The answer is `2 6`.
+On lap 4, sector 1 (29950) is slower than lap 2's 29900 and sector 2 (34900) is slower than lap 3's 34800, so only sector 3 is purple.
+
+That's 2 personal bests and 3 + 1 + 1 + 1 = 6 purple sectors. The answer is `2 6`.
+
+## Example 2
+
+```text
+4
+31000 30000 29000
+30500 30500 28500
+30000 29000 30000
+29000 31000 29000
+```
+
+The lap times are 90000, 89500, 89000 and 89000. Laps 1, 2 and 3 each beat everything before them. Lap 4 only equals lap 3, so it doesn't count.
+
+For the sectors: lap 1 gets 3. Lap 2 improves sector 1 (30500 beats 31000) and sector 3 (28500), so 2 more. Lap 3 improves sector 1 (30000) and sector 2 (29000), 2 more. Lap 4 improves only sector 1 (29000), 1 more. That's 8.
+
+The answer is `3 8`.

@@ -1,23 +1,29 @@
 # Far-Future Timetable
 
-A city plans its bus lines far into the future. Each line has three numbers:
+A city is planning its bus timetables decades ahead. Times are counted in minutes from minute 0. Each bus line is described by three numbers:
 
-- `P`: a bus leaves **every `P` minutes**.
-- `S`: the **first** bus leaves at minute `S`.
-- `E`: the line is **retired** after minute `E`. A bus leaving exactly at minute `E` still runs.
+- `P`: a bus leaves every `P` minutes.
+- `S`: the first bus leaves at minute `S`.
+- `E`: the line closes after minute `E`. A bus that leaves exactly at minute `E` still runs.
 
-So a line leaves at minutes `S`, `S + P`, `S + 2P`, … as long as the minute is at most `E`.
+So a line has departures at minutes `S`, `S + P`, `S + 2P`, `S + 3P` and so on, for as long as the minute is no later than `E`.
 
-For a minute `T` far in the future, find two things:
+The planners pick a minute `T` far in the future and ask:
 
-1. How many buses leave **at minute `T`** exactly.
-2. How many buses leave **in total**, over all lines, from minute 0 up to and including minute `T`.
+1. How many buses leave at exactly minute `T`?
+2. How many buses leave in total, over all lines, from minute 0 up to and including minute `T`?
 
-`T` and `E` can be as large as 10¹⁸.
+`T` and `E` can be as large as 10¹⁸, so use 64-bit integers (a `long` in Java).
 
-Your input starts with `T`, then the number of lines, then one line per bus line with `P`, `S` and `E`. Submit the two numbers.
+## Input
 
-Example input:
+The first line is `T`. The second line says how many bus lines there are. Each line after that is one bus line: `P`, `S` and `E`.
+
+## Output
+
+Two numbers separated by a space: the departures at minute `T`, then the total departures up to minute `T`.
+
+## Example 1
 
 ```text
 100
@@ -28,9 +34,25 @@ Example input:
 25 5 1000
 ```
 
-- Line 1 leaves at 0, 10, …, 100: 11 buses, one of them at minute 100.
-- Line 2 leaves at 2, 9, …, 44 and is retired at 50: 7 buses.
-- Line 3 leaves at 1, 4, …, 100: 34 buses, one of them at minute 100.
-- Line 4 leaves at 5, 30, 55 and 80: 4 buses.
+- Line 1 leaves at 0, 10, 20, …, 100. That's 11 departures up to minute 100 and one of them is at 100.
+- Line 2 leaves at 2, 9, 16, …, 44. The next one would be at 51, but the line closes after minute 50. That's 7 departures.
+- Line 3 leaves at 1, 4, 7, …, 100. That's 34 departures, including one at 100.
+- Line 4 leaves at 5, 30, 55 and 80. That's 4.
 
-The answer is `2 56`.
+2 buses leave at minute 100 and 11 + 7 + 34 + 4 = 56 leave in total. The answer is `2 56`.
+
+## Example 2
+
+```text
+30
+3
+5 0 20
+4 2 100
+6 0 30
+```
+
+- Line 1 leaves at 0, 5, 10, 15 and 20, then closes. 5 departures, none at minute 30.
+- Line 2 leaves at 2, 6, 10, …, 30. 8 departures, including one at 30.
+- Line 3 leaves at 0, 6, 12, 18, 24 and 30. 6 departures, including one at 30. It closes after minute 30, but that bus still runs.
+
+The answer is `2 19`.

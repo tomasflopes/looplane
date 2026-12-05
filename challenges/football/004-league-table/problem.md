@@ -1,17 +1,23 @@
 # League Table
 
-You have every result of a league season. Build the table and find the **champion** and the team that finished **last**.
+You have every result of a league season and you need to build the league table to find the **champion** and the team that finished **last**.
 
-A win is worth 3 points, a draw 1 and a loss 0. Teams are ranked by these rules, in order. Each rule only matters when the ones before it are tied:
+A win is worth 3 points, a draw 1 point and a loss 0. Teams are ranked using these rules, one after another. Each rule only matters if the teams are tied on all the rules before it:
 
-1. More **points**.
-2. Better **goal difference**: goals scored minus goals conceded.
-3. More **goals scored**.
-4. **Alphabetical order** of the name: the name that comes first ranks higher.
+1. More points.
+2. Better goal difference: goals scored minus goals conceded.
+3. More goals scored.
+4. The team whose name comes first in alphabetical order.
 
-Your input starts with the number of teams and their names on one line, in no particular order. Then comes the number of matches, then one match per line as `Home 2-1 Away`, with the home team's goals first. Submit the champion's name and the last team's name.
+## Input
 
-Example input:
+The first line says how many teams there are and the second line has their names, in no particular order. The third line says how many matches there are. Each line after that is one match, written as `Home 2-1 Away`, with the home team's goals first.
+
+## Output
+
+The champion's name and the last team's name, separated by a space.
+
+## Example 1
 
 ```text
 4
@@ -25,6 +31,8 @@ Douro 1-0 Braga
 Cadiz 0-1 Douro
 ```
 
+The final table:
+
 | Team  | Points | Scored | Conceded | Difference |
 | ----- | ------ | ------ | -------- | ---------- |
 | Avila | 6      | 6      | 5        | +1         |
@@ -32,4 +40,24 @@ Cadiz 0-1 Douro
 | Braga | 3      | 2      | 3        | −1         |
 | Cadiz | 3      | 2      | 3        | −1         |
 
-Avila and Douro tie on points and goal difference and Avila scored more. Braga and Cadiz tie on everything, so Braga ranks higher by name and Cadiz is last. The answer is `Avila Cadiz`.
+Avila and Douro have the same points and goal difference, but Avila scored more goals, so Avila are champions. Braga and Cadiz are tied on everything, so the name decides: Braga comes first and Cadiz finish last. The answer is `Avila Cadiz`.
+
+## Example 2
+
+```text
+3
+Gaia Faro Elvas
+4
+Faro 1-1 Gaia
+Elvas 0-2 Faro
+Gaia 3-1 Elvas
+Gaia 0-0 Faro
+```
+
+| Team  | Points | Scored | Conceded | Difference |
+| ----- | ------ | ------ | -------- | ---------- |
+| Gaia  | 5      | 4      | 2        | +2         |
+| Faro  | 5      | 3      | 1        | +2         |
+| Elvas | 0      | 1      | 5        | −4         |
+
+Gaia and Faro tie on points and goal difference and Gaia scored one more goal. The answer is `Gaia Elvas`.

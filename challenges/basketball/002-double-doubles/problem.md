@@ -1,15 +1,21 @@
 # Double-Doubles
 
-A box score tracks five stats for a player in each game: **points**, **rebounds**, **assists**, **steals** and **blocks**.
+A basketball box score tracks five stats for each player in each game: **points**, **rebounds**, **assists**, **steals** and **blocks**. Getting into double figures (10 or more) in one stat is good. Doing it in several stats in the same game is rare and gets its own name:
 
-- A **double-double** is a game with **10 or more** in **at least two** of the five stats.
-- A **triple-double** is a game with 10 or more in **at least three** of them.
+- A **double-double** is a game with 10 or more in at least two of the five stats.
+- A **triple-double** is a game with 10 or more in at least three of them.
 
-A triple-double is also a double-double, so count it in both. Any two stats can make a double-double, including steals and blocks and a game with four stats of 10 or more still counts once.
+Any of the five stats can count, including steals and blocks. A triple-double also counts as a double-double. A game with four or five stats in double figures still counts once in each.
 
-Your input starts with the number of games. Each line after that is one game: points, rebounds, assists, steals and blocks. Submit two numbers: the double-doubles, then the triple-doubles.
+## Input
 
-Example input:
+The first line says how many games there are. Each line after that is one game: points, rebounds, assists, steals and blocks.
+
+## Output
+
+Two numbers separated by a space: the number of double-doubles, then the number of triple-doubles.
+
+## Example 1
 
 ```text
 5
@@ -20,4 +26,25 @@ Example input:
 10 10 10 10 0
 ```
 
-Games 1, 2, 3 and 5 are double-doubles. Games 2 and 5 are also triple-doubles. Game 4 has only one stat of 10 or more. The answer is `4 2`.
+| Game | Stats of 10 or more | Double-double? | Triple-double? |
+| ---- | ------------------- | -------------- | -------------- |
+| 1    | 25, 10              | yes            | no             |
+| 2    | 12, 11, 10          | yes            | yes            |
+| 3    | 15, 12              | yes            | no             |
+| 4    | 30                  | no             | no             |
+| 5    | 10, 10, 10, 10      | yes            | yes            |
+
+The answer is `4 2`.
+
+## Example 2
+
+```text
+5
+10 10 0 0 0
+9 10 10 0 0
+0 0 0 10 10
+10 10 10 10 10
+9 9 9 9 9
+```
+
+Games 1 to 4 are double-doubles. Game 2 still is one even though the points are 9 and game 3 counts with just steals and blocks. Only game 4 is a triple-double. Game 5 has no stat that reaches 10. The answer is `4 1`.

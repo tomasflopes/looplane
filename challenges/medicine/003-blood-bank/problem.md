@@ -1,22 +1,34 @@
 # Blood Bank
 
-A hospital blood bank has a stock of units for each of the eight blood types. Patients' requests arrive one after another, each for some number of units of blood that suits their own type.
+A hospital blood bank keeps a stock of blood bags for each of the eight blood types. Patients' requests come in one at a time and each one asks for some number of bags. The bank has to decide where those bags come from.
 
-A donor type is **compatible** with a patient when **both** rules hold:
+## Who can receive what
 
-1. **Group.** `O` can go to any group. `A` goes to `A` and `AB`. `B` goes to `B` and `AB`. `AB` only goes to `AB`.
-2. **Rh factor.** `-` can go to anyone. `+` only goes to a `+` patient.
+A blood type has two parts: a **group** (`O`, `A`, `B` or `AB`) and an **Rh factor** (`+` or `-`). So `A+` is group A, Rh positive.
 
-Each request is handled like this:
+Blood from a donor type can be given to a patient only if both parts are compatible:
 
-- If the total compatible stock is **less** than the units requested, the patient is **not served** and no stock is used.
-- Otherwise the request is filled in full. Units come from the patient's **own type** first. If that is not enough, they come from the other compatible types in this order: `AB+`, `AB-`, `B+`, `B-`, `A+`, `A-`, `O+`, `O-`. This keeps `O-`, which anyone can receive, for last.
+1. **Group.** `O` can be given to any group. `A` can be given to `A` and `AB`. `B` can be given to `B` and `AB`. `AB` can only be given to `AB`.
+2. **Rh factor.** `-` can be given to anyone. `+` can only be given to a `+` patient.
 
-How many patients were served and how many `O-` units are left at the end? Submit both numbers on one line, separated by one space.
+For example, an `A+` patient can receive `A+`, `A-`, `O+` and `O-`. An `O-` patient can only receive `O-`.
 
-Your input starts with the stock of each type, in the order `O- O+ A- A+ B- B+ AB- AB+`. Then comes the number of requests and one request per line: the patient's type and the units needed.
+## Handling a request
 
-Example input:
+- Add up the stock of every type the patient can receive. If that is **less** than the number of bags asked for, the patient is **not served** and nothing is taken from the stock.
+- Otherwise the request is filled in full. Bags come from the patient's **own type** first. If that isn't enough, the rest comes from the other compatible types in this order: `AB+`, `AB-`, `B+`, `B-`, `A+`, `A-`, `O+`, `O-`. Skip any type that the patient can't receive or that has run out. `O-` comes last because anyone can receive it, so the bank saves it for patients who have no other choice.
+
+How many patients were served and how many `O-` bags are left at the end?
+
+## Input
+
+The first line has the starting stock of each type, in this order: `O- O+ A- A+ B- B+ AB- AB+`. The next line says how many requests there are and each line after that is one request: the patient's blood type and the number of bags needed.
+
+## Output
+
+Two numbers separated by a space: the patients served, then the `O-` bags left.
+
+## Example 1
 
 ```text
 3 4 2 5 1 1 0 2
@@ -27,9 +39,31 @@ AB+ 10
 O- 2
 ```
 
-- `A+ 6`: the compatible stock is 3 + 4 + 2 + 5 = 14. Take all 5 `A+`, then 1 more. Going down the order, the first compatible type with stock is `A-`. Served.
-- `B- 3`: the compatible stock is `B-` and `O-`, 1 + 3 = 4. Take the 1 `B-`, then 2 `O-`, leaving 1 `O-`. Served.
-- `AB+ 10`: only 9 units are left in the whole bank. Not served.
-- `O- 2`: only 1 `O-` is left. Not served.
+The starting stock is:
+
+| O-  | O+  | A-  | A+  | B-  | B+  | AB- | AB+ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 3   | 4   | 2   | 5   | 1   | 1   | 0   | 2   |
+
+- `A+ 6`: an A+ patient can receive A+, A-, O+ and O-, which is 5 + 2 + 4 + 3 = 14 bags. Enough. Take all 5 A+ first. One more is needed. Going down the order (AB+, AB-, B+, B-, A+, A-, …), the first type this patient can receive that still has stock is A-, so take 1 A-. Served.
+- `B- 3`: a B- patient can receive B- and O-, which is 1 + 3 = 4. Take the 1 B-, then 2 O-. Served and 1 O- is left.
+- `AB+ 10`: AB+ can receive anything, but only 9 bags are left in the whole bank. Not served.
+- `O- 2`: only 1 O- is left. Not served.
+
+The answer is `2 1`.
+
+## Example 2
+
+```text
+5 0 0 0 0 0 0 3
+3
+AB+ 4
+O+ 3
+A- 3
+```
+
+- `AB+ 4`: take the 3 AB+ first, then 1 more. AB+ can receive every type, but the only one with stock is O-. 4 O- are left.
+- `O+ 3`: O+ can receive O+ and O-. There are no O+, so take 3 O-. 1 is left.
+- `A- 3`: A- can receive A- and O-, but there's only 1 bag between them. Not served.
 
 The answer is `2 1`.

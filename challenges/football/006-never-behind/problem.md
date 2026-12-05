@@ -1,27 +1,49 @@
 # Never Behind
 
-A final score like 2–1 hides the story of the match: the goals could have come in different **orders**. For 2–1, the order could be home, home, away; or home, away, home; or away, home, home.
+A final score like 2-1 doesn't tell you how the match went. The three goals could have come in different **orders**. Writing `H` for a home goal and `A` for an away goal, a 2-1 home win could have gone:
 
-A home team's fans want matches where their team was **never behind**: at no moment did the away team have more goals. A tied score is fine. Of the three orders for 2–1, only the last one has the home team behind, after the first goal, so 2 orders count.
+```text
+H H A
+H A H
+A H H
+```
 
-You have the final scores of many matches, written as `home-away`, with at most 30 goals per team. For each match, count the orders in which the home team was never behind. If the away team won, that is 0.
+Home fans love matches where their team was **never behind**: at no point did the away team have more goals than the home team. Being level is fine. Of the three orders above, only `A H H` had the home team behind (0-1 after the first goal). So 2 orders count.
 
-Submit the number of the match with the **most** such orders and that count. On a tie, pick the earliest match. Matches are numbered from 1.
+For each final score, count the goal orders in which the home team was never behind. If the away team won, there are none. A 0-0 draw has exactly one order: no goals at all.
 
-The counts can be larger than an `int` holds.
+## Input
 
-Your input starts with the number of matches, then the scores separated by spaces.
+The first line says how many matches there are. The second line has the final scores, written as `home-away`, separated by spaces. No team scored more than 30 goals.
 
-Example input:
+## Output
+
+Two numbers separated by a space: the number of the match with the most such orders and that count. Matches are numbered from 1. On a tie, pick the earliest match. The counts can be very big, so use a `long`.
+
+## Example 1
 
 ```text
 4
 2-1 1-2 3-1 2-2
 ```
 
-- 2–1: 2 orders.
-- 1–2: 0, since the away team won.
-- 3–1: 3 orders. Only away, home, home, home has the home team behind.
-- 2–2: 2 orders: home, home, away, away and home, away, home, away.
+- 2-1: 2 orders, as shown above.
+- 1-2: the away team won, so 0.
+- 3-1: of the 4 possible orders, only `A H H H` has the home team behind, so 3.
+- 2-2: `H H A A` and `H A H A`. Every other order puts the away team ahead at some point, so 2.
 
-The answer is `3 3`.
+Match 3 has the most. The answer is `3 3`.
+
+## Example 2
+
+```text
+4
+0-0 3-3 3-0 1-3
+```
+
+- 0-0: 1 order.
+- 3-3: there are 5 orders: `HHHAAA`, `HHAHAA`, `HHAAHA`, `HAHHAA` and `HAHAHA`.
+- 3-0: only `HHH`, so 1.
+- 1-3: 0.
+
+The answer is `2 5`.

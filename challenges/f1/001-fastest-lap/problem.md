@@ -1,16 +1,22 @@
 # The Fastest Lap
 
-A long test session has produced hundreds of lap times, recorded in **milliseconds**. Find the **smallest** time: that is the fastest lap.
+A test session has produced hundreds of lap times, all in milliseconds. One minute and 28.412 seconds, for example, is written as `88412`. Your job is to find the fastest lap, which is simply the smallest number in the list.
 
-The first line of your input is how many lap times follow. The second line has the lap times, separated by spaces. Submit the single fastest lap time.
+## Input
 
-Example input:
+The first line says how many lap times there are. The second line has the lap times, separated by spaces.
+
+## Output
+
+The fastest lap time.
+
+## Example
 
 ```text
 5
 92031 88412 95120 90007 91555
 ```
 
-The answer is `88412`.
+The smallest of the five times is 88412. The answer is `88412`.
 
-Your real input has between 600 and 900 laps, so write a program to read it.
+Your real input has between 600 and 900 laps, so you will want a program to read it.
