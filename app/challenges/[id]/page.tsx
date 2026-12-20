@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { revealAction } from "@/app/actions";
 import { CopyButton } from "@/components/copy-button";
+import { DifficultyBadge } from "@/components/difficulty-badge";
 import { ArrowRightIcon, CheckIcon } from "@/components/icons";
 import { Markdown } from "@/components/markdown";
 import { SubmissionForm } from "@/components/submission-form";
@@ -16,12 +17,6 @@ import {
   REVEAL_AFTER_ATTEMPTS,
 } from "@/lib/progress";
 import { challengeRng } from "@/lib/rng";
-
-const difficultyStyles: Record<string, string> = {
-  beginner: "bg-emerald-50 text-emerald-700",
-  intermediate: "bg-amber-50 text-amber-700",
-  advanced: "bg-rose-50 text-rose-700",
-};
 
 export default async function ChallengePage({
   params,
@@ -81,13 +76,7 @@ export default async function ChallengePage({
       </nav>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <span
-          className={`badge ${
-            difficultyStyles[version.difficulty] ?? difficultyStyles.beginner
-          }`}
-        >
-          {version.difficulty}
-        </span>
+        <DifficultyBadge difficulty={version.difficulty} />
         <span className="font-mono text-xs text-slate-400">
           {row.theme.name} · challenge{" "}
           {row.sequence.toString().padStart(2, "0")}
