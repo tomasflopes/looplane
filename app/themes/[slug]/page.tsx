@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { DifficultyBadge } from "@/components/difficulty-badge";
 import { StatusBadge } from "@/components/status-badge";
 import { requireUser } from "@/lib/auth";
 import { currentVersion } from "@/lib/challenges/versions";
@@ -88,6 +89,7 @@ export default async function ThemePage({
                       {v.subtitle}
                     </p>
                   </div>
+                  <DifficultyBadge difficulty={v.difficulty} />
                   <StatusBadge status={status} />
                 </Link>
               </li>
