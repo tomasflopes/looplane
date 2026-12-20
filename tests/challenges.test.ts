@@ -126,6 +126,20 @@ const examples: Record<string, { value: unknown; answer: string }> = {
     answer: "1 2 4",
   },
   "cars-006": { value: ["3", "5", "15", "39", "100"], answer: "136" },
+  "cars-007": {
+    value: [
+      "8",
+      "AB-12-CD",
+      "PA-12-TO",
+      "BO-34-LA",
+      "AA-56-TO",
+      "PE-78-OO",
+      "KW-12-34",
+      "12-34-WX",
+      "KY-90-WA",
+    ],
+    answer: "4",
+  },
   "cyber-001": {
     value: [200, 401, 404, 403, 200, 500, 401, 302],
     answer: "3",
@@ -593,6 +607,21 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
     },
   ],
   "cars-006": [{ value: ["9", "10", "20", "53"], answer: "74" }],
+  "cars-007": [
+    {
+      value: [
+        "7",
+        "ab-12-cd",
+        "AB-CD-12",
+        "12-AK-34",
+        "45-67-XZ",
+        "EI-90-UA",
+        "IU-22-EE",
+        "MO-05-RE",
+      ],
+      answer: "5",
+    },
+  ],
   "cyber-002": [
     {
       value: { key: "LEMON", cipher: "LXFOPV EF RNHR" },
@@ -915,7 +944,7 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
 };
 
 describe("challenge catalogue", () => {
-  it("has six challenges in every theme (eight in mobility): an advanced matrix one at level 5 and a brute-force trap at level 6", async () => {
+  it("has six challenges in every theme (seven in cars, eight in mobility): an advanced matrix one at level 5 and a brute-force trap at level 6", async () => {
     const definitions = await loadChallenges(true);
     const byTheme = new Map<string, typeof definitions>();
     for (const d of definitions)
@@ -939,8 +968,10 @@ describe("challenge catalogue", () => {
       "space",
     ]);
     for (const [theme, list] of byTheme) {
-      // Mobility has two bonus levels after the main six: trains and airports.
-      expect(list).toHaveLength(theme === "mobility" ? 8 : 6);
+      // Bonus levels after the main six: Plate Check II in cars, trains and
+      // airports in mobility.
+      const bonus: Record<string, number> = { cars: 1, mobility: 2 };
+      expect(list).toHaveLength(6 + (bonus[theme] ?? 0));
       const matrix = list.find((d) => d.metadata.sequence === 5)!;
       expect(matrix.metadata.difficulty).toBe("advanced");
       expect(matrix.metadata.input.type).toBe("integer-matrix");
