@@ -49,6 +49,8 @@ import * as cars_005_van_parkingGenerator from "../../challenges/cars/005-van-pa
 import * as cars_005_van_parkingSolver from "../../challenges/cars/005-van-parking/reference-solution";
 import * as cars_006_faulty_odometerGenerator from "../../challenges/cars/006-faulty-odometer/generator";
 import * as cars_006_faulty_odometerSolver from "../../challenges/cars/006-faulty-odometer/reference-solution";
+import * as cars_007_plate_check_iiGenerator from "../../challenges/cars/007-plate-check-ii/generator";
+import * as cars_007_plate_check_iiSolver from "../../challenges/cars/007-plate-check-ii/reference-solution";
 import * as cyber_001_access_deniedGenerator from "../../challenges/cyber/001-access-denied/generator";
 import * as cyber_001_access_deniedSolver from "../../challenges/cyber/001-access-denied/reference-solution";
 import * as cyber_002_vigenere_cipherGenerator from "../../challenges/cyber/002-vigenere-cipher/generator";
@@ -266,6 +268,10 @@ const challengeModules: Record<string, ChallengeModules> = {
   "cars/006-faulty-odometer": {
     generator: cars_006_faulty_odometerGenerator,
     solver: cars_006_faulty_odometerSolver,
+  },
+  "cars/007-plate-check-ii": {
+    generator: cars_007_plate_check_iiGenerator,
+    solver: cars_007_plate_check_iiSolver,
   },
   "cyber/001-access-denied": {
     generator: cyber_001_access_deniedGenerator,
