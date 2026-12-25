@@ -14,6 +14,19 @@ export function Markdown({ children }: { children: string }) {
           /^(https?:|mailto:|#|\/)/i.test(url) ? url : ""
         }
         components={{
+          // Definitions open in a new tab so an answer being typed is not lost.
+          a({ node: _node, ...props }) {
+            const external = /^https?:/i.test(props.href ?? "");
+            return (
+              <a
+                {...props}
+                {...(external && {
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                })}
+              />
+            );
+          },
           pre({ children, ...props }) {
             const code = String(
               (children as { props?: { children?: unknown } })?.props

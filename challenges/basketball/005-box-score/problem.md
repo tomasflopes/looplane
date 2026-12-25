@@ -4,9 +4,9 @@ A season grid has one row per player and one column per game. Each cell holds th
 
 Find three things:
 
-1. **The best scorer.** The player with the highest average points per game, counting only the games they played. A player who scored 40 in a single game shouldn't beat someone who averaged 30 over the whole season, so only players who played at least `M` games qualify. On a tie, pick the lower player number.
+1. **The best scorer.** The player with the highest average [points per game](https://en.wikipedia.org/wiki/Points_per_game), counting only the games they played. A player who scored 40 in a single game shouldn't beat someone who averaged 30 over the whole season, so only players who played at least `M` games qualify. On a tie, pick the lower player number.
 2. **The team's best game.** The game where the whole team scored the most points together. Skip the `-1` cells. On a tie, pick the earliest game.
-3. **The longest hot streak.** The most games in a row in which one player scored 20 or more. Games the player missed are skipped: they don't break the streak, but they don't add to it either. A game they played with fewer than 20 points does break it.
+3. **The longest [hot streak](https://en.wikipedia.org/wiki/Hot_hand).** The most games in a row in which one player scored 20 or more. Games the player missed are skipped: they don't break the streak, but they don't add to it either. A game they played with fewer than 20 points does break it.
 
 ## Input
 

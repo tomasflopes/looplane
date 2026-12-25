@@ -1,10 +1,10 @@
 # Endurance Race
 
-A team is simulating an endurance race that lasts `D` milliseconds, to see how far their car will get.
+A team is simulating an [endurance race](https://en.wikipedia.org/wiki/Endurance_racing_%28motorsport%29) that lasts `D` milliseconds, to see how far their car will get.
 
 The car's lap times follow a fixed plan:
 
-- The first lap starts from a standstill and takes `F` milliseconds.
+- The first lap starts from a [standstill](https://en.wikipedia.org/wiki/Standing_start) and takes `F` milliseconds.
 - After that, the car drives the laps of the plan in order. When it reaches the end of the plan, it starts again from the first lap of the plan and keeps going round like that until the race is over.
 
 A lap is **completed** if it ends at or before the moment `D`. When the clock hits `D`, the car is usually somewhere in the middle of a lap. Work out:
@@ -12,7 +12,7 @@ A lap is **completed** if it ends at or before the moment `D`. When the clock hi
 1. How many laps the car completed.
 2. How many milliseconds the car had already driven of the lap it was on when the race ended. If the race ends at exactly the moment a lap ends, this is 0.
 
-`D` is between 10¹⁷ and 10¹⁸ milliseconds, so use 64-bit integers (a `long` in Java).
+`D` is between 10¹⁷ and 10¹⁸ milliseconds, so use [64-bit integers](https://en.wikipedia.org/wiki/Integer_%28computer_science%29) (a [`long` in Java](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)).
 
 ## Input
 

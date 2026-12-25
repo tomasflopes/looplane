@@ -1,11 +1,11 @@
 id: cars-007
-version: 1
+version: 2
 theme: cars
 sequence: 7
 title: Plate Check II
 subtitle: Catch plates the registration office would never issue
 difficulty: intermediate
-publishedAt: 2026-12-20T00:00:00Z
+publishedAt: 2026-12-25T00:00:00Z
 input:
   type: string-list
 output:

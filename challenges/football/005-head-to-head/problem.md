@@ -1,6 +1,6 @@
 # Head to Head
 
-In a **round-robin** tournament, every team plays every other team exactly once. All the scores are stored in one grid. The number in row `i`, column `j` is how many goals team `i` scored **against** team `j` in their match. So to read the match between teams `i` and `j`, look at two cells: `grid[i][j]` is team `i`'s goals and `grid[j][i]` is team `j`'s goals. The diagonal is always 0, because no team plays itself.
+In a [**round-robin**](https://en.wikipedia.org/wiki/Round-robin_tournament) tournament, every team plays every other team exactly once. All the scores are stored in one grid. The number in row `i`, column `j` is how many goals team `i` scored **against** team `j` in their match. So to read the match between teams `i` and `j`, look at two cells: `grid[i][j]` is team `i`'s goals and `grid[j][i]` is team `j`'s goals. The [diagonal](https://en.wikipedia.org/wiki/Main_diagonal) is always 0, because no team plays itself.
 
 For example, in this grid:
 
@@ -12,10 +12,10 @@ For example, in this grid:
 
 Teams 1 and 2 drew 2-2 (row 1, column 2 and row 2, column 1). Teams 2 and 3 played 0-3 (row 2, column 3 and row 3, column 2).
 
-A win is worth 3 points, a draw 1 and a loss 0. The champion is found with these rules, one after another:
+A win is worth [3 points](https://en.wikipedia.org/wiki/Three_points_for_a_win), a draw 1 and a loss 0. The champion is found with these rules, one after another:
 
 1. More points.
-2. Better goal difference: goals scored minus goals conceded.
+2. Better [goal difference](https://en.wikipedia.org/wiki/Goal_difference): goals scored minus goals conceded.
 3. More goals scored.
 4. The lower team number.
 

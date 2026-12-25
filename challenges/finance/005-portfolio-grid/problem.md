@@ -1,11 +1,11 @@
 # Portfolio Grid
 
-An investor follows many shares. A grid shows the price of every share on every day: each row is one share and each column is one day, so the number in row `a`, column `d` is the price of share `a` on day `d`, in whole cents. Shares and days are numbered from 1.
+An investor follows many [shares](https://en.wikipedia.org/wiki/Share_%28finance%29). A grid shows the price of every share on every day: each row is one share and each column is one day, so the number in row `a`, column `d` is the price of share `a` on day `d`, in whole cents. Shares and days are numbered from 1.
 
 Two questions:
 
-1. **The best single trade.** For one share, you may buy on some day and sell on a **later** day. The profit is the sell price minus the buy price. The best profit of a share is the largest profit over all such pairs of days, or 0 if the price never rises (you simply don't trade). Which share has the highest best profit? If several share the top profit, pick the one with the lowest number.
-2. **The best day for the whole portfolio.** On each day, add up the prices of all the shares. Which day has the highest total? Pick the earliest on a tie.
+1. **The best single trade.** For one share, you may buy on some day and sell on a **later** day. The [profit](https://en.wikipedia.org/wiki/Profit_%28economics%29) is the sell price minus the buy price. The best profit of a share is the largest profit over all such pairs of days, or 0 if the price never rises (you simply don't trade). Which share has the highest best profit? If several share the top profit, pick the one with the lowest number.
+2. **The best day for the whole [portfolio](https://en.wikipedia.org/wiki/Portfolio_%28finance%29).** On each day, add up the prices of all the shares. Which day has the highest total? Pick the earliest on a tie.
 
 ## Input
 

@@ -1,16 +1,16 @@
 # Transpose
 
-Western music uses 12 notes that repeat in a circle:
+Western music uses [12 notes](https://en.wikipedia.org/wiki/Chromatic_scale) that repeat in a circle:
 
 ```text
 C  C#  D  D#  E  F  F#  G  G#  A  A#  B
 ```
 
-After `B` the circle starts again at `C`. Each step along the circle is called a **semitone**.
+After `B` the circle starts again at `C`. Each step along the circle is called a [**semitone**](https://en.wikipedia.org/wiki/Semitone).
 
-A `#` (sharp) after a letter raises the note by one semitone and a `b` (flat) lowers it by one. That means some notes have two names: `Db` is the same note as `C#`, `Eb` is `D#`, `Gb` is `F#`, `Ab` is `G#` and `Bb` is `A#`.
+A `#` ([sharp](https://en.wikipedia.org/wiki/Sharp_%28music%29)) after a letter raises the note by one semitone and a `b` ([flat](https://en.wikipedia.org/wiki/Flat_%28music%29)) lowers it by one. That means some notes have two names: `Db` is the same note as `C#`, `Eb` is `D#`, `Gb` is `F#`, `Ab` is `G#` and `Bb` is `A#`.
 
-To **transpose** a melody, you move every note by the same number of semitones `K`. A positive `K` moves up the circle and a negative `K` moves down. `K` can be bigger than 12 in either direction, which simply goes round the circle more than once. Moving 14 semitones up lands on the same note as moving 2 up.
+To [**transpose**](https://en.wikipedia.org/wiki/Transposition_%28music%29) a [melody](https://en.wikipedia.org/wiki/Melody), you move every note by the same number of semitones `K`. A positive `K` moves up the circle and a negative `K` moves down. `K` can be bigger than 12 in either direction, which simply goes round the circle more than once. Moving 14 semitones up lands on the same note as moving 2 up.
 
 ## Input
 

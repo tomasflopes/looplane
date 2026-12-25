@@ -1,6 +1,6 @@
 # Rare Words
 
-Before training a language model, you want to look at the words it will learn from. Words that appear only once are hard to learn anything from, so it's useful to know how many there are.
+Before training a [language model](https://en.wikipedia.org/wiki/Language_model), you want to look at the words it will learn from. [Words that appear only once](https://en.wikipedia.org/wiki/Hapax_legomenon) are hard to learn anything from, so it's useful to know how many there are.
 
 The text is messy, so tidy it up first:
 

@@ -1,12 +1,12 @@
 # Piano Roll
 
-A **piano roll** shows music as a grid. Each row is one pitch (one key on the piano) and each column is one moment in time, going from left to right. Each cell is one of:
+A [**piano roll**](https://en.wikipedia.org/wiki/Piano_roll) shows music as a grid. Each row is one [pitch](https://en.wikipedia.org/wiki/Pitch_%28music%29) (one key on the piano) and each column is one moment in time, going from left to right. Each cell is one of:
 
 - `0`: the pitch is silent.
 - `1`: the pitch is sounding.
 - `2`: the pitch is **struck**. A new note starts here, even if the same pitch was already sounding a moment before.
 
-A **note** is a stretch of sounding cells in one row. It starts at a `2`, or at a `1` that comes straight after a `0` or at the start of the row. It continues through the `1`s that follow and it ends at a `0`, at the next `2`, or at the end of the row. The **length** of a note is the number of cells it covers.
+A [**note**](https://en.wikipedia.org/wiki/Musical_note) is a stretch of sounding cells in one row. It starts at a `2`, or at a `1` that comes straight after a `0` or at the start of the row. It continues through the `1`s that follow and it ends at a `0`, at the next `2`, or at the end of the row. The **length** of a note is the number of cells it covers.
 
 For example, the row `1 1 2 1 0 2` holds three notes: `1 1` (length 2), then `2 1` (length 2, because the `2` starts a new note), then the final `2` (length 1).
 
@@ -14,7 +14,7 @@ Find three things:
 
 1. How many notes there are in the whole grid.
 2. The length of the longest note.
-3. How many columns are **chords**: moments when 3 or more pitches are sounding at once. Both `1` and `2` count as sounding.
+3. How many columns are [**chords**](https://en.wikipedia.org/wiki/Chord_%28music%29): moments when 3 or more pitches are sounding at once. Both `1` and `2` count as sounding.
 
 ## Input
 

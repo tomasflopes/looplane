@@ -1,18 +1,18 @@
 # Green Wave
 
-A car drives down a long avenue full of traffic lights. To keep things simple, distances on the avenue are measured in seconds of driving: a light at position 50 is reached 50 seconds after the start, if the car never stops. The car starts at position 0 at time 0.
+A car drives down a long avenue full of [traffic lights](https://en.wikipedia.org/wiki/Traffic_light). To keep things simple, distances on the avenue are measured in seconds of driving: a light at position 50 is reached 50 seconds after the start, if the car never stops. The car starts at position 0 at time 0.
 
 ## How the lights work
 
-Every light repeats the same cycle over and over: green for `g` seconds, then red for `r` seconds, then green again. A full cycle lasts `g + r` seconds.
+Every light repeats the same [cycle](https://en.wikipedia.org/wiki/Traffic_light_control_and_coordination) over and over: green for `g` seconds, then red for `r` seconds, then green again. A full cycle lasts `g + r` seconds.
 
-The lights are not synchronised, so each one has its own **offset** `o`, which says how far into its cycle it already was at time 0. To find out what a light shows at time `t`, work out where it is in its cycle:
+The lights are not [synchronised](https://en.wikipedia.org/wiki/Green_wave), so each one has its own **offset** `o`, which says how far into its cycle it already was at time 0. To find out what a light shows at time `t`, work out where it is in its cycle:
 
 ```text
 position in cycle = (t + o) mod (g + r)
 ```
 
-`mod` is the remainder after division (`%` in Java). If the position in the cycle is less than `g`, the light is green. Otherwise it's red.
+[`mod`](https://en.wikipedia.org/wiki/Modulo) is the remainder after division (`%` in Java). If the position in the cycle is less than `g`, the light is green. Otherwise it's red.
 
 For example, take a light with `g = 10`, `r = 20` and `o = 0`. Its cycle is 30 seconds long. At time 25, the position is 25, which is not less than 10, so it's red. It turns green again when the next cycle starts, at time 30.
 

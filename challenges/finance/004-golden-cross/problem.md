@@ -1,8 +1,8 @@
 # Golden Cross
 
-Traders watch two **moving averages** of a share price. The average of the last `S` days is the **short** average and the average of the last `L` days is the **long** average, with `S` smaller than `L`. Both are recalculated every day.
+Traders watch two [**moving averages**](https://en.wikipedia.org/wiki/Moving_average) of a [share price](https://en.wikipedia.org/wiki/Share_price). The average of the last `S` days is the **short** average and the average of the last `L` days is the **long** average, with `S` smaller than `L`. Both are recalculated every day.
 
-The two averages can only be worked out once there are `L` days of prices. From day `L` onwards, each day the short average is either above the long average (strictly higher) or not above it (lower or equal). A **golden cross** happens on a day when the short average is above the long one, and on the day before it was not above it. The first day with both averages, day `L`, has no day before it, so it can never be a golden cross.
+The two averages can only be worked out once there are `L` days of prices. From day `L` onwards, each day the short average is either above the long average (strictly higher) or not above it (lower or equal). A [**golden cross**](https://en.wikipedia.org/wiki/Moving_average_crossover) happens on a day when the short average is above the long one, and on the day before it was not above it. The first day with both averages, day `L`, has no day before it, so it can never be a golden cross.
 
 Count the golden crosses, and report the day number of the first one, or 0 if there is none. Days are numbered from 1.
 

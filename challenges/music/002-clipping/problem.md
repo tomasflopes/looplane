@@ -1,6 +1,6 @@
 # Clipping
 
-A digital recording stores sound as a long list of **samples**, numbers that can be positive or negative. Loud sounds have samples far from 0. Every recorder has a limit and when the sound is too loud the samples hit that limit and get cut off. That's called **clipping** and you hear it as a harsh crackle.
+A [digital recording](https://en.wikipedia.org/wiki/Digital_recording) stores sound as a long list of [**samples**](https://en.wikipedia.org/wiki/Sampling_%28signal_processing%29), numbers that can be positive or negative. Loud sounds have samples far from 0. Every recorder has a limit and when the sound is too loud the samples hit that limit and get cut off. That's called [**clipping**](https://en.wikipedia.org/wiki/Clipping_%28audio%29) and you hear it as a harsh crackle.
 
 A sample is **clipped** if its size, ignoring the sign, is at least the limit `L`. So with `L = 100`, both `100` and `-130` are clipped, but `99` isn't.
 

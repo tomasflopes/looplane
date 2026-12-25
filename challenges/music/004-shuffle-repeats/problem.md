@@ -1,6 +1,6 @@
 # Shuffle Repeats
 
-A music app's shuffle picks songs at random, so the same song can come up again. You have a long listening session and want to measure two things:
+A music app's [shuffle](https://en.wikipedia.org/wiki/Shuffle_play) picks songs at random, so the same song can come up again. You have a long listening session and want to measure two things:
 
 1. **Repeats**: how many plays were of a song that had already been played earlier in the session.
 2. **The longest fresh stretch**: the most plays in a row in which no song appears twice.

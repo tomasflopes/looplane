@@ -1,6 +1,6 @@
 # Bus Stops
 
-A city bus runs its route all day and at every stop a counter records how many passengers got on. How many people boarded the bus in total?
+A city bus runs its route all day and at every stop a [counter](https://en.wikipedia.org/wiki/People_counter) records how many passengers got on. How many people boarded the bus in total?
 
 ## Input
 

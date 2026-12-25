@@ -1,6 +1,6 @@
 # Left Behind
 
-A bus has room for `C` passengers. It leaves the depot empty and drives along its route. At every stop, two things happen, always in this order:
+A bus has room for `C` passengers. It leaves the [depot](https://en.wikipedia.org/wiki/Bus_garage) empty and drives along its route. At every stop, two things happen, always in this order:
 
 1. Some passengers get off. This frees up their seats.
 2. The people waiting at the stop get on, one by one, as long as there is room. When the bus is full, everyone still waiting is **left behind** and has to wait for another bus.

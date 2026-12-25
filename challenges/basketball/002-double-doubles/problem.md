@@ -1,9 +1,9 @@
 # Double-Doubles
 
-A basketball box score tracks five stats for each player in each game: **points**, **rebounds**, **assists**, **steals** and **blocks**. Getting into double figures (10 or more) in one stat is good. Doing it in several stats in the same game is rare and gets its own name:
+A basketball [box score](https://en.wikipedia.org/wiki/Box_score) tracks five stats for each player in each game: **points**, [**rebounds**](https://en.wikipedia.org/wiki/Rebound_%28basketball%29), [**assists**](https://en.wikipedia.org/wiki/Assist_%28basketball%29), [**steals**](https://en.wikipedia.org/wiki/Steal_%28basketball%29) and [**blocks**](https://en.wikipedia.org/wiki/Block_%28basketball%29). Getting into double figures (10 or more) in one stat is good. Doing it in several stats in the same game is rare and gets its own name:
 
-- A **double-double** is a game with 10 or more in at least two of the five stats.
-- A **triple-double** is a game with 10 or more in at least three of them.
+- A [**double-double**](https://en.wikipedia.org/wiki/Double-double) is a game with 10 or more in at least two of the five stats.
+- A [**triple-double**](https://en.wikipedia.org/wiki/Double-double#Triple-double) is a game with 10 or more in at least three of them.
 
 Any of the five stats can count, including steals and blocks. A triple-double also counts as a double-double. A game with four or five stats in double figures still counts once in each.
 

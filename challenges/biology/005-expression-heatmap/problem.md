@@ -1,12 +1,12 @@
 # Expression Heatmap
 
-A **gene expression** experiment measures how active each gene is in several tissue samples. The results form a grid: each row is a gene and each column is a sample, so the number in row `g`, column `s` is how active gene `g` was in sample `s`. Genes and samples are numbered from 1.
+A [**gene expression**](https://en.wikipedia.org/wiki/Gene_expression) experiment measures how active each [gene](https://en.wikipedia.org/wiki/Gene) is in several [tissue](https://en.wikipedia.org/wiki/Tissue_%28biology%29) samples. The results form a grid: each row is a gene and each column is a sample, so the number in row `g`, column `s` is how active gene `g` was in sample `s`. Genes and samples are numbered from 1.
 
 The biologists ask three questions:
 
 1. **The winner of each sample.** In every sample (every column), the gene with the highest activity is its **winner**. If several genes tie, the one with the lowest number wins. How many **different** genes win at least one sample?
 2. **The top gene.** Which gene wins the most samples? If several genes win the same number, pick the lowest gene number.
-3. **Outliers.** A cell is an **outlier** if its activity is strictly more than **twice the average** of its gene's row. Count all the outlier cells in the grid.
+3. [**Outliers.**](https://en.wikipedia.org/wiki/Outlier) A cell is an **outlier** if its activity is strictly more than **twice the average** of its gene's row. Count all the outlier cells in the grid.
 
 To avoid fractions, the outlier test can be written as `value × samples > 2 × (the row's total)`.
 

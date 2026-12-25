@@ -1,6 +1,6 @@
 # Rate Limiter
 
-Attackers often try to guess passwords by sending thousands of requests very fast. To slow them down, a server limits how many requests one address may make in a minute. This is called a **rate limiter** and this one follows a single rule:
+Attackers often try to [guess passwords](https://en.wikipedia.org/wiki/Brute-force_attack) by sending thousands of requests very fast. To slow them down, a [server](https://en.wikipedia.org/wiki/Server_%28computing%29) limits how many requests one [address](https://en.wikipedia.org/wiki/IP_address) may make in a minute. This is called a [**rate limiter**](https://developer.mozilla.org/en-US/docs/Glossary/Rate_limit) and this one follows a single rule:
 
 > A request is **accepted** only if fewer than `K` requests were **accepted** in the 60 seconds before it. Otherwise it is **rejected**.
 

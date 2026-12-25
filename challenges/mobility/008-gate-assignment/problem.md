@@ -1,6 +1,6 @@
 # Gate Assignment
 
-An airport assigns every arriving flight to a **gate**. Gates are numbered from 1. A flight stays at its gate from its arrival time until its departure time.
+An airport assigns every arriving flight to a [**gate**](https://en.wikipedia.org/wiki/Gate_%28airport%29). Gates are numbered from 1. A flight stays at its gate from its arrival time until its departure time.
 
 Flights are handled one at a time, in order of arrival. Each flight is given the **lowest-numbered gate that is free at the minute it arrives**. A gate is free if the flight that was using it leaves at or before that minute, so a gate freed at 09:00 can take a flight that arrives at 09:00. If every gate that has been opened so far is busy, the airport opens the next new gate.
 

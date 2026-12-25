@@ -1,6 +1,6 @@
 # Faulty Odometer
 
-The odometer is the counter on a car's dashboard that shows how many kilometres it has driven. A batch of cars was fitted with a faulty one: it **never shows the digit 4**. Whenever the next number would contain a 4, it skips ahead to the next number that doesn't.
+The [odometer](https://en.wikipedia.org/wiki/Odometer) is the counter on a car's dashboard that shows how many kilometres it has driven. A batch of cars was fitted with a faulty one: it **never shows the digit 4**. Whenever the next number would contain a 4, it skips ahead to the next number that doesn't.
 
 So the odometer counts like this:
 
@@ -20,7 +20,7 @@ The first line says how many cars there are. Each line after that is one reading
 
 ## Output
 
-The total real distance in km. It can be bigger than an `int` holds, so use a `long`.
+The total real distance in km. It can be bigger than an [`int`](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html) holds, so use a `long`.
 
 ## Example 1
 

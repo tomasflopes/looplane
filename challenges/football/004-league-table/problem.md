@@ -1,11 +1,11 @@
 # League Table
 
-You have every result of a league season and you need to build the league table to find the **champion** and the team that finished **last**.
+You have every result of a league season and you need to build the [league table](https://en.wikipedia.org/wiki/Standings_%28sports%29) to find the **champion** and the team that finished **last**.
 
-A win is worth 3 points, a draw 1 point and a loss 0. Teams are ranked using these rules, one after another. Each rule only matters if the teams are tied on all the rules before it:
+A win is worth [3 points](https://en.wikipedia.org/wiki/Three_points_for_a_win), a draw 1 point and a loss 0. Teams are ranked using these rules, one after another. Each rule only matters if the teams are tied on all the rules before it:
 
 1. More points.
-2. Better goal difference: goals scored minus goals conceded.
+2. Better [goal difference](https://en.wikipedia.org/wiki/Goal_difference): goals scored minus goals conceded.
 3. More goals scored.
 4. The team whose name comes first in alphabetical order.
 

@@ -1,6 +1,6 @@
 # Scoring Sequences
 
-In basketball a basket can be worth 1, 2 or 3 points. A final score could have been reached through many different **sequences** of baskets. For example, a score of 3 could have come from:
+In basketball a [basket](https://en.wikipedia.org/wiki/Field_goal_%28basketball%29) can be worth 1, 2 or 3 points. A final score could have been reached through many different **sequences** of baskets. For example, a score of 3 could have come from:
 
 ```text
 1 + 1 + 1
@@ -13,7 +13,7 @@ That's 4 sequences. The order matters, so `1 + 2` and `2 + 1` are different. A s
 
 You have the final scores of every team in a league. For each score, count the sequences that reach it, then add up all those counts.
 
-The numbers get very large, so give the answer **modulo 1,000,000,007**, which means the remainder after dividing by 1,000,000,007. You can take the remainder after each addition along the way; the final remainder comes out the same.
+The numbers get very large, so give the answer **[modulo](https://en.wikipedia.org/wiki/Modulo) 1,000,000,007**, which means the remainder after dividing by 1,000,000,007. You can take the remainder after each addition along the way; the final remainder comes out the same.
 
 ## Input
 

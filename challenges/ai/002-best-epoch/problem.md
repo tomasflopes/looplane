@@ -1,11 +1,11 @@
 # The Best Epoch
 
-A machine learning model learns in rounds. Each round, called an **epoch**, it goes through all its training data once and adjusts itself a little. After each epoch two numbers are measured and for both of them lower is better:
+A [machine learning](https://en.wikipedia.org/wiki/Machine_learning) model learns in rounds. Each round, called an [**epoch**](https://developers.google.com/machine-learning/glossary#epoch), it goes through all its [training data](https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets) once and adjusts itself a little. After each epoch two numbers are measured and for both of them lower is better:
 
-- The **training loss**: how badly the model does on the data it learns from.
-- The **validation loss**: how badly it does on data it has never seen. This is the one that really matters, because it shows how the model will do in real use.
+- The [**training loss**](https://developers.google.com/machine-learning/glossary#training-loss): how badly the model does on the data it learns from.
+- The [**validation loss**](https://developers.google.com/machine-learning/glossary#validation-loss): how badly it does on data it has never seen. This is the one that really matters, because it shows how the model will do in real use.
 
-You saved a copy of the model, called a **checkpoint**, after every epoch, but you can only keep one. Pick it with these rules:
+You saved a copy of the model, called a [**checkpoint**](https://developers.google.com/machine-learning/glossary#checkpoint), after every epoch, but you can only keep one. Pick it with these rules:
 
 1. Keep the epoch with the lowest validation loss.
 2. If several epochs share that validation loss, keep the one with the lower training loss.

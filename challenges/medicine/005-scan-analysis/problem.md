@@ -1,10 +1,10 @@
 # Scan Analysis
 
-A medical scan is stored as a grid of brightness values from 0 (dark) to 9 (bright). A cell counts as **bright** if its value is at least `T`. The analysis software looks for two kinds of bright cells.
+A [medical scan](https://en.wikipedia.org/wiki/Medical_imaging) is stored as a grid of brightness values from 0 (dark) to 9 (bright). A cell counts as **bright** if its value is at least `T`. The analysis software looks for two kinds of bright cells.
 
 ## Neighbours
 
-Every cell has up to 8 neighbours: the 4 **direct** ones (up, down, left and right) and the 4 **diagonal** ones. In this grid, the cell `X` has the 8 neighbours marked with letters:
+Every cell has up to 8 neighbours: the 4 [**direct**](https://en.wikipedia.org/wiki/Von_Neumann_neighborhood) ones (up, down, left and right) and the 4 [**diagonal**](https://en.wikipedia.org/wiki/Moore_neighborhood) ones. In this grid, the cell `X` has the 8 neighbours marked with letters:
 
 ```text
 a b c
@@ -17,7 +17,7 @@ f g h
 ## What to count
 
 1. **Hot spots.** A bright cell that is strictly brighter than all of its neighbours, diagonal ones included. A neighbour with the same value means it's not a hot spot.
-2. **Edge cells.** A bright cell with at least one direct neighbour that is **not** bright. These mark the outline of a bright area. Only the 4 direct neighbours are checked here and the outside of the grid doesn't count.
+2. [**Edge cells.**](https://en.wikipedia.org/wiki/Edge_detection) A bright cell with at least one direct neighbour that is **not** bright. These mark the outline of a bright area. Only the 4 direct neighbours are checked here and the outside of the grid doesn't count.
 
 A bright cell can be both a hot spot and an edge cell. Dim cells are never either.
 

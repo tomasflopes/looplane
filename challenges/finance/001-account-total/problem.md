@@ -1,8 +1,8 @@
 # Account Total
 
-A bank account has had hundreds of transactions. Each one is a whole number of **cents**, so 12.50 euros is written as `1250`. A positive number is a deposit and a negative number is a withdrawal.
+A bank account has had hundreds of [transactions](https://en.wikipedia.org/wiki/Financial_transaction). Each one is a whole number of **cents**, so 12.50 euros is written as `1250`. A positive number is a [deposit](https://en.wikipedia.org/wiki/Deposit_%28finance%29) and a negative number is a withdrawal.
 
-The account started with nothing in it. What is the balance now? The balance can be negative.
+The account started with nothing in it. What is the [balance](https://en.wikipedia.org/wiki/Balance_%28accounting%29) now? The balance can be negative.
 
 ## Input
 

@@ -18,7 +18,7 @@ The first line says how many matches there are. The second line has the final sc
 
 ## Output
 
-Two numbers separated by a space: the number of the match with the most such orders and that count. Matches are numbered from 1. On a tie, pick the earliest match. The counts can be very big, so use a `long`.
+Two numbers separated by a space: the number of the match with the most such orders and that count. Matches are numbered from 1. On a tie, pick the earliest match. The counts can be very big, so use a [`long`](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html).
 
 ## Example 1
 

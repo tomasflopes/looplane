@@ -1,8 +1,8 @@
 # Currency Converter
 
-A shop in another country converts its prices into euros. Every price is written in the local currency with exactly two decimals, such as `12.50`. The **rate** says how many euros one unit of the local currency is worth, written with exactly four decimals, such as `1.0875`.
+A shop in another country converts its prices into euros. Every price is written in the local currency with exactly two decimals, such as `12.50`. The [**rate**](https://en.wikipedia.org/wiki/Exchange_rate) says how many euros one unit of the local currency is worth, written with exactly four decimals, such as `1.0875`.
 
-Each price is converted on its own: multiply it by the rate and round the result to the nearest cent. If the result is exactly halfway between two whole cents, such as 1087.5, it rounds **up**. Then add up all the converted prices.
+Each price is converted on its own: multiply it by the rate and [round](https://en.wikipedia.org/wiki/Rounding) the result to the nearest cent. If the result is exactly halfway between two whole cents, such as 1087.5, it rounds **up**. Then add up all the converted prices.
 
 For example, with the rate 1.0875 a price of `10.00` becomes 10.00 × 1.0875 = 10.875 euros. That is 1087.5 cents, exactly halfway, so it rounds up to 1088 cents, or 10.88 euros.
 

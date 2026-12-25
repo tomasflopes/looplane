@@ -1,6 +1,6 @@
 # Star Survey
 
-A sky survey divides a patch of the sky into a grid of small squares. For each square it records how many stars were counted there. Astronomers then ask many questions of the same form: how many stars are in this **rectangle** of squares?
+A [sky survey](https://en.wikipedia.org/wiki/Astronomical_survey) divides a patch of the sky into a grid of small squares. For each square it records how many stars were counted there. Astronomers then ask many questions of the same form: how many stars are in this **rectangle** of squares?
 
 Rectangles are described by their top-left square and their bottom-right square. Rows and columns are numbered from 1, and both corners are part of the rectangle. For example, in this grid
 

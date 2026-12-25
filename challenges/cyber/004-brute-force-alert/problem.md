@@ -1,8 +1,8 @@
 # Brute Force Alert
 
-A login server records every sign-in attempt: the time, the user's ID number and whether it worked (`OK`) or not (`FAIL`). The attempts of all users are mixed together in one log, in time order.
+A login server records every sign-in attempt: the time, the user's ID number and whether it worked (`OK`) or not (`FAIL`). The attempts of all users are mixed together in one [log](https://en.wikipedia.org/wiki/Logging_%28computing%29), in time order.
 
-Someone trying lots of passwords for one account produces a burst of failures. The security team uses this rule to spot it:
+Someone [trying lots of passwords](https://en.wikipedia.org/wiki/Brute-force_attack) for one account produces a burst of failures. The security team uses this rule to spot it:
 
 > A user is **flagged** when they have `K` failed attempts in a row of their own failures, where the last of the `K` comes **less than `W` seconds** after the first.
 

@@ -1,6 +1,6 @@
 # Brightest Star
 
-A telescope has logged the brightness of every star in a patch of sky as a whole number. The bigger the number, the brighter the star. Which star is the brightest, and where is it in the list?
+A [telescope](https://en.wikipedia.org/wiki/Telescope) has logged the [brightness](https://en.wikipedia.org/wiki/Photometry_%28astronomy%29) of every star in a patch of sky as a whole number. The bigger the number, the brighter the star. Which star is the brightest, and where is it in the list?
 
 If several stars share the highest brightness, give the first of them. Positions are numbered from 1.
 

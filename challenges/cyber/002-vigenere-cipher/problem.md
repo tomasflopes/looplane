@@ -1,14 +1,14 @@
 # Vigenère Cipher
 
-The Caesar cipher hides a message by shifting every letter by the same amount: with a shift of 3, `A` becomes `D`, `B` becomes `E` and `Z` wraps round to `C`. It's easy to break, because every letter moves the same way.
+The [Caesar cipher](https://en.wikipedia.org/wiki/Caesar_cipher) hides a message by shifting every letter by the same amount: with a shift of 3, `A` becomes `D`, `B` becomes `E` and `Z` wraps round to `C`. It's easy to break, because every letter moves the same way.
 
-The **Vigenère cipher** makes that much harder by using a **keyword**. Every letter of the message gets its own shift, taken from the keyword:
+The [**Vigenère cipher**](https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher) makes that much harder by using a [**keyword**](https://en.wikipedia.org/wiki/Key_%28cryptography%29). Every letter of the message gets its own shift, taken from the keyword:
 
 - Each letter of the keyword stands for a shift: `A` is 0, `B` is 1, `C` is 2 and so on up to `Z`, which is 25.
 - The 1st letter of the message is shifted by the 1st letter of the keyword, the 2nd by the 2nd and so on. When the keyword runs out, it starts again from its first letter.
 - Spaces are left as they are and they don't use up a letter of the keyword.
 
-To encrypt, each letter is shifted **forward** in the alphabet, wrapping from `Z` back to `A`. You have the keyword and an encrypted message. Decode it by shifting every letter **back** by the same amounts, wrapping from `A` round to `Z`.
+To [encrypt](https://en.wikipedia.org/wiki/Encryption), each letter is shifted **forward** in the alphabet, wrapping from `Z` back to `A`. You have the keyword and an encrypted message. Decode it by shifting every letter **back** by the same amounts, wrapping from `A` round to `Z`.
 
 ## Input
 

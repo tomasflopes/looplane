@@ -1,11 +1,11 @@
 # Mutation Scan
 
-A sequencing lab compares a patient's DNA sample with a **reference** strand. The two have the same length and are lined up letter by letter. A position where the two letters differ is a **point mutation**.
+A [sequencing](https://en.wikipedia.org/wiki/DNA_sequencing) lab compares a patient's [DNA](https://en.wikipedia.org/wiki/DNA) sample with a [**reference**](https://en.wikipedia.org/wiki/Reference_genome) strand. The two have the same length and are lined up letter by letter. A position where the two letters differ is a [**point mutation**](https://en.wikipedia.org/wiki/Point_mutation).
 
 Mutations come in two families:
 
-- A **transition** swaps a base for the other base of the same kind: `A` and `G` are swapped with each other, and so are `C` and `T`.
-- Any other change is a **transversion**: for example `A` becoming `C` or `T`, or `C` becoming `A` or `G`.
+- A [**transition**](https://en.wikipedia.org/wiki/Transition_%28genetics%29) swaps a base for the other base of the same kind: `A` and `G` are swapped with each other, and so are `C` and `T`.
+- Any other change is a [**transversion**](https://en.wikipedia.org/wiki/Transversion): for example `A` becoming `C` or `T`, or `C` becoming `A` or `G`.
 
 The lab reports three things: the number of mutations, how many of them are transitions, and the length of the longest **stretch without mutations**, which is the most positions in a row where the sample matches the reference.
 

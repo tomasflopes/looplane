@@ -1,6 +1,6 @@
 # Fuel Stops
 
-You're driving along a straight motorway that is `L` km long. With a full tank, your car can drive `R` km. You set off from km 0 with a full tank and whenever you stop at a fuel station you fill the tank right up again.
+You're driving along a straight [motorway](https://en.wikipedia.org/wiki/Controlled-access_highway) that is `L` km long. With a full tank, your car can drive `R` km. You set off from km 0 with a full tank and whenever you stop at a [fuel station](https://en.wikipedia.org/wiki/Filling_station) you fill the tank right up again.
 
 What is the **smallest number of fuel stops** you need to reach the end of the motorway?
 

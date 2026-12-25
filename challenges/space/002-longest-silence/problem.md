@@ -1,6 +1,6 @@
 # Longest Silence
 
-Mission control logs every radio message from a spacecraft with its **mission elapsed time**, written as `HH:MM:SS`: the hours, minutes and seconds since launch. A gap between two messages that follow each other is a **silence**.
+[Mission control](https://en.wikipedia.org/wiki/Mission_control_center) logs every radio message from a spacecraft with its [**mission elapsed time**](https://en.wikipedia.org/wiki/Mission_Elapsed_Time), written as `HH:MM:SS`: the hours, minutes and seconds since launch. A gap between two messages that follow each other is a **silence**.
 
 Find the longest silence, in seconds, and the mission time at which it began. A silence begins at the time of the earlier of its two messages. If several silences are equally long, report the earliest one.
 

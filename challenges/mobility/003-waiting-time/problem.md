@@ -1,6 +1,6 @@
 # Waiting Time
 
-A bus line runs to a fixed timetable and each bus has room for `C` passengers. Throughout the day, people arrive at the stop and join the queue in the order they arrive.
+A bus line runs to a fixed [timetable](https://en.wikipedia.org/wiki/Public_transport_timetable) and each bus has room for `C` passengers. Throughout the day, people arrive at the stop and join the queue in the order they arrive.
 
 When a bus leaves, it takes people from the **front** of the queue, one at a time, as long as two things are true:
 

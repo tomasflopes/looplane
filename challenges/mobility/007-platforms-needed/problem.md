@@ -1,6 +1,6 @@
 # Platforms Needed
 
-A railway station is being redesigned and the planners want to know how many **platforms** it needs. Each train in the timetable arrives at some minute of the day and leaves at a later minute. While a train is in the station, it occupies one platform.
+A railway station is being redesigned and the planners want to know how many [**platforms**](https://en.wikipedia.org/wiki/Railway_platform) it needs. Each train in the timetable arrives at some minute of the day and leaves at a later minute. While a train is in the station, it occupies one platform.
 
 A train that arrives at the very minute another train leaves can use the platform the other one just freed. So a train arriving at 09:10 can take the platform of a train leaving at 09:10.
 

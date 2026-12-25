@@ -1,6 +1,6 @@
 # Restriction Sites
 
-A **restriction enzyme** cuts DNA wherever it finds a particular short pattern of bases, called its **site**. Before an experiment, biologists want to know how many sites a strand contains and where the first one is.
+A [**restriction enzyme**](https://en.wikipedia.org/wiki/Restriction_enzyme) cuts [DNA](https://en.wikipedia.org/wiki/DNA) wherever it finds a particular short pattern of [bases](https://en.wikipedia.org/wiki/Nucleotide_base), called its [**site**](https://en.wikipedia.org/wiki/Restriction_site). Before an experiment, biologists want to know how many sites a strand contains and where the first one is.
 
 Occurrences are allowed to **overlap**. In the strand `AAAA`, the pattern `AA` appears three times: at positions 1, 2 and 3. Positions are numbered from 1.
 

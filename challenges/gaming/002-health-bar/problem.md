@@ -1,11 +1,11 @@
 # Health Bar
 
-In an action game, the player's health is a number from 0 to 100. A match starts with full health, 100. Then a list of events happens, one after another:
+In an action game, the player's [health](https://en.wikipedia.org/wiki/Health_%28game_terminology%29) is a number from 0 to 100. A match starts with full health, 100. Then a list of events happens, one after another:
 
 - `D x`: the player takes `x` points of **damage**. Health goes down by `x`.
 - `H x`: the player is **healed** by `x` points. Health goes up by `x`, but never above 100.
 
-If damage brings health down to 0 or below, the player **dies**. The player then respawns straight away with full health, 100, and the match goes on with the next event.
+If damage brings health down to 0 or below, the player **dies**. The player then [respawns](https://en.wikipedia.org/wiki/Glossary_of_video_game_terms#Spawn) straight away with full health, 100, and the match goes on with the next event.
 
 How many times did the player die, and what is their health after the last event?
 

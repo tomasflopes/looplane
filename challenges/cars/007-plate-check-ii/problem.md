@@ -1,6 +1,6 @@
 # Plate Check II
 
-The car park camera from Plate Check is back, and this time you know more about how Portuguese plates are handed out. A plate can have a perfectly good shape and still be one that the registration office (the IMT) would never issue. Those are misreads too.
+The car park camera from Plate Check is back, and this time you know more about how [Portuguese plates](https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Portugal) are handed out. A plate can have a perfectly good shape and still be one that the registration office (the [IMT](https://www.imt-ip.pt/)) would never issue. Those are misreads too.
 
 Every plate is still **three pairs** of characters with a hyphen between each pair. Every pair is either two capital letters or two digits, never a mix, and only four layouts exist:
 
@@ -17,7 +17,7 @@ On top of that, two real rules apply:
 
 **1. The three older layouts never use K, W or Y.** Those letters only arrived with the `AA-00-AA` layout in 2020. So `KW-12-34` and `12-34-WX` are misreads, but `KY-90-WA` is fine.
 
-**2. On `AA-00-AA` plates, the two letter pairs can't both end in a vowel.** The vowels are `A`, `E`, `I`, `O` and `U`. This stops the letters from spelling words: `PA-12-TO` would read "PATO", so it is never issued. Only the **second** letter of each pair counts, so `AP-12-OT` is fine.
+**2. On `AA-00-AA` plates, the two letter pairs can't both end in a [vowel](https://en.wikipedia.org/wiki/Vowel).** The vowels are `A`, `E`, `I`, `O` and `U`. This stops the letters from spelling words: `PA-12-TO` would read "PATO", so it is never issued. Only the **second** letter of each pair counts, so `AP-12-OT` is fine.
 
 There is one exception to rule 2: if either letter pair is the **same vowel twice** (`AA`, `EE`, `II`, `OO` or `UU`), the plate is allowed even when both pairs end in a vowel. So `AA-56-TO` and `PE-78-OO` are fine.
 

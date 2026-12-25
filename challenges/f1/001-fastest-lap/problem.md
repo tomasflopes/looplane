@@ -1,6 +1,6 @@
 # The Fastest Lap
 
-A test session has produced hundreds of lap times, all in milliseconds. One minute and 28.412 seconds, for example, is written as `88412`. Your job is to find the fastest lap, which is simply the smallest number in the list.
+A test session has produced hundreds of lap times, all in milliseconds. One minute and 28.412 seconds, for example, is written as `88412`. Your job is to find the [fastest lap](https://en.wikipedia.org/wiki/Fastest_lap), which is simply the smallest number in the list.
 
 ## Input
 

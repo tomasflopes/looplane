@@ -1,6 +1,6 @@
 # Early Stopping
 
-If you train a model for too long, it starts memorising its training data instead of learning general patterns and it gets worse on new data. **Early stopping** guards against this: after every epoch it checks the validation loss and once the loss stops improving for a while, it stops training.
+If you train a model for too long, it starts [memorising its training data](https://en.wikipedia.org/wiki/Overfitting) instead of learning general patterns and it gets worse on new data. [**Early stopping**](https://en.wikipedia.org/wiki/Early_stopping) guards against this: after every [epoch](https://developers.google.com/machine-learning/glossary#epoch) it checks the [validation loss](https://developers.google.com/machine-learning/glossary#validation-loss) and once the loss stops improving for a while, it stops training.
 
 It has two settings:
 

@@ -1,6 +1,6 @@
 # Championship Points
 
-You have a driver's whole career in front of you, one result per race and you want to know how many championship points they scored.
+You have a driver's whole career in front of you, one result per race and you want to know how many [championship points](https://en.wikipedia.org/wiki/List_of_Formula_One_points_systems) they scored.
 
 Points depend on where the driver finished. Only the top 10 score:
 
@@ -11,8 +11,8 @@ Points depend on where the driver finished. Only the top 10 score:
 Each result is written in one of three ways:
 
 - A plain position, like `4`.
-- A position followed by `F`, like `4F`. This means the driver also set the fastest lap of the race, which is worth 1 bonus point. The bonus only counts if the driver finished in the top 10, so `12F` is still worth nothing.
-- `DNF`, short for "did not finish". The driver retired from the race and scores nothing.
+- A position followed by `F`, like `4F`. This means the driver also set the [fastest lap](https://en.wikipedia.org/wiki/Fastest_lap) of the race, which is worth 1 bonus point. The bonus only counts if the driver finished in the top 10, so `12F` is still worth nothing.
+- `DNF`, short for "[did not finish](https://en.wikipedia.org/wiki/Did_not_finish)". The driver retired from the race and scores nothing.
 
 ## Input
 
