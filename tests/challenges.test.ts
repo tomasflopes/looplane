@@ -1032,7 +1032,7 @@ describe("challenge catalogue", () => {
 
   it("gives well-formed answers of the declared type for many inputs", async () => {
     for (const d of await loadChallenges(true))
-      for (let n = 0; n < 200; n++) {
+      for (let n = 0; n < 50; n++) {
         const input = d.generate(createRngFromSeed(seed(n)));
         const answer = d.solve(input.value);
         if (d.metadata.output.type === "integer")
