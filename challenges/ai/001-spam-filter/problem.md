@@ -1,6 +1,6 @@
 # Spam Filter Score
 
-A spam filter sorted a batch of emails into two piles: `S` for spam and `H` for "ham", which is what people call normal email. Afterwards, someone checked every email by hand and wrote down the correct label.
+A [spam filter](https://en.wikipedia.org/wiki/Email_filtering) sorted a batch of emails into two piles: `S` for [spam](https://en.wikipedia.org/wiki/Email_spam) and `H` for "ham", which is what people call normal email. Afterwards, someone checked every email by hand and wrote down the correct [label](https://en.wikipedia.org/wiki/Labeled_data).
 
 How many emails did the filter get right? An email counts if the filter's label matches the correct one.
 

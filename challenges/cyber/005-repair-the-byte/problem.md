@@ -1,10 +1,10 @@
 # Repair the Byte
 
-A grid of bytes was sent over a noisy network and one value was damaged on the way. Your job is to find it and put it back.
+A grid of [bytes](https://en.wikipedia.org/wiki/Byte) was sent over a noisy network and one value was [damaged on the way](https://en.wikipedia.org/wiki/Data_corruption). Your job is to find it and put it back.
 
 ## Hexadecimal
 
-Every value is a byte, a number from 0 to 255, written in **hexadecimal** (base 16) with two digits. Hexadecimal uses the digits `0` to `9` and then `A` to `F` for 10 to 15. A two-digit value is worth first digit × 16 + second digit:
+Every value is a byte, a number from 0 to 255, written in [**hexadecimal**](https://en.wikipedia.org/wiki/Hexadecimal) (base 16) with two digits. Hexadecimal uses the digits `0` to `9` and then `A` to `F` for 10 to 15. A two-digit value is worth first digit × 16 + second digit:
 
 | Hex  | Decimal            |
 | ---- | ------------------ |
@@ -15,9 +15,9 @@ Every value is a byte, a number from 0 to 255, written in **hexadecimal** (base 
 
 ## Checksums
 
-To detect damage, the sender added **checksums**:
+To detect damage, the sender added [**checksums**](https://en.wikipedia.org/wiki/Checksum):
 
-- At the end of each row, a **row checksum**: the sum of the row's values, modulo 256. "Modulo 256" means the remainder after dividing by 256, so a sum of 310 gives a checksum of 54.
+- At the end of each row, a **row checksum**: the sum of the row's values, [modulo](https://en.wikipedia.org/wiki/Modulo) 256. "Modulo 256" means the remainder after dividing by 256, so a sum of 310 gives a checksum of 54.
 - Under the grid, one extra line with a **column checksum** for each column, worked out the same way.
 
 Exactly one data value was changed on the way. The checksums themselves arrived intact. So exactly one row and one column will have a sum that doesn't match its checksum and the damaged value is where they cross.

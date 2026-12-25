@@ -1,15 +1,15 @@
 # Meteor Showers
 
-An observatory tracks three meteor showers. The first can be seen every `a` days, the second every `b` days and the third every `c` days. So on days `a`, `2a`, `3a` and so on the first shower is visible, and the same goes for the other two with their own periods. Several showers can be visible on the same day.
+An [observatory](https://en.wikipedia.org/wiki/Observatory) tracks three [meteor showers](https://en.wikipedia.org/wiki/Meteor_shower). The first can be seen every `a` days, the second every `b` days and the third every `c` days. So on days `a`, `2a`, `3a` and so on the first shower is visible, and the same goes for the other two with their own periods. Several showers can be visible on the same day.
 
 Starting from day 1, the observatory asks two questions about the first `D` days:
 
 1. On how many days is **at least one** shower visible?
 2. On how many days are **all three** showers visible at once?
 
-`D` can be as large as 10¹⁸, so use 64-bit integers (a `long` in Java).
+`D` can be as large as 10¹⁸, so use [64-bit integers](https://en.wikipedia.org/wiki/Integer_%28computer_science%29) (a [`long` in Java](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)).
 
-The observatory has many such questions. The answers get large, so give each total **modulo 1,000,000,007**, which means the remainder after dividing by 1,000,000,007. You can take the remainder after each addition along the way; the final remainder comes out the same.
+The observatory has many such questions. The answers get large, so give each total **[modulo](https://en.wikipedia.org/wiki/Modulo) 1,000,000,007**, which means the remainder after dividing by 1,000,000,007. You can take the remainder after each addition along the way; the final remainder comes out the same.
 
 ## Input
 

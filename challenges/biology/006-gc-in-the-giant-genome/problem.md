@@ -1,10 +1,10 @@
 # GC in the Giant Genome
 
-Some organisms have genomes made by repeating one short **motif** over and over. Imagine a genome that is the motif written again and again without end: for the motif `GATTACA`, it reads `GATTACAGATTACAGATTACA...` Positions are numbered from 1.
+Some organisms have [genomes](https://en.wikipedia.org/wiki/Genome) made by repeating one short [**motif**](https://en.wikipedia.org/wiki/Tandem_repeat) over and over. Imagine a genome that is the motif written again and again without end: for the motif `GATTACA`, it reads `GATTACAGATTACAGATTACA...` Positions are numbered from 1.
 
-The **GC content** of a stretch of DNA is the number of `G` and `C` bases in it. Biologists ask many questions of the form: how many `G` or `C` bases are in the stretch from position `l` to position `r`, both included?
+The [**GC content**](https://en.wikipedia.org/wiki/GC-content) of a stretch of DNA is the number of `G` and `C` bases in it. Biologists ask many questions of the form: how many `G` or `C` bases are in the stretch from position `l` to position `r`, both included?
 
-Positions can be as large as 10¹⁸, so use 64-bit integers (a `long` in Java).
+Positions can be as large as 10¹⁸, so use [64-bit integers](https://en.wikipedia.org/wiki/Integer_%28computer_science%29) (a [`long` in Java](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)).
 
 Find the largest answer among all the questions, and the number of the first question that gives it. Questions are numbered from 1.
 

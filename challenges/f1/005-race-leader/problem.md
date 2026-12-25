@@ -2,7 +2,7 @@
 
 The lap chart of a race is a grid. Each row is a driver and each column is a lap, so the number in row `d`, column `l` is how long driver `d` took to drive lap `l`, in milliseconds.
 
-Who is leading the race? Not the driver with the fastest last lap, but the one who has spent the least time on track **so far**. After lap 3, for example, that means adding up each driver's times for laps 1, 2 and 3 and taking the smallest total. These running totals are called **cumulative times**. If two drivers have exactly the same total, the one with the lower number is ahead.
+Who is leading the race? Not the driver with the fastest last lap, but the one who has spent the least time on track **so far**. After lap 3, for example, that means adding up each driver's times for laps 1, 2 and 3 and taking the smallest total. These running totals are called [**cumulative times**](https://en.wikipedia.org/wiki/Running_total). If two drivers have exactly the same total, the one with the lower number is ahead.
 
 Work out two things:
 

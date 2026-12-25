@@ -7,7 +7,7 @@ You start the app on song `S` and leave it running for `K` plays. The first play
 1. Which song is playing on the `K`-th play.
 2. How many seconds of music were played in total over all `K` plays.
 
-`K` is between 10¹⁴ and 10¹⁵, so use 64-bit integers (a `long` in Java). The total seconds need one too.
+`K` is between 10¹⁴ and 10¹⁵, so use [64-bit integers](https://en.wikipedia.org/wiki/Integer_%28computer_science%29) (a [`long` in Java](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)). The total seconds need one too.
 
 ## Input
 

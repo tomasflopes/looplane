@@ -1,6 +1,6 @@
 # Goal Difference
 
-You have every result of your club's season. Scores are always written the way the stadium scoreboard shows them: the **home** team's goals first, then the **away** team's goals. That means the first number is only your club's score when your club played at home.
+You have every result of your club's season. Scores are always written the way the stadium scoreboard shows them: the [**home**](https://en.wikipedia.org/wiki/Glossary_of_association_football_terms#H) team's goals first, then the **away** team's goals. That means the first number is only your club's score when your club played at home.
 
 Each result starts with a letter saying where your club played:
 
@@ -10,7 +10,7 @@ Each result starts with a letter saying where your club played:
 
 Work out:
 
-1. Your club's **goal difference**: all the goals it scored minus all the goals it conceded. It can be negative.
+1. Your club's [**goal difference**](https://en.wikipedia.org/wiki/Goal_difference): all the goals it scored minus all the goals it conceded. It can be negative.
 2. How many goals your club scored in its away games.
 
 ## Input

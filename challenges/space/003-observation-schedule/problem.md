@@ -1,6 +1,6 @@
 # Observation Schedule
 
-An observatory has one telescope and a pile of requests from astronomers. Each request asks for the telescope from minute `start` to minute `end` of the night. The telescope can only serve one request at a time, and it can start a new one at the very minute the previous one ends.
+An [observatory](https://en.wikipedia.org/wiki/Observatory) has one [telescope](https://en.wikipedia.org/wiki/Telescope) and a pile of requests from astronomers. Each request asks for the telescope from minute `start` to minute `end` of the night. The telescope can only serve one request at a time, and it can start a new one at the very minute the previous one ends.
 
 The observatory wants to serve as many requests as it possibly can. How many is that, and at which minute does the last chosen observation end?
 

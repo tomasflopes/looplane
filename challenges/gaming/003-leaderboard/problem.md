@@ -2,7 +2,7 @@
 
 An online game keeps a log of every round that was played. Each line of the log names a player and the points they earned in that round. The same player appears many times, and their total is the sum of all their rounds.
 
-Who is at the top of the leaderboard? The champion is the player with the highest total. If two players have the same total, the one whose name comes first in alphabetical order wins. Names always start with a capital letter and have no spaces.
+Who is at the top of the [leaderboard](https://en.wikipedia.org/wiki/Score_%28video_games%29)? The champion is the player with the highest total. If two players have the same total, the one whose name comes first in alphabetical order wins. Names always start with a capital letter and have no spaces.
 
 ## Input
 

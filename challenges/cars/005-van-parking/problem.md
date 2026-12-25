@@ -1,6 +1,6 @@
 # Room for a Van
 
-A parking garage keeps a map of which spaces are taken. The map is a grid: each row is a floor and each column is a space on that floor. `0` means the space is free and `1` means it's taken.
+A [parking garage](https://en.wikipedia.org/wiki/Multistorey_car_park) keeps a map of which spaces are taken. The map is a grid: each row is a floor and each column is a space on that floor. `0` means the space is free and `1` means it's taken.
 
 Vans need more room than cars. A van that needs `K` spaces must find `K` free spaces **next to each other on the same floor**.
 

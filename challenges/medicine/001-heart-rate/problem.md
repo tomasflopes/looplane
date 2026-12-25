@@ -1,6 +1,6 @@
 # Heart Rate Alarms
 
-A bedside monitor records a patient's heart rate in beats per minute (bpm). A resting heart rate between 60 and 100 bpm, including 60 and 100 themselves, is normal. Anything below 60 or above 100 sets off an alarm.
+A [bedside monitor](https://en.wikipedia.org/wiki/Monitoring_%28medicine%29) records a patient's [heart rate](https://en.wikipedia.org/wiki/Heart_rate) in beats per minute (bpm). A resting heart rate between 60 and 100 bpm, including 60 and 100 themselves, is normal. Anything below 60 or above 100 sets off an alarm.
 
 How many readings set off an alarm?
 

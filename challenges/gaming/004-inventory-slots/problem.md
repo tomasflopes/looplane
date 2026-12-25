@@ -1,8 +1,8 @@
 # Inventory Slots
 
-A game's backpack is made of **slots**. Each slot holds items of one type only, and up to a **stack size** of them. The stack size depends on the type: arrows might stack to 64 in one slot, but potions only to 8.
+A game's [backpack](https://en.wikipedia.org/wiki/Glossary_of_video_game_terms#Inventory) is made of **slots**. Each slot holds items of one type only, and up to a **stack size** of them. The stack size depends on the type: arrows might stack to 64 in one slot, but potions only to 8.
 
-If you carry 20 arrows and arrows stack to 16, they need 2 slots (16 in the first and 4 in the second). In general, `count` items of a type with stack size `s` need `ceil(count / s)` slots. That is `count / s` rounded **up**. Carrying none of a type uses no slots at all.
+If you carry 20 arrows and arrows stack to 16, they need 2 slots (16 in the first and 4 in the second). In general, `count` items of a type with stack size `s` need [`ceil(count / s)`](https://en.wikipedia.org/wiki/Floor_and_ceiling_functions) slots. That is `count / s` rounded **up**. Carrying none of a type uses no slots at all.
 
 The game logs every change to the backpack. A line `+ t n` means the player picked up `n` items of type `t`. A line `- t n` means they dropped `n` items of type `t`. If the player tries to drop more than they have, they simply drop all of it. The backpack starts empty.
 

@@ -1,6 +1,6 @@
 # Fever Episodes
 
-A patient's temperature was taken every hour during a long hospital stay, in degrees Celsius with one decimal place. Any reading of 38.0 °C or higher counts as a fever reading.
+A patient's [temperature](https://en.wikipedia.org/wiki/Human_body_temperature) was taken every hour during a long hospital stay, in degrees [Celsius](https://en.wikipedia.org/wiki/Celsius) with one decimal place. Any reading of 38.0 °C or higher counts as a [fever](https://en.wikipedia.org/wiki/Fever) reading.
 
 Doctors care less about single readings than about **fever episodes**. An episode is a stretch of fever readings in a row. It starts with a fever reading that comes right after a normal one (or with the very first reading) and it ends as soon as a normal reading comes along. A single fever reading on its own is an episode of length 1.
 

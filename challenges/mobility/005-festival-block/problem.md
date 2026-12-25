@@ -1,8 +1,8 @@
 # Festival Block
 
-The city is laid out as a grid of intersections and a traffic camera at each one counted the cars that went through it in an hour. The council wants to close a square block of `K` × `K` intersections for a street festival. Closing busy streets causes the most trouble, so to plan the diversions it first needs to know which square has the **most** traffic.
+The city is laid out as a [grid](https://en.wikipedia.org/wiki/Grid_plan) of [intersections](https://en.wikipedia.org/wiki/Intersection_%28road%29) and a [traffic camera](https://en.wikipedia.org/wiki/Traffic_camera) at each one counted the cars that went through it in an hour. The council wants to close a square block of `K` × `K` intersections for a street festival. Closing busy streets causes the most trouble, so to plan the diversions it first needs to know which square has the **most** traffic.
 
-Some intersections are already closed for roadworks. They show `-1` instead of a count and the festival square is not allowed to include any of them.
+Some intersections are already closed for [roadworks](https://en.wikipedia.org/wiki/Roadworks). They show `-1` instead of a count and the festival square is not allowed to include any of them.
 
 A square is described by its **top-left** intersection. For a 2 × 2 square with its top-left at row 1, column 1, the four intersections are (1, 1), (1, 2), (2, 1) and (2, 2). Its traffic is the sum of their four counts.
 

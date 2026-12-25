@@ -1,6 +1,6 @@
 # Parking Fees
 
-A car park writes down the number plate of every car, the time it came in and the time it left. All the times are on the same day. The price board says:
+A car park writes down the [number plate](https://en.wikipedia.org/wiki/Vehicle_registration_plate) of every car, the time it came in and the time it left. All the times are on the same day. The price board says:
 
 1. If you stay **30 minutes or less**, parking is free.
 2. Otherwise you pay **€1.50 for every hour or part of an hour** of your whole stay. The 30 free minutes are not taken off, so 31 minutes costs one hour and 61 minutes costs two hours.
@@ -14,7 +14,7 @@ The first line says how many cars there are. Each line after that is one car: it
 
 ## Output
 
-The total takings in **cents**, as a whole number. €1.50 is 150 cents.
+The total [takings](https://en.wikipedia.org/wiki/Revenue) in **cents**, as a whole number. €1.50 is 150 cents.
 
 ## Example 1
 

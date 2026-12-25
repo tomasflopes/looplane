@@ -1,10 +1,10 @@
 # Total Payroll
 
-A company has a salary scheme with a guaranteed raise. An employee's first month pays `S` cents. Every month after that pays `R` cents more than the month before: the second month pays `S + R`, the third `S + 2R`, and so on.
+A company has a [salary](https://en.wikipedia.org/wiki/Salary) scheme with a guaranteed raise. An employee's first month pays `S` cents. Every month after that pays `R` cents more than the month before: the second month pays `S + R`, the third `S + 2R`, and so on.
 
 For one employee who is paid for `N` months, the total paid is `S + (S + R) + (S + 2R) + ... ` with `N` terms. For example with `S = 100`, `R = 10` and `N = 3` the months pay 100, 110 and 120, a total of 330.
 
-The company has many employees and some of them are on contracts of an enormous number of months, up to 10¹⁸, so use 64-bit integers (a `long` in Java). Add up what every employee is paid. The total is huge, so give it **modulo 1,000,000,007**, which means the remainder after dividing by 1,000,000,007. You can take the remainder after each addition along the way; the final remainder comes out the same.
+The company has many employees and some of them are on contracts of an enormous number of months, up to 10¹⁸, so use [64-bit integers](https://en.wikipedia.org/wiki/Integer_%28computer_science%29) (a [`long` in Java](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)). Add up what every employee is paid. The total is huge, so give it **[modulo](https://en.wikipedia.org/wiki/Modulo) 1,000,000,007**, which means the remainder after dividing by 1,000,000,007. You can take the remainder after each addition along the way; the final remainder comes out the same.
 
 ## Input
 

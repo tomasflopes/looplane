@@ -1,6 +1,6 @@
 # Base Count
 
-DNA is written with four letters, called **bases**: `A`, `C`, `G` and `T`. A strand of DNA is a long string made of these letters.
+[DNA](https://en.wikipedia.org/wiki/DNA) is written with four letters, called [**bases**](https://en.wikipedia.org/wiki/Nucleotide_base): `A`, `C`, `G` and `T`. A strand of DNA is a long string made of these letters.
 
 A lab wants to know the makeup of a strand. How many times does each base appear?
 

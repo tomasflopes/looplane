@@ -1,8 +1,8 @@
 # Plus-Minus
 
-**Plus-minus** measures how a team does while a particular player is on the court. Whenever the home team scores, every home player on the court at that moment gets those points added to their plus-minus. Whenever the away team scores, every home player on the court gets those points taken away. Players on the bench aren't affected.
+[**Plus-minus**](https://en.wikipedia.org/wiki/Plus%E2%80%93minus_%28sports%29) measures how a team does while a particular player is on the court. Whenever the home team scores, every home player on the court at that moment gets those points added to their plus-minus. Whenever the away team scores, every home player on the court gets those points taken away. Players on the bench aren't affected.
 
-The home team has 12 players, numbered 1 to 12. Players 1 to 5 start the game on the court and the rest start on the bench. During the game, **substitutions** swap a player on the bench with a player on the court.
+The home team has 12 players, numbered 1 to 12. Players 1 to 5 start the game on the court and the rest start on the bench. During the game, [**substitutions**](https://en.wikipedia.org/wiki/Substitution_%28sport%29) swap a player on the bench with a player on the court.
 
 ## Input
 

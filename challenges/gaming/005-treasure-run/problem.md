@@ -1,6 +1,6 @@
 # Treasure Run
 
-A dungeon is a grid of rooms. Each room is one of two things:
+A [dungeon](https://en.wikipedia.org/wiki/Dungeon_crawl) is a grid of rooms. Each room is one of two things:
 
 - A **wall**, written `-1`. You can't enter it.
 - A room with treasure, written as a number from 0 up. Entering it collects that much treasure.

@@ -1,6 +1,6 @@
 # Far-Future Timetable
 
-A city is planning its bus timetables decades ahead. Times are counted in minutes from minute 0. Each bus line is described by three numbers:
+A city is planning its [bus timetables](https://en.wikipedia.org/wiki/Public_transport_timetable) decades ahead. Times are counted in minutes from minute 0. Each bus line is described by three numbers:
 
 - `P`: a bus leaves every `P` minutes.
 - `S`: the first bus leaves at minute `S`.
@@ -13,7 +13,7 @@ The planners pick a minute `T` far in the future and ask:
 1. How many buses leave at exactly minute `T`?
 2. How many buses leave in total, over all lines, from minute 0 up to and including minute `T`?
 
-`T` and `E` can be as large as 10¹⁸, so use 64-bit integers (a `long` in Java).
+`T` and `E` can be as large as 10¹⁸, so use [64-bit integers](https://en.wikipedia.org/wiki/Integer_%28computer_science%29) (a [`long` in Java](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)).
 
 ## Input
 

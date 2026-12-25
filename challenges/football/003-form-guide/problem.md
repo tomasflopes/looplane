@@ -1,6 +1,6 @@
 # Form Guide
 
-Pundits love to talk about a team's **form**: how many points it took from its last 10 matches. A win is worth 3 points, a draw 1 and a loss 0.
+Pundits love to talk about a team's **form**: how many points it took from its last 10 matches. A win is worth [3 points](https://en.wikipedia.org/wiki/Three_points_for_a_win), a draw 1 and a loss 0.
 
 You have a club's results over many seasons as one long string: `W` for a win, `D` for a draw and `L` for a loss. A `-` is a match that was **postponed**. It was never played, so it's skipped completely and isn't one of the 10 matches.
 

@@ -1,12 +1,12 @@
 # Gene Reader
 
-DNA is written with four letters, `A`, `C`, `G` and `T`. A strand of DNA is a long string of them. Somewhere inside it is a **gene** and a cell reads a gene three letters at a time. Each group of three letters is called a **codon**.
+[DNA](https://en.wikipedia.org/wiki/DNA) is written with four letters, `A`, `C`, `G` and `T`. A strand of DNA is a long string of them. Somewhere inside it is a [**gene**](https://en.wikipedia.org/wiki/Gene) and a [cell](https://en.wikipedia.org/wiki/Cell_%28biology%29) reads a gene three letters at a time. Each group of three letters is called a [**codon**](https://en.wikipedia.org/wiki/Genetic_code).
 
 Here is how to find and read the gene:
 
-1. The gene **starts** at the first place in the strand where `ATG` appears. That can be anywhere, not just at a position that's a multiple of 3.
+1. The gene **starts** at the first place in the strand where [`ATG`](https://en.wikipedia.org/wiki/Start_codon) appears. That can be anywhere, not just at a position that's a multiple of 3.
 2. From there, cut the strand into codons: `ATG` first, then the next three letters, then the next three and so on.
-3. The gene **ends** at the first **stop codon** you cut out: `TAA`, `TAG` or `TGA`. The stop codon is the last codon of the gene.
+3. The gene **ends** at the first [**stop codon**](https://en.wikipedia.org/wiki/Stop_codon) you cut out: `TAA`, `TAG` or `TGA`. The stop codon is the last codon of the gene.
 
 Only the codons you actually cut out count. If the letters `TAA` appear in the strand but are split across two codons, like `CTA AGG`, that is not a stop.
 

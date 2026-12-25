@@ -1,6 +1,6 @@
 # Loot Value
 
-After a long game session, a player wants to know how much their loot is worth. Every item that dropped is written as one letter, and each letter has a fixed value:
+After a long game session, a player wants to know how much their [loot](https://en.wikipedia.org/wiki/Loot_%28video_games%29) is worth. Every item that dropped is written as one letter, and each letter has a fixed value:
 
 | Letter | `C`    | `U`      | `R`  | `E`  | `L`       |
 | ------ | ------ | -------- | ---- | ---- | --------- |

@@ -129,6 +129,8 @@ pnpm run challenges:sync       # publishes them
 
 `challenges:manifest` and `challenges:validate` and `challenges:sync` all regenerate `lib/challenges/modules.ts` first, so the static import list never drifts from the `challenges/` directory.
 
+In `problem.md`, link the first mention of every non-trivial concept to a general-purpose definition (usually Wikipedia; MDN, Google's ML glossary and similar are fine too). Never link to a page that names the algorithm the student is meant to find.
+
 Metadata is schema-validated; generators receive the shared deterministic RNG and must not use `Math.random()`. Reference solvers return the expected output as text. Set `publishedAt` to publish at a server-UTC time.
 
 A synchronized `(challenge id, version)` is immutable. The sync command compares the title, subtitle, difficulty, publication time and a SHA-256 fingerprint of all five source files; changing any of them requires a new `version`. Existing student progress and submissions remain attached to their original version; no historical records are migrated.

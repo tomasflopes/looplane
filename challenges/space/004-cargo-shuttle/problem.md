@@ -1,6 +1,6 @@
 # Cargo Shuttle
 
-A small shuttle carries crates up to a space station. On each trip it can take **at most two crates**, and their masses together must not be more than the shuttle's limit `L`. A crate can go up on its own too.
+A small [shuttle](https://en.wikipedia.org/wiki/Uncrewed_spacecraft#Cargo_spacecraft) carries crates up to a [space station](https://en.wikipedia.org/wiki/Space_station). On each trip it can take **at most two crates**, and their [masses](https://en.wikipedia.org/wiki/Mass) together must not be more than the shuttle's limit `L`. A crate can go up on its own too.
 
 Every crate is light enough to fly alone. What is the smallest number of trips needed to carry all the crates?
 

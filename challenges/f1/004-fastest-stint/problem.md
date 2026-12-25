@@ -1,8 +1,8 @@
 # The Fastest Stint
 
-A **stint** is a run of laps driven one after another without stopping. The strategists want to know the driver's best stint of a given length: out of all groups of `K` consecutive laps, which one has the smallest total time?
+A [**stint**](https://en.wikipedia.org/wiki/Glossary_of_motorsport_terms#S) is a run of laps driven one after another without stopping. The strategists want to know the driver's best stint of a given length: out of all groups of `K` consecutive laps, which one has the smallest total time?
 
-The lap list also contains **pit stops**, written as `P`. A pit stop is not a lap, so it is never part of a total. It also breaks the stint: a group of `K` laps only counts if there is no pit stop anywhere inside it. The lap just before a pit stop and the lap just after it can never be in the same group.
+The lap list also contains [**pit stops**](https://en.wikipedia.org/wiki/Pit_stop), written as `P`. A pit stop is not a lap, so it is never part of a total. It also breaks the stint: a group of `K` laps only counts if there is no pit stop anywhere inside it. The lap just before a pit stop and the lap just after it can never be in the same group.
 
 ## Input
 

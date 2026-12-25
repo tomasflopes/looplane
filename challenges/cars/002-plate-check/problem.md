@@ -1,8 +1,8 @@
 # Plate Check
 
-The camera at a car park entrance reads number plates, but now and then it misreads one. You want to find out how often that happens.
+The camera at a car park entrance [reads number plates](https://en.wikipedia.org/wiki/Automatic_number-plate_recognition), but now and then it misreads one. You want to find out how often that happens.
 
-A Portuguese number plate is made of **three pairs** of characters with a hyphen between each pair, like `AB-12-CD`. Every pair is either two capital letters or two digits, never a mix. Only four layouts exist:
+A [Portuguese number plate](https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Portugal) is made of **three pairs** of characters with a hyphen between each pair, like `AB-12-CD`. Every pair is either two capital letters or two digits, never a mix. Only four layouts exist:
 
 | Layout     | Example    |
 | ---------- | ---------- |

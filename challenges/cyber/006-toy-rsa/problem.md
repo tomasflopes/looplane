@@ -1,12 +1,12 @@
 # Toy RSA
 
-**RSA** is one of the most widely used kinds of encryption. To encrypt a message, you first turn it into a number `M` and then compute:
+[**RSA**](https://www.britannica.com/topic/RSA-encryption) is one of the most widely used kinds of [encryption](https://en.wikipedia.org/wiki/Encryption). To encrypt a message, you first turn it into a number `M` and then compute:
 
 ```text
 C = M^E mod N
 ```
 
-`N` is called the **modulus** and `E` the **exponent**. `M^E` means `M` multiplied by itself `E` times and `mod N` means the remainder after dividing by `N`. `C` is the encrypted message.
+`N` is called the **modulus** and `E` the **exponent**. `M^E` means `M` multiplied by itself `E` times and [`mod N`](https://en.wikipedia.org/wiki/Modulo) means the remainder after dividing by `N`. `C` is the encrypted message.
 
 The powers get huge very fast, but you never need the whole number. The remainder of a product only depends on the remainders of what you multiply, so you can take `mod N` after every multiplication and keep the numbers small. For example, with `N = 33`: 2⁵ = 32 and 2⁶ = 32 × 2 = 64, which is 31 mod 33. Then 2⁷ is 31 × 2 = 62, which is 29 mod 33.
 

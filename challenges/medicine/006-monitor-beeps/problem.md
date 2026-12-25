@@ -1,6 +1,6 @@
 # Monitor Beeps
 
-Each patient on a ward wears **two** monitors. The first one beeps every `A` milliseconds and the second one every `B` milliseconds. Both are switched on together at millisecond 0. The switch-on is not a beep, so their first beeps come at `A` and at `B`.
+Each patient on a ward wears **two** [monitors](https://en.wikipedia.org/wiki/Monitoring_%28medicine%29). The first one beeps every `A` milliseconds and the second one every `B` milliseconds. Both are switched on together at millisecond 0. The switch-on is not a beep, so their first beeps come at `A` and at `B`.
 
 Whenever both of a patient's monitors beep in the same millisecond, the nurses' screen flashes. For example, if `A` is 4 and `B` is 6, the first monitor beeps at 4, 8, 12, 16, 20, 24, … and the second at 6, 12, 18, 24, … so they beep together at 12, 24, 36 and so on.
 
@@ -9,7 +9,7 @@ A shift lasts `T` milliseconds. A beep at exactly `T` still counts. Work out:
 1. How many flashes there are during the shift, over all patients together.
 2. Which patient causes the most flashes. If several patients tie, pick the lowest patient number.
 
-`T` is between 10¹⁷ and 10¹⁸, so use 64-bit integers (a `long` in Java).
+`T` is between 10¹⁷ and 10¹⁸, so use [64-bit integers](https://en.wikipedia.org/wiki/Integer_%28computer_science%29) (a [`long` in Java](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)).
 
 ## Input
 

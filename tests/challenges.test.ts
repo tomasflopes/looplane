@@ -1006,6 +1006,17 @@ describe("challenge catalogue", () => {
       }
   });
 
+  it("links to a definition in every problem statement", async () => {
+    for (const d of await loadChallenges(true)) {
+      const links = [...d.problem.matchAll(/\]\(([^)\s]*)\)/g)].map(
+        (m) => m[1],
+      );
+      expect(links.length, d.metadata.id).toBeGreaterThan(0);
+      for (const link of links)
+        expect(link, d.metadata.id).toMatch(/^https:\/\/[^\s()]+$/);
+    }
+  });
+
   it("generates inputs too large to solve by hand", async () => {
     for (const d of await loadChallenges(true))
       for (let n = 0; n < 25; n++) {

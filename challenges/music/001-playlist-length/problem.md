@@ -1,6 +1,6 @@
 # Playlist Length
 
-A streaming app shows how long a playlist is as `H:MM:SS`: hours, then minutes, then seconds. Minutes and seconds always have two digits, so 5 minutes is written `05`. Hours have as many digits as they need, with no extra zeros in front.
+A [streaming app](https://en.wikipedia.org/wiki/Music_streaming_service) shows how long a [playlist](https://en.wikipedia.org/wiki/Playlist) is as `H:MM:SS`: hours, then minutes, then seconds. Minutes and seconds always have two digits, so 5 minutes is written `05`. Hours have as many digits as they need, with no extra zeros in front.
 
 You have the length of every track in a huge playlist, in seconds. Add them up and give the total in that format.
 

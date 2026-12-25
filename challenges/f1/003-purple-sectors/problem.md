@@ -1,12 +1,12 @@
 # Purple Sectors
 
-A racing lap is split into three parts called **sectors** and the timing screen shows the time for each one. Engineers love this, because it tells them where on the track a driver is quick and where they are losing time.
+A racing lap is split into three parts called [**sectors**](https://en.wikipedia.org/wiki/Glossary_of_motorsport_terms#S) and the timing screen shows the time for each one. Engineers love this, because it tells them where on the track a driver is quick and where they are losing time.
 
 During a long session they keep an eye on two kinds of records.
 
-**Personal best laps.** Add up a lap's three sector times to get its lap time. A lap is a personal best if its lap time is faster than every lap before it. Matching the best time isn't enough: it has to be strictly faster.
+[**Personal best laps.**](https://en.wikipedia.org/wiki/Personal_record) Add up a lap's three sector times to get its lap time. A lap is a personal best if its lap time is faster than every lap before it. Matching the best time isn't enough: it has to be strictly faster.
 
-**Purple sectors.** The timing screen paints a sector time purple when it is the fastest time so far in that sector. Each sector is only compared with the same sector on earlier laps, so a sector 2 time is compared with the earlier sector 2 times and so on. Again, it has to be strictly faster.
+[**Purple sectors.**](https://en.wikipedia.org/wiki/Glossary_of_motorsport_terms#P) The timing screen paints a sector time purple when it is the fastest time so far in that sector. Each sector is only compared with the same sector on earlier laps, so a sector 2 time is compared with the earlier sector 2 times and so on. Again, it has to be strictly faster.
 
 The first lap has nothing to compare with, so it is always a personal best and all three of its sectors are purple.
 

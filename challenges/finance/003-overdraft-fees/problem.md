@@ -1,8 +1,8 @@
 # Overdraft Fees
 
-A bank lets customers spend more than they have, which is called an **overdraft**, but it charges for it. Amounts are in cents.
+A bank lets customers spend more than they have, which is called an [**overdraft**](https://en.wikipedia.org/wiki/Overdraft), but it charges for it. Amounts are in cents.
 
-The rule is simple. After every **withdrawal**, if the balance is below zero, the bank charges a fee of 500 cents (5.00 euros) and takes it out of the account right away. The fee itself can push the balance lower, but it doesn't cause another fee. A **deposit** never causes a fee, even if the balance is still negative afterwards.
+The rule is simple. After every **withdrawal**, if the [balance](https://en.wikipedia.org/wiki/Balance_%28accounting%29) is below zero, the bank charges a fee of 500 cents (5.00 euros) and takes it out of the account right away. The fee itself can push the balance lower, but it doesn't cause another fee. A **deposit** never causes a fee, even if the balance is still negative afterwards.
 
 How many fees were charged, and what is the final balance?
 

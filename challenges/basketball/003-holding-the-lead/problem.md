@@ -1,6 +1,6 @@
 # Holding the Lead
 
-A basketball game has 4 quarters of 12 minutes each. The game clock counts **down** in every quarter, from `12:00` to `00:00` and then starts again at `12:00` for the next quarter. So `12:00` in quarter 2 is the moment quarter 2 starts and `00:00` in quarter 4 is the final buzzer. The score starts at 0-0.
+A basketball game has 4 quarters of 12 minutes each. The [game clock](https://en.wikipedia.org/wiki/Rules_of_basketball) counts **down** in every quarter, from `12:00` to `00:00` and then starts again at `12:00` for the next quarter. So `12:00` in quarter 2 is the moment quarter 2 starts and `00:00` in quarter 4 is the final buzzer. The score starts at 0-0.
 
 You have the play-by-play: every basket of the game, in order. Use it to work out two things.
 

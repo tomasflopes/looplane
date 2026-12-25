@@ -1,10 +1,10 @@
 # Blood Bank
 
-A hospital blood bank keeps a stock of blood bags for each of the eight blood types. Patients' requests come in one at a time and each one asks for some number of bags. The bank has to decide where those bags come from.
+A hospital [blood bank](https://en.wikipedia.org/wiki/Blood_bank) keeps a stock of blood bags for each of the eight [blood types](https://en.wikipedia.org/wiki/Blood_type). Patients' requests come in one at a time and each one asks for some number of bags. The bank has to decide where those bags come from.
 
 ## Who can receive what
 
-A blood type has two parts: a **group** (`O`, `A`, `B` or `AB`) and an **Rh factor** (`+` or `-`). So `A+` is group A, Rh positive.
+A blood type has two parts: a [**group**](https://en.wikipedia.org/wiki/ABO_blood_group_system) (`O`, `A`, `B` or `AB`) and an [**Rh factor**](https://en.wikipedia.org/wiki/Rh_blood_group_system) (`+` or `-`). So `A+` is group A, Rh positive.
 
 Blood from a donor type can be given to a patient only if both parts are compatible:
 
