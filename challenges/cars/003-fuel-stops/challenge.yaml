@@ -1,5 +1,6 @@
 id: cars-003
-version: 5
+version: 4
+minor: 1
 theme: cars
 sequence: 3
 title: Fuel Stops

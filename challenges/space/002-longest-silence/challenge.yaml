@@ -1,5 +1,6 @@
 id: space-002
-version: 2
+version: 1
+minor: 1
 theme: space
 sequence: 2
 title: Longest Silence

@@ -13,7 +13,10 @@ export interface GeneratedChallengeInput {
 }
 export interface ChallengeMetadata {
   id: string;
+  /** Major version. Raising it starts everyone over on the challenge. */
   version: number;
+  /** Raised for text changes that keep the input, the answer and progress. */
+  minor: number;
   theme: string;
   sequence: number;
   title: string;

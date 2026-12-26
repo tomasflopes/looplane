@@ -1,5 +1,6 @@
 id: ai-006
-version: 4
+version: 3
+minor: 1
 theme: ai
 sequence: 6
 title: Sharding the Dataset

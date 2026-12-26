@@ -1,5 +1,6 @@
 id: medicine-006
-version: 4
+version: 3
+minor: 1
 theme: medicine
 sequence: 6
 title: Monitor Beeps

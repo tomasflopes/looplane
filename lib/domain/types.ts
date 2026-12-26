@@ -32,7 +32,10 @@ export interface Challenge {
 export interface ChallengeVersion {
   id: string;
   challengeId: string;
+  /** Major version. Progress and the generated input belong to it. */
   version: number;
+  /** Latest minor update, applied to this row in place. */
+  minor: number;
   title: string;
   subtitle: string;
   difficulty: Difficulty;

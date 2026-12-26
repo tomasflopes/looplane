@@ -1,5 +1,6 @@
 id: finance-001
-version: 2
+version: 1
+minor: 1
 theme: finance
 sequence: 1
 title: Account Total

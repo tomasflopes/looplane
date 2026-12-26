@@ -123,6 +123,7 @@ export interface ThemeRepository {
 export interface NewVersion {
   challengeId: string;
   version: number;
+  minor?: number;
   title: string;
   subtitle: string;
   difficulty: Difficulty;
@@ -132,6 +133,8 @@ export interface NewVersion {
   inputType: string;
   outputType: string;
 }
+
+export type VersionUpdate = Omit<NewVersion, "challengeId" | "version">;
 
 export interface ChallengeRepository {
   findBySlug(slug: string): Promise<ChallengeDetail | null>;
@@ -157,6 +160,8 @@ export interface ChallengeRepository {
     id: string,
     input: { sourcePath: string; contentHash: string | null },
   ): Promise<void>;
+  /** Apply a minor update in place, keeping the progress made on the version. */
+  updateVersion(id: string, input: VersionUpdate): Promise<void>;
 }
 
 export interface AttemptInput {

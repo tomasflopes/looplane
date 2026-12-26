@@ -1,5 +1,6 @@
 id: finance-005
-version: 2
+version: 1
+minor: 1
 theme: finance
 sequence: 5
 title: Portfolio Grid

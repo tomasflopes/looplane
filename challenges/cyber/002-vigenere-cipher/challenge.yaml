@@ -1,5 +1,6 @@
 id: cyber-002
-version: 5
+version: 4
+minor: 1
 theme: cyber
 sequence: 2
 title: Vigenère Cipher

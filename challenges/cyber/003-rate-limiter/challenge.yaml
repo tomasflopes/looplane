@@ -1,5 +1,6 @@
 id: cyber-003
-version: 5
+version: 4
+minor: 1
 theme: cyber
 sequence: 3
 title: Rate Limiter

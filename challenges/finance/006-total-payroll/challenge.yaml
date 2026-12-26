@@ -1,5 +1,6 @@
 id: finance-006
-version: 2
+version: 1
+minor: 1
 theme: finance
 sequence: 6
 title: Total Payroll

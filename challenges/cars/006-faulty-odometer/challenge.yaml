@@ -1,5 +1,6 @@
 id: cars-006
-version: 4
+version: 3
+minor: 1
 theme: cars
 sequence: 6
 title: Faulty Odometer

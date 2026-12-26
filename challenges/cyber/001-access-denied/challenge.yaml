@@ -1,5 +1,6 @@
 id: cyber-001
-version: 4
+version: 3
+minor: 1
 theme: cyber
 sequence: 1
 title: Access Denied

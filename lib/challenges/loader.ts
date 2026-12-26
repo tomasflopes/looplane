@@ -10,6 +10,7 @@ import type { ChallengeDefinition, ChallengeMetadata } from "./types";
 const metaSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   version: z.number().int().positive(),
+  minor: z.number().int().nonnegative().default(0),
   theme: z.string().regex(/^[a-z0-9-]+$/),
   sequence: z.number().int().positive(),
   title: z.string().min(1),

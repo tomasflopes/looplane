@@ -67,10 +67,13 @@ model Challenge {
   @@unique([themeId, sequence])
   @@index([themeId, sequence])
 }
+/// One row per major version. A minor update changes the row in place, so
+/// progress and submissions stay attached to it.
 model ChallengeVersion {
   id String @id @default(cuid())
   challengeId String
   version Int
+  minor Int @default(0)
   title String
   subtitle String
   difficulty Difficulty

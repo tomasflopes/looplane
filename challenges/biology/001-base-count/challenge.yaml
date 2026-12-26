@@ -1,5 +1,6 @@
 id: biology-001
-version: 2
+version: 1
+minor: 1
 theme: biology
 sequence: 1
 title: Base Count
