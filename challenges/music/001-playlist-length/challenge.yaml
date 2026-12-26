@@ -1,5 +1,6 @@
 id: music-001
-version: 4
+version: 3
+minor: 1
 theme: music
 sequence: 1
 title: Playlist Length

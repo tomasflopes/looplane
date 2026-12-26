@@ -1,5 +1,6 @@
 id: mobility-001
-version: 5
+version: 4
+minor: 1
 theme: mobility
 sequence: 1
 title: Bus Stops

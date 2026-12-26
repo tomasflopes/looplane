@@ -1,5 +1,6 @@
 id: biology-002
-version: 2
+version: 1
+minor: 1
 theme: biology
 sequence: 2
 title: Reverse Complement

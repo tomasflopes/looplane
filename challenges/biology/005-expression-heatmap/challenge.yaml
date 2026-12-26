@@ -1,5 +1,6 @@
 id: biology-005
-version: 2
+version: 1
+minor: 1
 theme: biology
 sequence: 5
 title: Expression Heatmap

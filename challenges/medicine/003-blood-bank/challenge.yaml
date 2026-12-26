@@ -1,5 +1,6 @@
 id: medicine-003
-version: 5
+version: 4
+minor: 1
 theme: medicine
 sequence: 3
 title: Blood Bank

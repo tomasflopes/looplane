@@ -1,5 +1,6 @@
 id: gaming-002
-version: 2
+version: 1
+minor: 1
 theme: gaming
 sequence: 2
 title: Health Bar

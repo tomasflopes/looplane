@@ -97,8 +97,10 @@ pnpm run challenges:sync
 
 - The folder name has to match `theme` and `sequence` in `challenge.yaml`, and each theme is numbered from 1 with no gaps.
 - Generators must use the RNG they are given, not `Math.random()`.
-- Any change to a published challenge needs a new `version`. Old submissions stay with the version they were made for.
-- `publishedAt` is in UTC and can be in the future. Until then students keep seeing the previous version.
+- A published challenge can't be edited without raising `minor` or `version`:
+  - Raise `minor` (0 if left out) when the input and the answer stay the same, for example for a clearer statement or a new link. Students keep their progress.
+  - Raise `version` and remove `minor` when the input or the answer changes. Everyone gets a new input and has to solve the challenge again.
+- `publishedAt` is in UTC. For a new `version` it can be in the future, and until then students keep the previous version. A `minor` update goes live as soon as it is synced.
 - In `problem.md`, link the first mention of each non-trivial concept to a general definition, such as Wikipedia. Never link to a page that names the algorithm students are meant to find.
 
 ## Tests

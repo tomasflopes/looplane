@@ -235,6 +235,9 @@ export function buildRepositories(c: Client): Repositories {
       updateVersionSource: async (id, input) => {
         await c.challengeVersion.update({ where: { id }, data: input });
       },
+      updateVersion: async (id, input) => {
+        await c.challengeVersion.update({ where: { id }, data: input });
+      },
     },
 
     progress: {
