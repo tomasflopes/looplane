@@ -30,6 +30,5 @@ export function generate(rng: DeterministicRng) {
     { length: n },
     () => `${rng.pick(players)} ${rng.nextInt(0, 100)}`,
   );
-  const lines = [String(n), ...rounds];
-  return { value: lines, display: lines.join("\n") };
+  return { value: rounds, display: rounds.join("\n") };
 }

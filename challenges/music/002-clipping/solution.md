@@ -23,16 +23,15 @@ Example 2 has `L = 50` and samples `-50 50 49 -60 0 70`.
 | 0      | no       | 0   | 2      | 2       |
 | 70     | yes      | 1   | 3      | 2       |
 
-The answer is `3 2`.
+The answer is 3 × 2 = `6`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
 int limit = in.nextInt();
-int n = in.nextInt();
 int events = 0, longest = 0, run = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNextInt()) {
   int sample = in.nextInt();
   if (Math.abs(sample) >= limit) {
     run++;
@@ -42,8 +41,10 @@ for (int i = 0; i < n; i++) {
     run = 0;
   }
 }
-System.out.println(events + " " + longest);
+System.out.println(events * longest);
 ```
+
+`hasNextInt()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

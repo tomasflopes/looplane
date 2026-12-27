@@ -22,5 +22,5 @@ export function solve(value: unknown) {
       ];
       if (sides.some((n) => n !== undefined && n < threshold)) edge++;
     }
-  return `${hot} ${edge}`;
+  return String(hot * edge);
 }

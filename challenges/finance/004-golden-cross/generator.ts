@@ -10,6 +10,6 @@ export function generate(rng: DeterministicRng) {
     price = Math.max(10, price + rng.nextInt(-6, 6));
     prices.push(price);
   }
-  const lines = [`${short} ${long}`, String(n), prices.join(" ")];
+  const lines = [`${short} ${long}`, prices.join(" ")];
   return { value: lines, display: lines.join("\n") };
 }

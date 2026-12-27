@@ -28,7 +28,7 @@ Example 1 with `T = 5`. The grid is:
 | 6 (row 3, col 3) | no, the 7 is diagonal and brighter  | yes, 1 above is dim                                  |
 | 7 (row 3, col 4) | no, the 8 is above                  | no, 8 and 6 are bright and the outside doesn't count |
 
-That is 2 hot spots and 4 edge cells, so the answer is `2 4`.
+That is 2 hot spots and 4 edge cells, so the answer is 2 × 4 = `8`.
 
 ## The code
 
@@ -42,13 +42,14 @@ static boolean inside(int r, int c) {
 
 public static void main(String[] args) {
   Scanner in = new Scanner(System.in);
-  int t = in.nextInt();
-  rows = in.nextInt();
-  cols = in.nextInt();
-  grid = new int[rows][cols];
-  for (int r = 0; r < rows; r++)
-    for (int c = 0; c < cols; c++)
-      grid[r][c] = in.nextInt();
+  int t = Integer.parseInt(in.nextLine());
+  List<int[]> lines = new ArrayList<>();
+  while (in.hasNextLine()) {
+    lines.add(Arrays.stream(in.nextLine().split(" ")).mapToInt(Integer::parseInt).toArray());
+  }
+  grid = lines.toArray(new int[0][]);
+  rows = grid.length;
+  cols = grid[0].length;
 
   int[] dr4 = {-1, 1, 0, 0};
   int[] dc4 = {0, 0, -1, 1};
@@ -75,9 +76,11 @@ public static void main(String[] args) {
       }
     }
   }
-  System.out.println(hot + " " + edge);
+  System.out.println(hot * edge);
 }
 ```
+
+Every line becomes one row of the grid. Once the lines run out, the size of the list is the number of rows and the length of a row is the number of columns.
 
 ## Worth knowing
 

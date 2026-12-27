@@ -32,16 +32,15 @@ Example 1:
 | 2 11:00 H 2 | 780     | no, tied                        | 5-3   | H      | yes, 2           |
 | 4 00:30 A 2 | 2850    | yes, +2070 s                    | 5-5   | none   |                  |
 
-After the last basket the game is tied, so nothing more is added. The home team led for 90 + 2070 = 2160 seconds. The answer is `2160 2`.
+After the last basket the game is tied, so nothing more is added. The home team led for 90 + 2070 = 2160 seconds. The answer is 2160 × 2 = `4320`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
 int home = 0, away = 0, since = 0, led = 0, changes = 0;
 char lastLeader = ' ';
-for (int i = 0; i < n; i++) {
+while (in.hasNext()) {
   int q = in.nextInt();
   String[] clock = in.next().split(":");
   char team = in.next().charAt(0);
@@ -59,8 +58,10 @@ for (int i = 0; i < n; i++) {
   }
 }
 if (home > away) led += 2880 - since;
-System.out.println(led + " " + changes);
+System.out.println(led * changes);
 ```
+
+`hasNext()` is true while there is something left to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

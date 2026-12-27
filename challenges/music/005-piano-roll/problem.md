@@ -18,16 +18,15 @@ Find three things:
 
 ## Input
 
-The first line has the number of rows and columns. Each line after that is one row of the grid.
+The grid, one row per line.
 
 ## Output
 
-Three numbers separated by spaces: the number of notes, the longest note and the number of chord columns.
+Multiply the three numbers: the number of notes, the length of the longest note and the number of chord columns.
 
 ## Example 1
 
 ```text
-3 6
 1 1 2 1 0 2
 0 1 1 1 1 0
 2 2 0 1 0 0
@@ -37,15 +36,14 @@ Three numbers separated by spaces: the number of notes, the longest note and the
 - Row 2 has 1 note of length 4.
 - Row 3 has 3 notes: `2`, then `2` (struck again), then the `1` on its own. Each has length 1.
 
-So there are 7 notes and the longest is 4. Columns 2 and 4 have all three pitches sounding, so there are 2 chords. The answer is `7 4 2`.
+So there are 7 notes and the longest is 4. Columns 2 and 4 have all three pitches sounding, so there are 2 chords. The answer is 7 × 4 × 2 = `56`.
 
 ## Example 2
 
 ```text
-3 3
 2 2 2
 1 1 1
 0 1 2
 ```
 
-Row 1 is struck three times, so it's 3 notes of length 1. Row 2 is a single note of length 3. Row 3 has a `1` and then a `2`, which makes 2 notes. Columns 2 and 3 have three pitches sounding. The answer is `6 3 2`.
+Row 1 is struck three times, so it's 3 notes of length 1. Row 2 is a single note of length 3. Row 3 has a `1` and then a `2`, which makes 2 notes. Columns 2 and 3 have three pitches sounding. The answer is 6 × 3 × 2 = `36`.

@@ -13,7 +13,7 @@ You have every request from one address, in time order. How many were rejected?
 
 ## Input
 
-The first line is `K`. The second line says how many requests there are. Each line after that is the time of one request, as `HH:MM:SS`. Several requests can share the same second.
+The first line is `K`. Each line after that is the time of one request, as `HH:MM:SS`. Several requests can share the same second.
 
 ## Output
 
@@ -23,7 +23,6 @@ The number of rejected requests.
 
 ```text
 2
-6
 10:00:00
 10:00:10
 10:00:20
@@ -47,7 +46,6 @@ The answer is `3`.
 
 ```text
 3
-7
 12:00:00
 12:00:00
 12:00:00

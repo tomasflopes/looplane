@@ -26,15 +26,16 @@ The answer is `3`.
 ```java
 Scanner in = new Scanner(System.in);
 int limit = in.nextInt();
-int n = in.nextInt();
 int speeding = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNextInt()) {
   if (in.nextInt() > limit) {
     speeding++;
   }
 }
 System.out.println(speeding);
 ```
+
+`hasNextInt()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

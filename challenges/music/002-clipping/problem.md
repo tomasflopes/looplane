@@ -8,17 +8,16 @@ A **clipping event** is a run of clipped samples one after another. The run can 
 
 ## Input
 
-The first line is `L`. The second line says how many samples there are and the third has the samples, separated by spaces.
+The first line is `L`. The second line has the samples, separated by spaces.
 
 ## Output
 
-Two numbers separated by a space: the number of clipping events, then the length of the longest.
+The number of clipping events multiplied by the length of the longest.
 
 ## Example 1
 
 ```text
 100
-10
 50 120 -130 40 100 99 -100 -100 -101 0
 ```
 
@@ -29,14 +28,13 @@ Marking clipped samples with a `C`:
      C     C        C        C     C     C
 ```
 
-The events are `120 -130`, then `100`, then `-100 -100 -101`. The `99` is just under the limit, so it separates the second and third events. The answer is `3 3`.
+The events are `120 -130`, then `100`, then `-100 -100 -101`. The `99` is just under the limit, so it separates the second and third events. The answer is 3 × 3 = `9`.
 
 ## Example 2
 
 ```text
 50
-6
 -50 50 49 -60 0 70
 ```
 
-The events are `-50 50`, `-60` and `70`. The answer is `3 2`.
+The events are `-50 50`, `-60` and `70`. The answer is 3 × 2 = `6`.

@@ -13,6 +13,6 @@ export function generate(rng: DeterministicRng) {
   }
   return {
     value: { capacity, stops },
-    display: `${capacity}\n${count}\n${stops.map((s) => s.join(" ")).join("\n")}`,
+    display: `${capacity}\n${stops.map((s) => s.join(" ")).join("\n")}`,
   };
 }

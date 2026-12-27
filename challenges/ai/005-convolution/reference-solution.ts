@@ -11,7 +11,7 @@ export function solve(value: unknown) {
     }),
   );
   let total = 0;
-  let zeros = 0;
+  let number = 0;
   for (let r = 0; r + 1 < rows; r += 2)
     for (let c = 0; c + 1 < cols; c += 2) {
       const m = Math.max(
@@ -20,8 +20,8 @@ export function solve(value: unknown) {
         feature[r + 1][c],
         feature[r + 1][c + 1],
       );
-      total += m;
-      if (m === 0) zeros++;
+      number++;
+      total += m * number;
     }
-  return `${total} ${zeros}`;
+  return String(total);
 }

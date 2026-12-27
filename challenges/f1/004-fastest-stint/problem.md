@@ -6,9 +6,7 @@ The lap list also contains [**pit stops**](https://en.wikipedia.org/wiki/Pit_sto
 
 ## Input
 
-1. The first line is `K`, the number of laps in a stint.
-2. The second line says how many entries follow.
-3. The third line has the entries, separated by spaces: lap times in milliseconds, with a `P` wherever the car stopped in the pits.
+The first line is `K`, the number of laps in a stint. The second line has the entries, separated by spaces: lap times in milliseconds, with a `P` wherever the car stopped in the pits.
 
 ## Output
 
@@ -18,7 +16,6 @@ The smallest total time of any `K` consecutive laps that have no pit stop betwee
 
 ```text
 2
-8
 90000 85000 P 84000 86000 83000 P 99000
 ```
 
@@ -36,7 +33,6 @@ The groups of 2 consecutive laps are:
 
 ```text
 3
-9
 88000 P 86000 87000 P 85000 86000 84000 90000
 ```
 

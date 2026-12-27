@@ -30,9 +30,8 @@ The total is 26 + 15 + 0 + 0 + 2 + 18 = 61.
 ```java
 int[] points = {25, 18, 15, 12, 10, 8, 6, 4, 2, 1};
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
 int total = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNext()) {
   String result = in.next();
   if (result.equals("DNF")) continue;
   boolean fastest = result.endsWith("F");
@@ -45,6 +44,8 @@ for (int i = 0; i < n; i++) {
 }
 System.out.println(total);
 ```
+
+`hasNext()` is true while there is something left to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

@@ -1,13 +1,12 @@
 id: medicine-006
-version: 3
-minor: 1
+version: 4
 theme: medicine
 sequence: 6
 title: Monitor Beeps
 subtitle: Count when two heart monitors beep at the same moment
 difficulty: advanced
-publishedAt: 2026-12-25T00:00:00Z
+publishedAt: 2026-12-27T00:00:00Z
 input:
   type: string-list
 output:
-  type: text
+  type: integer

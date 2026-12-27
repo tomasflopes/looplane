@@ -12,6 +12,5 @@ export function generate(rng: DeterministicRng) {
     () =>
       `${rng.nextInt(1000, 1000000)} ${rng.nextInt(0, 1000000)} ${huge(rng)}`,
   );
-  const lines = [String(n), ...rows];
-  return { value: lines, display: lines.join("\n") };
+  return { value: rows, display: rows.join("\n") };
 }

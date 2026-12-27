@@ -18,21 +18,20 @@ For example, an `A+` patient can receive `A+`, `A-`, `O+` and `O-`. An `O-` pati
 - Add up the stock of every type the patient can receive. If that is **less** than the number of bags asked for, the patient is **not served** and nothing is taken from the stock.
 - Otherwise the request is filled in full. Bags come from the patient's **own type** first. If that isn't enough, the rest comes from the other compatible types in this order: `AB+`, `AB-`, `B+`, `B-`, `A+`, `A-`, `O+`, `O-`. Skip any type that the patient can't receive or that has run out. `O-` comes last because anyone can receive it, so the bank saves it for patients who have no other choice.
 
-How many patients were served and how many `O-` bags are left at the end?
+Which requests are served?
 
 ## Input
 
-The first line has the starting stock of each type, in this order: `O- O+ A- A+ B- B+ AB- AB+`. The next line says how many requests there are and each line after that is one request: the patient's blood type and the number of bags needed.
+The first line has the starting stock of each type, in this order: `O- O+ A- A+ B- B+ AB- AB+`. Each line after that is one request: the patient's blood type and the number of bags needed.
 
 ## Output
 
-Two numbers separated by a space: the patients served, then the `O-` bags left.
+Number the requests 1, 2, 3 and so on, in the order they come in. The answer is the sum of the numbers of the requests that were served.
 
 ## Example 1
 
 ```text
 3 4 2 5 1 1 0 2
-4
 A+ 6
 B- 3
 AB+ 10
@@ -50,13 +49,12 @@ The starting stock is:
 - `AB+ 10`: AB+ can receive anything, but only 9 bags are left in the whole bank. Not served.
 - `O- 2`: only 1 O- is left. Not served.
 
-The answer is `2 1`.
+Requests 1 and 2 were served. The answer is 1 + 2 = `3`.
 
 ## Example 2
 
 ```text
 5 0 0 0 0 0 0 3
-3
 AB+ 4
 O+ 3
 A- 3
@@ -66,4 +64,4 @@ A- 3
 - `O+ 3`: O+ can receive O+ and O-. There are no O+, so take 3 O-. 1 is left.
 - `A- 3`: A- can receive A- and O-, but there's only 1 bag between them. Not served.
 
-The answer is `2 1`.
+Requests 1 and 2 were served. The answer is 1 + 2 = `3`.

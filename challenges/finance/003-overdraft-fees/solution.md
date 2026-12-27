@@ -2,10 +2,10 @@
 
 ## The idea
 
-Simulate the account. Keep the `balance` and count the `fees`. For each transaction:
+Simulate the account. Keep the `balance`. For each transaction:
 
 1. Add the amount to the balance.
-2. If the amount was negative (a withdrawal) **and** the new balance is below zero, charge the fee: take 500 off the balance and add 1 to the count.
+2. If the amount was negative (a withdrawal) **and** the new balance is below zero, charge the fee: take 500 off the balance.
 
 Both conditions are needed. A deposit that leaves the balance negative has `amount > 0` so no fee. A withdrawal that leaves the balance at exactly 0 or above isn't charged either.
 
@@ -20,25 +20,24 @@ Example 2: start 0, transactions `-100 -50`.
 | -100        | -100                   | yes, fee 500             | -600          |
 | -50         | -650                   | yes, fee 500             | -1150         |
 
-Two fees were charged and the balance is -1150. The answer is `2 -1150`.
+Two fees were charged and the balance is -1150. The answer is `-1150`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
 long balance = in.nextLong();
-int n = in.nextInt();
-int fees = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNextLong()) {
   long amount = in.nextLong();
   balance += amount;
   if (amount < 0 && balance < 0) {
     balance -= 500;
-    fees++;
   }
 }
-System.out.println(fees + " " + balance);
+System.out.println(balance);
 ```
+
+`hasNextLong()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

@@ -23,18 +23,18 @@ Example 2 has three drivers and three laps.
 | 2         | 160000, 160000, 160500 | 1      | yes, 3 to 1    |
 | 3         | 240000, 240500, 240500 | 1      | no             |
 
-Driver 1 and driver 2 tie on 160000 after lap 2, and driver 1 wins the tie. Laps led are 1 for driver 3 and 2 for driver 1. The answer is `1 1`.
+Driver 1 and driver 2 tie on 160000 after lap 2, and driver 1 wins the tie. Laps led are 1 for driver 3 and 2 for driver 1. The answer is 100 × 1 + 1 = `101`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int drivers = in.nextInt();
-int laps = in.nextInt();
-int[][] grid = new int[drivers][laps];
-for (int d = 0; d < drivers; d++)
-  for (int l = 0; l < laps; l++)
-    grid[d][l] = in.nextInt();
+List<int[]> lines = new ArrayList<>();
+while (in.hasNextLine()) {
+  lines.add(Arrays.stream(in.nextLine().split(" ")).mapToInt(Integer::parseInt).toArray());
+}
+int[][] grid = lines.toArray(new int[0][]);
+int drivers = grid.length, laps = grid[0].length;
 
 long[] total = new long[drivers];
 int[] led = new int[drivers];
@@ -54,8 +54,10 @@ int most = 0;
 for (int d = 1; d < drivers; d++) {
   if (led[d] > led[most]) most = d;
 }
-System.out.println(changes + " " + (most + 1));
+System.out.println(100 * changes + most + 1);
 ```
+
+Every line becomes one row of the grid. Once the lines run out, the size of the list is the number of rows and the length of a row is the number of columns.
 
 ## Worth knowing
 

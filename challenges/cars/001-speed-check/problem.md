@@ -4,9 +4,7 @@ A [speed camera](https://en.wikipedia.org/wiki/Traffic_enforcement_camera) on a 
 
 ## Input
 
-1. The speed limit.
-2. How many speeds follow.
-3. The recorded speeds, separated by spaces.
+The first line is the speed limit. The second line has the recorded speeds, separated by spaces.
 
 ## Output
 
@@ -16,7 +14,6 @@ The number of cars that were speeding.
 
 ```text
 50
-6
 48 52 50 61 35 51
 ```
 

@@ -20,6 +20,6 @@ export function generate(rng: DeterministicRng) {
       buses: buses.map(clock),
       passengers: passengers.map(clock),
     },
-    display: `${capacity}\n${buses.length}\n${buses.map(clock).join(" ")}\n${passengers.length}\n${passengers.map(clock).join(" ")}`,
+    display: `${capacity}\n${buses.map(clock).join(" ")}\n${passengers.map(clock).join(" ")}`,
   };
 }

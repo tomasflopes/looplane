@@ -9,5 +9,5 @@ export function solve(value: unknown) {
     difference += scored - conceded;
     if (!atHome) awayGoals += scored;
   }
-  return `${difference} ${awayGoals}`;
+  return String(1000 * awayGoals + difference);
 }

@@ -9,6 +9,6 @@ export function generate(rng: DeterministicRng) {
       rng.boolean(0.05) ? base * rng.nextInt(2, 6) : base + rng.nextInt(0, 20),
     );
   });
-  const lines = [`${genes} ${samples}`, ...grid.map((row) => row.join(" "))];
+  const lines = grid.map((row) => row.join(" "));
   return { value: lines, display: lines.join("\n") };
 }

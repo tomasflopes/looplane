@@ -9,6 +9,6 @@ export function generate(rng: DeterministicRng) {
   const times = Array.from({ length: n }, () => rng.nextInt(0, 300000)).sort(
     (a, b) => a - b,
   );
-  const lines = [String(n), times.map(clock).join(" ")];
+  const lines = [times.map(clock).join(" ")];
   return { value: lines, display: lines.join("\n") };
 }

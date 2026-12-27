@@ -9,6 +9,6 @@ export function generate(rng: DeterministicRng) {
     () =>
       `${rng.boolean(0.65) ? "+" : "-"} ${rng.nextInt(1, types)} ${rng.nextInt(1, 40)}`,
   );
-  const lines = [String(types), stacks.join(" "), String(n), ...events];
+  const lines = [stacks.join(" "), ...events];
   return { value: lines, display: lines.join("\n") };
 }

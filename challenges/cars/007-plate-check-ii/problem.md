@@ -23,7 +23,7 @@ There is one exception to rule 2: if either letter pair is the **same vowel twic
 
 ## Input
 
-The first line says how many plates there are. Each line after that is one plate, as the camera read it.
+Each line is one plate, as the camera read it.
 
 ## Output
 
@@ -32,7 +32,6 @@ The number of plates that are not valid.
 ## Example 1
 
 ```text
-8
 AB-12-CD
 PA-12-TO
 BO-34-LA
@@ -54,7 +53,6 @@ The answer is `4`.
 ## Example 2
 
 ```text
-7
 ab-12-cd
 AB-CD-12
 12-AK-34

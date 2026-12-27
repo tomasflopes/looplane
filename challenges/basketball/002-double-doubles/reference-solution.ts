@@ -6,5 +6,5 @@ export function solve(value: unknown) {
     if (tens >= 2) doubles++;
     if (tens >= 3) triples++;
   }
-  return `${doubles} ${triples}`;
+  return String(doubles * triples);
 }

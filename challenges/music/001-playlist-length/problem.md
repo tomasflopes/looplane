@@ -6,7 +6,7 @@ You have the length of every track in a huge playlist, in seconds. Add them up a
 
 ## Input
 
-The first line says how many tracks there are. The second line has each track's length in seconds.
+One line with each track's length in seconds.
 
 ## Output
 
@@ -15,7 +15,6 @@ The total length, as `H:MM:SS`.
 ## Example
 
 ```text
-3
 200 185 3600
 ```
 

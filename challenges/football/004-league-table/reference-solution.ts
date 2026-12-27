@@ -27,5 +27,7 @@ export function solve(value: unknown) {
       scored[y] - scored[x] ||
       (teams[x] < teams[y] ? -1 : 1),
   );
-  return `${teams[order[0]]} ${teams[order[order.length - 1]]}`;
+  return String(
+    order.reduce((total, team, i) => total + (team + 1) * (i + 1), 0),
+  );
 }

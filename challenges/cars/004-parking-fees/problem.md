@@ -10,7 +10,7 @@ How much money did the car park take?
 
 ## Input
 
-The first line says how many cars there are. Each line after that is one car: its plate, the time it came in and the time it left, as `HH:MM`.
+Each line is one car: its plate, the time it came in and the time it left, as `HH:MM`.
 
 ## Output
 
@@ -19,7 +19,6 @@ The total [takings](https://en.wikipedia.org/wiki/Revenue) in **cents**, as a wh
 ## Example 1
 
 ```text
-4
 AB-12-CD 08:00 08:25
 12-AB-34 08:00 08:31
 AB-34-56 09:15 11:16
@@ -36,7 +35,6 @@ AB-34-56 09:15 11:16
 ## Example 2
 
 ```text
-4
 AA-11-BB 10:00 10:30
 BB-22-CC 10:00 11:00
 CC-33-DD 10:00 11:01

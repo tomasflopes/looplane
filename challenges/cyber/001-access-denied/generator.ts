@@ -8,5 +8,5 @@ export function generate(rng: DeterministicRng) {
   const codes = Array.from({ length: rng.nextInt(600, 900) }, () =>
     rng.pick(CODES),
   );
-  return { value: codes, display: `${codes.length}\n${codes.join(" ")}` };
+  return { value: codes, display: codes.join(" ") };
 }

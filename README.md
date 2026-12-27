@@ -96,6 +96,8 @@ pnpm run challenges:sync
 ```
 
 - The folder name has to match `theme` and `sequence` in `challenge.yaml`, and each theme is numbered from 1 with no gaps.
+- The input doesn't say how many lines, items, rows or columns it has. Working that out is part of the problem. Separate two sections with a blank line.
+- Ask for a single answer. If a problem has several results, combine them into one number, such as their product, or the sum of each element times its position. Make sure a wrong result can't be hidden, for example by multiplying it by 0.
 - Generators must use the RNG they are given, not `Math.random()`.
 - A published challenge can't be edited without raising `minor` or `version`:
   - Raise `minor` (0 if left out) when the input and the answer stay the same, for example for a clearer statement or a new link. Students keep their progress.

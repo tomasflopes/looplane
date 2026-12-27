@@ -16,5 +16,5 @@ export function solve(value: unknown) {
   }
   let most = 0;
   for (let d = 1; d < led.length; d++) if (led[d] > led[most]) most = d;
-  return `${changes} ${most + 1}`;
+  return String(100 * changes + most + 1);
 }

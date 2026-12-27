@@ -1,13 +1,12 @@
 id: basketball-005
-version: 4
-minor: 1
+version: 5
 theme: basketball
 sequence: 5
 title: Box Score
 subtitle: Analyse a season grid with games players missed
 difficulty: advanced
-publishedAt: 2026-12-25T00:00:00Z
+publishedAt: 2026-12-27T00:00:00Z
 input:
   type: integer-matrix
 output:
-  type: text
+  type: integer

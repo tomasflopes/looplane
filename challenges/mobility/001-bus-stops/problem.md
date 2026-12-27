@@ -4,7 +4,7 @@ A city bus runs its route all day and at every stop a [counter](https://en.wikip
 
 ## Input
 
-The first line says how many stops there are. The second line has the number of passengers who boarded at each stop, separated by spaces.
+One line with the number of passengers who boarded at each stop, separated by spaces.
 
 ## Output
 
@@ -13,7 +13,6 @@ The total number of passengers.
 ## Example
 
 ```text
-4
 3 7 2 5
 ```
 

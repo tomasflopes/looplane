@@ -14,6 +14,6 @@ export function generate(rng: DeterministicRng) {
   const delta = (minDelta / 1000).toFixed(3);
   return {
     value: { patience, minDelta: delta, losses: shown },
-    display: `${patience} ${delta}\n${epochs}\n${shown.join(" ")}`,
+    display: `${patience} ${delta}\n${shown.join(" ")}`,
   };
 }

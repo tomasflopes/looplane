@@ -15,5 +15,5 @@ export function solve(value: unknown) {
       run = 0;
     }
   }
-  return `${mutations} ${transitions} ${longest}`;
+  return String(mutations * transitions * longest);
 }

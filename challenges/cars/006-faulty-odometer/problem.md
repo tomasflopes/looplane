@@ -16,7 +16,7 @@ You have the odometer readings of a whole fleet. How many kilometres has the fle
 
 ## Input
 
-The first line says how many cars there are. Each line after that is one reading. Readings can have up to 16 digits and none of them contains a 4.
+Each line is one reading. Readings can have up to 16 digits and none of them contains a 4.
 
 ## Output
 
@@ -25,7 +25,6 @@ The total real distance in km. It can be bigger than an [`int`](https://docs.ora
 ## Example 1
 
 ```text
-5
 3
 5
 15
@@ -46,7 +45,6 @@ The total real distance in km. It can be bigger than an [`int`](https://docs.ora
 ## Example 2
 
 ```text
-4
 9
 10
 20

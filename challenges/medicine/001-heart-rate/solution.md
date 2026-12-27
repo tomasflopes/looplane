@@ -25,9 +25,8 @@ The answer is `3`.
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
 int alarms = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNextInt()) {
   int bpm = in.nextInt();
   if (bpm < 60 || bpm > 100) {
     alarms++;
@@ -35,6 +34,8 @@ for (int i = 0; i < n; i++) {
 }
 System.out.println(alarms);
 ```
+
+`hasNextInt()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

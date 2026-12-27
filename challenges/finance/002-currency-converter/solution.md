@@ -28,14 +28,15 @@ The total is 1361 cents, which is 13 euros and 61 cents. The answer is `13.61`.
 ```java
 Scanner in = new Scanner(System.in);
 long rate = Long.parseLong(in.next().replace(".", ""));
-int n = in.nextInt();
 long total = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNext()) {
   long cents = Long.parseLong(in.next().replace(".", ""));
   total += (cents * rate + 5000) / 10000;
 }
 System.out.printf("%d.%02d%n", total / 100, total % 100);
 ```
+
+`hasNext()` is true while there is something left to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

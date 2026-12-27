@@ -29,9 +29,9 @@ const examples: Record<string, { value: unknown; answer: string }> = {
       minDelta: "0.010",
       losses: ["0.900", "0.850", "0.845", "0.830", "0.835", "0.825", "0.821"],
     },
-    answer: "6 4",
+    answer: "24",
   },
-  "ai-004": { value: "The cat saw the dog. A dog, a CAT? No!", answer: "2 6" },
+  "ai-004": { value: "The cat saw the dog. A dog, a CAT? No!", answer: "12" },
   "ai-005": {
     value: {
       kernel: [
@@ -47,7 +47,7 @@ const examples: Record<string, { value: unknown; answer: string }> = {
         [0, 0, 0, 9, 9, 9],
       ],
     },
-    answer: "27 1",
+    answer: "27",
   },
   "ai-006": { value: { gpus: 2, files: [7, 2, 5, 10, 8] }, answer: "18" },
   "basketball-001": { value: ["X", "2", "3", "1", "X", "2"], answer: "8" },
@@ -59,7 +59,7 @@ const examples: Record<string, { value: unknown; answer: string }> = {
       "30 4 9 1 1",
       "10 10 10 10 0",
     ],
-    answer: "4 2",
+    answer: "8",
   },
   "basketball-003": {
     value: [
@@ -69,11 +69,11 @@ const examples: Record<string, { value: unknown; answer: string }> = {
       "2 11:00 H 2",
       "4 00:30 A 2",
     ],
-    answer: "2160 2",
+    answer: "4320",
   },
   "basketball-004": {
     value: ["H 2", "A 3", "SUB 6 1", "H 3", "A 2", "SUB 1 2", "H 2"],
-    answer: "6 3 2 0",
+    answer: "43",
   },
   "basketball-005": {
     value: {
@@ -84,7 +84,7 @@ const examples: Record<string, { value: unknown; answer: string }> = {
         [10, 12, 30, 21],
       ],
     },
-    answer: "1 2 3",
+    answer: "6",
   },
   "basketball-006": { value: [3, 4, 5], answer: "24" },
   "cars-001": {
@@ -123,12 +123,11 @@ const examples: Record<string, { value: unknown; answer: string }> = {
       ],
       vans: [2, 3, 2, 2, 1],
     },
-    answer: "1 2 4",
+    answer: "15",
   },
   "cars-006": { value: ["3", "5", "15", "39", "100"], answer: "136" },
   "cars-007": {
     value: [
-      "8",
       "AB-12-CD",
       "PA-12-TO",
       "BO-34-LA",
@@ -176,7 +175,7 @@ const examples: Record<string, { value: unknown; answer: string }> = {
         "10:02:00 7 FAIL",
       ],
     },
-    answer: "1 10:00:55",
+    answer: "36055",
   },
   "cyber-005": {
     value: {
@@ -187,7 +186,7 @@ const examples: Record<string, { value: unknown; answer: string }> = {
       rowSums: [60, 150],
       colSums: [50, 70, 90],
     },
-    answer: "2 2 32",
+    answer: "10100",
   },
   "f1-001": { value: [92031, 88412, 95120, 90007, 91555], answer: "88412" },
   "f1-002": { value: ["1F", "3", "DNF", "12F", "10F", "2"], answer: "61" },
@@ -198,7 +197,7 @@ const examples: Record<string, { value: unknown; answer: string }> = {
       [30100, 34800, 25100],
       [29950, 34900, 24800],
     ],
-    answer: "2 6",
+    answer: "12",
   },
   "f1-004": {
     value: {
@@ -213,11 +212,11 @@ const examples: Record<string, { value: unknown; answer: string }> = {
       [84500, 84200, 85000, 85600],
       [86000, 82000, 84800, 85400],
     ],
-    answer: "1 3",
+    answer: "103",
   },
   "f1-006": {
     value: { first: 100, duration: "1000", laps: [90, 80, 95] },
-    answer: "11 15",
+    answer: "165",
   },
   "cyber-006": {
     value: { modulus: 33, exponent: "7", messages: [2, 5, 10] },
@@ -226,9 +225,9 @@ const examples: Record<string, { value: unknown; answer: string }> = {
   "football-001": { value: "WWDLW", answer: "10" },
   "football-002": {
     value: ["H2-1", "A0-3", "H1-1", "A2-0", "H0-2"],
-    answer: "0 3",
+    answer: "3000",
   },
-  "football-003": { value: "WWWDL-LWDWL-DWWW", answer: "17 15" },
+  "football-003": { value: "WWWDL-LWDWL-DWWW", answer: "1715" },
   "football-004": {
     value: {
       teams: ["Douro", "Braga", "Avila", "Cadiz"],
@@ -241,7 +240,7 @@ const examples: Record<string, { value: unknown; answer: string }> = {
         "Cadiz 0-1 Douro",
       ],
     },
-    answer: "Avila Cadiz",
+    answer: "27",
   },
   "football-005": {
     value: [
@@ -250,22 +249,22 @@ const examples: Record<string, { value: unknown; answer: string }> = {
       [0, 1, 0, 1],
       [1, 3, 1, 0],
     ],
-    answer: "4 5 2",
+    answer: "40502",
   },
-  "football-006": { value: ["2-1", "1-2", "3-1", "2-2"], answer: "3 3" },
+  "football-006": { value: ["2-1", "1-2", "3-1", "2-2"], answer: "9" },
   "medicine-001": { value: [72, 58, 100, 101, 60, 45], answer: "3" },
   "medicine-002": {
     value: [368, 380, 384, 379, 391, 382, 380, 370],
-    answer: "2 3",
+    answer: "6",
   },
   "medicine-003": {
     value: {
       stock: [3, 4, 2, 5, 1, 1, 0, 2],
       requests: ["A+ 6", "B- 3", "AB+ 10", "O- 2"],
     },
-    answer: "2 1",
+    answer: "3",
   },
-  "medicine-004": { value: "CCATGAAAGGGAAATAGCC", answer: "5 AAA" },
+  "medicine-004": { value: "CCATGAAAGGGAAATAGCC", answer: "10" },
   "medicine-005": {
     value: {
       threshold: 5,
@@ -275,11 +274,11 @@ const examples: Record<string, { value: unknown; answer: string }> = {
         [0, 2, 6, 7],
       ],
     },
-    answer: "2 4",
+    answer: "8",
   },
   "medicine-006": {
     value: { duration: "100", patients: ["4 6", "5 10", "7 9"] },
-    answer: "19 2",
+    answer: "19",
   },
   "mobility-001": { value: [3, 7, 2, 5], answer: "17" },
   "mobility-002": {
@@ -300,7 +299,7 @@ const examples: Record<string, { value: unknown; answer: string }> = {
       buses: ["08:00", "08:10", "08:20"],
       passengers: ["07:55", "07:58", "07:59", "08:05", "08:21"],
     },
-    answer: "23 1",
+    answer: "23",
   },
   "mobility-004": {
     value: {
@@ -322,14 +321,14 @@ const examples: Record<string, { value: unknown; answer: string }> = {
         [2, 2, 8, 5],
       ],
     },
-    answer: "18 1 1",
+    answer: "1818",
   },
   "mobility-006": {
     value: {
       minute: "100",
       lines: ["10 0 1000", "7 2 50", "3 1 500", "25 5 1000"],
     },
-    answer: "2 56",
+    answer: "112",
   },
   "music-001": { value: [200, 185, 3600], answer: "1:06:25" },
   "music-002": {
@@ -337,7 +336,7 @@ const examples: Record<string, { value: unknown; answer: string }> = {
       limit: 100,
       samples: [50, 120, -130, 40, 100, 99, -100, -100, -101, 0],
     },
-    answer: "3 3",
+    answer: "9",
   },
   "music-003": {
     value: { shift: -3, notes: "C Eb F# Bb A" },
@@ -345,7 +344,7 @@ const examples: Record<string, { value: unknown; answer: string }> = {
   },
   "music-004": {
     value: { library: 5, plays: [1, 2, 3, 1, 4, 5, 2, 3] },
-    answer: "3 5",
+    answer: "15",
   },
   "music-005": {
     value: [
@@ -353,7 +352,7 @@ const examples: Record<string, { value: unknown; answer: string }> = {
       [0, 1, 1, 1, 1, 0],
       [2, 2, 0, 1, 0, 0],
     ],
-    answer: "7 4 2",
+    answer: "56",
   },
   "music-006": {
     value: {
@@ -361,16 +360,15 @@ const examples: Record<string, { value: unknown; answer: string }> = {
       plays: "11",
       songs: ["2 100", "3 200", "4 150", "2 50", "1 300"],
     },
-    answer: "2 1500",
+    answer: "3000",
   },
-  "space-001": { value: ["5", "12 40 7 40 19"], answer: "40 2" },
+  "space-001": { value: ["12 40 7 40 19"], answer: "80" },
   "space-002": {
-    value: ["4", "00:00:10 00:01:00 00:01:30 00:05:00"],
-    answer: "210 00:01:30",
+    value: ["00:00:10 00:01:00 00:01:30 00:05:00"],
+    answer: "18900",
   },
   "space-003": {
     value: [
-      "11",
       "1 4",
       "3 5",
       "0 6",
@@ -383,80 +381,63 @@ const examples: Record<string, { value: unknown; answer: string }> = {
       "2 14",
       "12 16",
     ],
-    answer: "4 16",
+    answer: "64",
   },
-  "space-004": { value: ["100", "5", "70 50 80 30 20"], answer: "3" },
+  "space-004": { value: ["100", "70 50 80 30 20"], answer: "3" },
   "space-005": {
-    value: [
-      "3 4",
-      "1 2 3 4",
-      "5 6 7 8",
-      "9 10 11 12",
-      "2",
-      "1 1 2 2",
-      "2 2 3 4",
-    ],
-    answer: "68 54",
+    value: ["1 2 3 4", "5 6 7 8", "9 10 11 12", "", "1 1 2 2", "2 2 3 4"],
+    answer: "3672",
   },
-  "space-006": { value: ["1", "30 2 3 5"], answer: "22 1" },
+  "space-006": { value: ["30 2 3 5"], answer: "22" },
   "gaming-001": { value: ["CCURE"], answer: "127" },
   "gaming-002": {
-    value: ["7", "D 30", "D 50", "H 10", "D 40", "D 80", "H 50", "D 10"],
-    answer: "1 60",
+    value: ["D 30", "D 50", "H 10", "D 40", "D 80", "H 50", "D 10"],
+    answer: "60",
   },
   "gaming-003": {
-    value: ["5", "Ana 50", "Bruno 70", "Ana 30", "Cleo 80", "Bruno 20"],
-    answer: "Bruno 90 3",
+    value: ["Ana 50", "Bruno 70", "Ana 30", "Cleo 80", "Bruno 20"],
+    answer: "270",
   },
   "gaming-004": {
-    value: [
-      "3",
-      "16 64 8",
-      "5",
-      "+ 1 20",
-      "+ 2 64",
-      "+ 3 9",
-      "- 1 10",
-      "- 3 100",
-    ],
-    answer: "5 2",
+    value: ["16 64 8", "+ 1 20", "+ 2 64", "+ 3 9", "- 1 10", "- 3 100"],
+    answer: "10",
   },
-  "gaming-005": { value: ["3 3", "0 5 -1", "2 -1 7", "3 4 1"], answer: "10" },
-  "gaming-006": { value: ["2 3", "3", "20 21 4"], answer: "5 3" },
-  "finance-001": { value: ["4", "1250 -300 -450 2000"], answer: "2500" },
-  "finance-002": { value: ["1.0875", "3", "10.00 2.50 0.01"], answer: "13.61" },
+  "gaming-005": { value: ["0 5 -1", "2 -1 7", "3 4 1"], answer: "10" },
+  "gaming-006": { value: ["2 3", "20 21 4"], answer: "5" },
+  "finance-001": { value: ["1250 -300 -450 2000"], answer: "2500" },
+  "finance-002": { value: ["1.0875", "10.00 2.50 0.01"], answer: "13.61" },
   "finance-003": {
-    value: ["10000", "5", "-4000 -7000 2000 -1000 100"],
-    answer: "2 -900",
+    value: ["10000", "-4000 -7000 2000 -1000 100"],
+    answer: "-900",
   },
   "finance-004": {
-    value: ["2 3", "9", "10 10 10 12 14 9 8 15 16"],
-    answer: "2 4",
+    value: ["2 3", "10 10 10 12 14 9 8 15 16"],
+    answer: "8",
   },
   "finance-005": {
-    value: ["3 5", "10 12 9 15 11", "20 18 17 21 25", "8 7 6 5 4"],
-    answer: "2 8 4",
+    value: ["10 12 9 15 11", "20 18 17 21 25", "8 7 6 5 4"],
+    answer: "64",
   },
-  "finance-006": { value: ["2", "100 10 3", "50 5 4"], answer: "560" },
-  "biology-001": { value: ["ACGTTA"], answer: "2 1 1 2" },
+  "finance-006": { value: ["100 10 3", "50 5 4"], answer: "560" },
+  "biology-001": { value: ["ACGTTA"], answer: "15" },
   "biology-002": { value: ["ATGC"], answer: "GCAT" },
-  "biology-003": { value: ["GAATTC", "GAATTCGAATTC"], answer: "2 1" },
-  "biology-004": { value: ["ACGTACGT", "ACGAACTT"], answer: "2 0 3" },
+  "biology-003": { value: ["GAATTC", "GAATTCGAATTC"], answer: "8" },
+  "biology-004": { value: ["ACGTACGT", "ACGAACAT"], answer: "6" },
   "biology-005": {
-    value: ["3 4", "10 2 4 4", "3 9 9 3", "5 5 1 20"],
-    answer: "3 2 1",
+    value: ["10 2 4 4", "3 9 9 3", "5 5 1 20"],
+    answer: "6",
   },
   "biology-006": {
-    value: ["GATTACA", "3", "1 7", "2 14", "1 1000000000000000000"],
-    answer: "285714285714285715 3",
+    value: ["GATTACA", "1 7", "2 14", "1 1000000000000000000"],
+    answer: "285714285714285715",
   },
   "mobility-007": {
-    value: ["3", "09:00 09:10", "09:05 09:30", "09:10 09:20"],
+    value: ["09:00 09:10", "09:05 09:30", "09:10 09:20"],
     answer: "2",
   },
   "mobility-008": {
-    value: ["4", "08:00 09:00", "08:30 09:30", "09:00 10:00", "09:15 09:45"],
-    answer: "3 2",
+    value: ["08:00 09:00", "08:30 09:30", "09:00 10:00", "09:15 09:45"],
+    answer: "6",
   },
 };
 
@@ -475,7 +456,7 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
         minDelta: "0.000",
         losses: ["0.500", "0.400", "0.400", "0.390", "0.395", "0.392", "0.391"],
       },
-      answer: "7 4",
+      answer: "28",
     },
     {
       value: {
@@ -483,10 +464,10 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
         minDelta: "0.010",
         losses: ["0.900", "0.800", "0.700"],
       },
-      answer: "3 3",
+      answer: "9",
     },
   ],
-  "ai-004": [{ value: '"Hello," said Bob. HELLO bob!', answer: "1 3" }],
+  "ai-004": [{ value: '"Hello," said Bob. HELLO bob!', answer: "3" }],
   "ai-005": [
     {
       value: {
@@ -502,7 +483,7 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
           [4, 5, 6, 7],
         ],
       },
-      answer: "7 0",
+      answer: "7",
     },
     {
       value: {
@@ -518,7 +499,7 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
           [4, 5, 6, 7],
         ],
       },
-      answer: "0 1",
+      answer: "0",
     },
   ],
   "ai-006": [
@@ -533,19 +514,19 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
         "10 10 10 10 10",
         "9 9 9 9 9",
       ],
-      answer: "4 1",
+      answer: "4",
     },
   ],
   "basketball-003": [
     {
       value: ["1 12:00 A 2", "1 06:00 H 3", "3 00:00 A 1", "4 12:00 H 2"],
-      answer: "2520 1",
+      answer: "2520",
     },
   ],
   "basketball-004": [
     {
       value: ["SUB 12 5", "A 3", "SUB 5 1", "H 2", "SUB 1 12", "A 1"],
-      answer: "5 1 1 -4",
+      answer: "-29",
     },
   ],
   "basketball-005": [
@@ -558,7 +539,7 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
           [-1, -1, -1, 50],
         ],
       },
-      answer: "2 4 2",
+      answer: "16",
     },
   ],
   "basketball-006": [{ value: [1, 2, 6], answer: "27" }],
@@ -603,14 +584,13 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
         ],
         vans: [3, 2, 2, 1, 1],
       },
-      answer: "2 2 4",
+      answer: "12",
     },
   ],
   "cars-006": [{ value: ["9", "10", "20", "53"], answer: "74" }],
   "cars-007": [
     {
       value: [
-        "7",
         "ab-12-cd",
         "AB-CD-12",
         "12-AK-34",
@@ -658,7 +638,7 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
           "09:00:40 1 FAIL",
         ],
       },
-      answer: "2 09:00:35",
+      answer: "64870",
     },
     {
       value: {
@@ -666,7 +646,7 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
         window: 10,
         lines: ["09:00:00 1 FAIL", "09:00:10 1 FAIL", "09:00:20 1 OK"],
       },
-      answer: "0 --:--:--",
+      answer: "0",
     },
   ],
   "cyber-005": [
@@ -679,7 +659,7 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
         rowSums: [44, 110],
         colSums: [250, 160],
       },
-      answer: "1 2 64",
+      answer: "10200",
     },
   ],
   "cyber-006": [
@@ -694,7 +674,7 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
         [30000, 29000, 30000],
         [29000, 31000, 29000],
       ],
-      answer: "3 8",
+      answer: "24",
     },
   ],
   "f1-004": [
@@ -723,18 +703,18 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
         [81000, 79000, 80500],
         [79500, 81000, 80000],
       ],
-      answer: "1 1",
+      answer: "101",
     },
   ],
   "f1-006": [
     {
       value: { first: 50, duration: "500", laps: [100, 150] },
-      answer: "4 100",
+      answer: "400",
     },
-    { value: { first: 300, duration: "250", laps: [100] }, answer: "0 250" },
+    { value: { first: 300, duration: "250", laps: [100] }, answer: "0" },
   ],
-  "football-002": [{ value: ["A3-1", "A1-1", "H0-0", "H4-0"], answer: "2 2" }],
-  "football-003": [{ value: "LLLLLLLLLL-WWW", answer: "9 0" }],
+  "football-002": [{ value: ["A3-1", "A1-1", "H0-0", "H4-0"], answer: "2002" }],
+  "football-003": [{ value: "LLLLLLLLLL-WWW", answer: "900" }],
   "football-004": [
     {
       value: {
@@ -746,7 +726,7 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
           "Gaia 0-0 Faro",
         ],
       },
-      answer: "Gaia Elvas",
+      answer: "14",
     },
   ],
   "football-005": [
@@ -756,12 +736,12 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
         [2, 0, 0],
         [1, 3, 0],
       ],
-      answer: "3 4 1",
+      answer: "30401",
     },
   ],
-  "football-006": [{ value: ["0-0", "3-3", "3-0", "1-3"], answer: "2 5" }],
+  "football-006": [{ value: ["0-0", "3-3", "3-0", "1-3"], answer: "10" }],
   "medicine-002": [
-    { value: [380, 379, 385, 390, 370, 380, 380, 380, 380], answer: "3 4" },
+    { value: [380, 379, 385, 390, 370, 380, 380, 380, 380], answer: "12" },
   ],
   "medicine-003": [
     {
@@ -769,12 +749,12 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
         stock: [5, 0, 0, 0, 0, 0, 0, 3],
         requests: ["AB+ 4", "O+ 3", "A- 3"],
       },
-      answer: "2 1",
+      answer: "3",
     },
   ],
   "medicine-004": [
-    { value: "TTATGTAGATGCCC", answer: "2 ATG" },
-    { value: "ATGCTAAGGTGA", answer: "4 AGG" },
+    { value: "TTATGTAGATGCCC", answer: "2" },
+    { value: "ATGCTAAGGTGA", answer: "4" },
   ],
   "medicine-005": [
     {
@@ -786,13 +766,13 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
           [4, 0, 5],
         ],
       },
-      answer: "1 5",
+      answer: "5",
     },
   ],
   "medicine-006": [
     {
       value: { duration: "60", patients: ["6 4", "20 30", "5 7"] },
-      answer: "7 1",
+      answer: "7",
     },
   ],
   "mobility-002": [
@@ -817,7 +797,7 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
         buses: ["09:00", "09:15"],
         passengers: ["08:40", "08:50", "08:55", "08:58", "09:00", "09:20"],
       },
-      answer: "67 1",
+      answer: "67",
     },
   ],
   "mobility-004": [
@@ -842,21 +822,21 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
           [-1, 1, 5],
         ],
       },
-      answer: "12 1 1",
+      answer: "1212",
     },
   ],
   "mobility-006": [
     {
       value: { minute: "30", lines: ["5 0 20", "4 2 100", "6 0 30"] },
-      answer: "2 19",
+      answer: "38",
     },
   ],
   "music-002": [
-    { value: { limit: 50, samples: [-50, 50, 49, -60, 0, 70] }, answer: "3 2" },
+    { value: { limit: 50, samples: [-50, 50, 49, -60, 0, 70] }, answer: "6" },
   ],
   "music-003": [{ value: { shift: 14, notes: "B E Ab" }, answer: "C# F# A#" }],
   "music-004": [
-    { value: { library: 4, plays: [2, 2, 3, 4, 1, 3, 2] }, answer: "3 4" },
+    { value: { library: 4, plays: [2, 2, 3, 4, 1, 3, 2] }, answer: "12" },
   ],
   "music-005": [
     {
@@ -865,82 +845,76 @@ const moreExamples: Record<string, { value: unknown; answer: string }[]> = {
         [1, 1, 1],
         [0, 1, 2],
       ],
-      answer: "6 3 2",
+      answer: "36",
     },
   ],
   "music-006": [
     {
       value: { start: 3, plays: "7", songs: ["1 60", "3 90", "2 120"] },
-      answer: "3 750",
+      answer: "2250",
     },
     {
       value: { start: 1, plays: "2", songs: ["2 100", "3 200", "3 50"] },
-      answer: "2 300",
+      answer: "600",
     },
   ],
   "space-002": [
-    { value: ["3", "01:00:00 01:00:00 02:30:15"], answer: "5415 01:00:00" },
-    { value: ["3", "00:00:00 00:00:20 00:00:40"], answer: "20 00:00:00" },
+    { value: ["01:00:00 01:00:00 02:30:15"], answer: "19494000" },
+    { value: ["00:00:10 00:00:30 00:00:50"], answer: "200" },
   ],
-  "space-003": [{ value: ["3", "0 10", "0 5", "5 10"], answer: "2 10" }],
+  "space-003": [{ value: ["0 10", "0 5", "5 10"], answer: "20" }],
   "space-004": [
-    { value: ["10", "4", "6 6 6 6"], answer: "4" },
-    { value: ["10", "5", "5 5 5 5 5"], answer: "3" },
+    { value: ["10", "6 6 6 6"], answer: "4" },
+    { value: ["10", "5 5 5 5 5"], answer: "3" },
   ],
   "space-005": [
     {
-      value: ["2 2", "3 0", "0 4", "3", "1 1 2 2", "1 2 1 2", "2 2 2 2"],
-      answer: "11 7",
+      value: ["3 0", "0 4", "", "1 1 2 2", "1 2 1 2", "2 2 2 2"],
+      answer: "77",
     },
   ],
   "space-006": [
-    { value: ["2", "30 2 3 5", "10 4 6 10"], answer: "26 1" },
-    { value: ["1", "1000000000000000000 1 1 1"], answer: "49 49" },
+    { value: ["30 2 3 5", "10 4 6 10"], answer: "26" },
+    { value: ["1000000000000000000 1 1 1"], answer: "2401" },
   ],
-  "gaming-002": [
-    { value: ["4", "H 20", "D 100", "D 99", "H 5"], answer: "1 6" },
-  ],
+  "gaming-002": [{ value: ["H 20", "D 100", "D 99", "H 5"], answer: "6" }],
   "gaming-003": [
-    { value: ["2", "Zed 10", "Amy 10"], answer: "Amy 10 2" },
-    { value: ["4", "Rui 5", "Rui 5", "Sara 6", "Sara 3"], answer: "Rui 10 2" },
+    { value: ["Zed 10", "Amy 10"], answer: "20" },
+    { value: ["Rui 5", "Rui 5", "Sara 6", "Sara 3"], answer: "20" },
   ],
-  "gaming-004": [
-    { value: ["1", "10", "3", "+ 1 5", "+ 1 6", "- 1 2"], answer: "2 1" },
-  ],
+  "gaming-004": [{ value: ["10", "+ 1 5", "+ 1 6", "- 1 2"], answer: "2" }],
   "gaming-005": [
-    { value: ["2 2", "0 -1", "-1 0"], answer: "-1" },
-    { value: ["2 3", "1 2 3", "4 5 6"], answer: "16" },
+    { value: ["0 -1", "-1 0"], answer: "-1" },
+    { value: ["1 2 3", "4 5 6"], answer: "16" },
   ],
-  "gaming-006": [{ value: ["1 0", "2", "100 1"], answer: "14 13" }],
-  "finance-002": [{ value: ["0.9000", "2", "1.05 3.30"], answer: "3.92" }],
-  "finance-003": [{ value: ["0", "2", "-100 -50"], answer: "2 -1150" }],
+  "gaming-006": [{ value: ["1 0", "100 1"], answer: "14" }],
+  "finance-002": [{ value: ["0.9000", "1.05 3.30"], answer: "3.92" }],
+  "finance-003": [{ value: ["0", "-100 -50"], answer: "-1150" }],
   "finance-004": [
-    { value: ["1 2", "3", "5 6 4"], answer: "0 0" },
-    { value: ["1 2", "5", "5 4 6 3 7"], answer: "2 3" },
+    { value: ["1 2", "5 6 4"], answer: "0" },
+    { value: ["1 2", "5 4 6 3 7"], answer: "6" },
   ],
-  "finance-005": [{ value: ["2 3", "5 5 5", "1 2 3"], answer: "2 2 3" }],
+  "finance-005": [{ value: ["5 5 5", "1 2 3"], answer: "12" }],
   "finance-006": [
-    { value: ["1", "5 0 4"], answer: "20" },
-    { value: ["1", "1 0 1000000000000000000"], answer: "49" },
+    { value: ["5 0 4"], answer: "20" },
+    { value: ["1 0 1000000000000000000"], answer: "49" },
   ],
   "biology-002": [
     { value: ["AACCG"], answer: "CGGTT" },
     { value: ["GATTACA"], answer: "TGTAATC" },
   ],
   "biology-003": [
-    { value: ["AA", "AAAA"], answer: "3 1" },
-    { value: ["GG", "ACGT"], answer: "0 0" },
+    { value: ["AA", "AAAA"], answer: "6" },
+    { value: ["GG", "ACGT"], answer: "0" },
   ],
-  "biology-004": [{ value: ["AAGG", "GACA"], answer: "3 2 1" }],
-  "biology-005": [{ value: ["2 2", "1 1", "1 1"], answer: "1 1 0" }],
-  "biology-006": [{ value: ["GC", "3", "1 3", "4 4", "2 5"], answer: "4 3" }],
+  "biology-004": [{ value: ["AAGG", "GACA"], answer: "6" }],
+  "biology-005": [{ value: ["1 1", "1 1"], answer: "0" }],
+  "biology-006": [{ value: ["GC", "1 3", "4 4", "2 5"], answer: "4" }],
   "mobility-007": [
-    { value: ["2", "08:00 08:30", "08:30 09:00"], answer: "1" },
-    { value: ["3", "10:00 10:15", "10:00 10:15", "10:00 10:15"], answer: "3" },
+    { value: ["08:00 08:30", "08:30 09:00"], answer: "1" },
+    { value: ["10:00 10:15", "10:00 10:15", "10:00 10:15"], answer: "3" },
   ],
-  "mobility-008": [
-    { value: ["2", "10:00 10:30", "11:00 11:20"], answer: "1 2" },
-  ],
+  "mobility-008": [{ value: ["10:00 10:30", "11:00 11:20"], answer: "2" }],
 };
 
 describe("challenge catalogue", () => {

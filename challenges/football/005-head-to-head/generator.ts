@@ -12,6 +12,6 @@ export function generate(rng: DeterministicRng) {
   );
   return {
     value: goals,
-    display: `${teams}\n${goals.map((row) => row.join(" ")).join("\n")}`,
+    display: goals.map((row) => row.join(" ")).join("\n"),
   };
 }

@@ -10,7 +10,7 @@ For each flight, in order:
 2. If none is free, open a new gate at the end of the arrays.
 3. Mark the gate busy until the flight's departure time: `freeAt[gate] = departure`. Add 1 to its served count.
 
-At the end, the number of gates is how many were opened, and the second number of the answer is how many flights gate 1 served.
+At the end, the number of gates is how many were opened, and `served[0]` is how many flights gate 1 served.
 
 The number of gates stays small, so scanning the gates for every flight is fast enough.
 
@@ -25,18 +25,19 @@ Example 1 in minutes: the flights are `480-540`, `510-570`, `540-600` and `555-5
 | 540-600 | gate 1 (free at 540)                                | gate 1      | 600, 570          |
 | 555-585 | gate 1 until 600 and gate 2 until 570 are both busy | new gate 3  | 600, 570, 585     |
 
-Three gates are open. Gate 1 took the first and the third flight, so it served 2. The answer is `3 2`.
+Three gates are open. Gate 1 took the first and the third flight, so it served 2. The answer is 3 × 2 = `6`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
+String[] times = in.tokens().toArray(String[]::new);
+int n = times.length / 2;      // two times on every line
 int[] freeAt = new int[n];     // freeAt[g]: minute gate g+1 is free again
 int[] served = new int[n];
 int gates = 0;
 for (int i = 0; i < n; i++) {
-  String[] a = in.next().split(":"), d = in.next().split(":");
+  String[] a = times[2 * i].split(":"), d = times[2 * i + 1].split(":");
   int arrival = Integer.parseInt(a[0]) * 60 + Integer.parseInt(a[1]);
   int departure = Integer.parseInt(d[0]) * 60 + Integer.parseInt(d[1]);
 
@@ -54,8 +55,10 @@ for (int i = 0; i < n; i++) {
   freeAt[gate] = departure;
   served[gate]++;
 }
-System.out.println(gates + " " + served[0]);
+System.out.println(gates * served[0]);
 ```
+
+`in.tokens()` hands over everything that is left in the input, so the length of the array tells you how many lines there were.
 
 ## Worth knowing
 

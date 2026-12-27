@@ -12,9 +12,7 @@ Then go through the events:
 - `SUB a b`: set `on[a] = true` and `on[b] = false`. A substitution only changes who is on the court.
 - `H x` or `A x`: a home basket adds `x` to every player on the court and an away basket subtracts `x`. Loop over players 1 to 12 and update the ones with `on[p]`.
 
-At the end, find the highest and lowest scores. Scan from player 1 upwards and replace the best only on a **strictly** larger score, and the worst only on a strictly smaller one. That keeps the lower player number on a tie.
-
-Start both searches at player 1, not at a player who played. Players who never took the court have a score of 0, and they count too.
+At the end, go through the players once more and add up `p * score[p]`. Players who never took the court have a score of 0, so they add nothing.
 
 ## Tracing the example
 
@@ -32,7 +30,7 @@ Example 1 with starters `1 2 3 4 5`:
 
 The scores end as: player 1 is +1, player 2 is 0, players 3 to 5 are +2, player 6 is +3 and players 7 to 12 are 0.
 
-The best is player 6 with 3. The worst score is 0, shared by player 2 and players 7 to 12, and player 2 has the lowest number. The answer is `6 3 2 0`.
+Each score times its player number gives 1 + 0 + 6 + 8 + 10 + 18. The answer is `43`.
 
 ## The code
 
@@ -40,9 +38,8 @@ The best is player 6 with 3. The worst score is 0, shared by player 2 and player
 Scanner in = new Scanner(System.in);
 boolean[] on = new boolean[13];
 int[] score = new int[13];
-for (int i = 0; i < 5; i++) on[in.nextInt()] = true;
-int n = in.nextInt();
-for (int e = 0; e < n; e++) {
+for (int p = 1; p <= 5; p++) on[p] = true;
+while (in.hasNext()) {
   String kind = in.next();
   if (kind.equals("SUB")) {
     int playerIn = in.nextInt(), playerOut = in.nextInt();
@@ -54,13 +51,12 @@ for (int e = 0; e < n; e++) {
     for (int p = 1; p <= 12; p++) if (on[p]) score[p] += change;
   }
 }
-int best = 1, worst = 1;
-for (int p = 2; p <= 12; p++) {
-  if (score[p] > score[best]) best = p;
-  if (score[p] < score[worst]) worst = p;
-}
-System.out.println(best + " " + score[best] + " " + worst + " " + score[worst]);
+int total = 0;
+for (int p = 1; p <= 12; p++) total += p * score[p];
+System.out.println(total);
 ```
+
+`hasNext()` is true while there is something left to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

@@ -8,6 +8,6 @@ export function generate(rng: DeterministicRng) {
   const grid = matrix(rng, rows, cols, 0, 9);
   return {
     value: { threshold, grid },
-    display: `${threshold}\n${rows} ${cols}\n${grid.map((row) => row.join(" ")).join("\n")}`,
+    display: `${threshold}\n${grid.map((row) => row.join(" ")).join("\n")}`,
   };
 }

@@ -21,6 +21,6 @@ function valid(plate: string) {
 }
 
 export function solve(value: unknown) {
-  const plates = (value as string[]).slice(1);
+  const plates = value as string[];
   return String(plates.filter((plate) => !valid(plate)).length);
 }

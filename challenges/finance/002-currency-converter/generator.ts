@@ -10,6 +10,6 @@ export function generate(rng: DeterministicRng) {
   const amounts = Array.from({ length: n }, () =>
     money(rng.nextInt(1, 500000)),
   );
-  const lines = [rate, String(n), amounts.join(" ")];
+  const lines = [rate, amounts.join(" ")];
   return { value: lines, display: lines.join("\n") };
 }

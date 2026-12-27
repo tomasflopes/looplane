@@ -23,17 +23,16 @@ A bright cell can be both a hot spot and an edge cell. Dim cells are never eithe
 
 ## Input
 
-The first line is `T`. The second line has the number of rows and columns. Each line after that is one row of the grid.
+The first line is `T`. Each line after that is one row of the grid.
 
 ## Output
 
-Two numbers separated by a space: the number of hot spots, then the number of edge cells.
+The number of hot spots multiplied by the number of edge cells.
 
 ## Example 1
 
 ```text
 5
-3 4
 5 2 3 3
 1 7 1 8
 0 2 6 7
@@ -49,16 +48,15 @@ Hot spots:
 
 Edge cells: the 5, the 7 in row 2, the 8 and the 6 each have a dim cell directly next to them. The 7 in row 3 only touches the 8, the 6 and the outside of the grid, so it is not an edge cell.
 
-That's 2 hot spots and 4 edge cells. The answer is `2 4`.
+That's 2 hot spots and 4 edge cells. The answer is 2 × 4 = `8`.
 
 ## Example 2
 
 ```text
 4
-3 3
 4 4 0
 0 9 0
 4 0 5
 ```
 
-The bright cells are the two 4s at the top, the 9, the 4 at the bottom left and the 5. Only the 9 is a hot spot: every other bright cell touches the 9, at least diagonally. All five bright cells have a dim direct neighbour, so they are all edge cells. The answer is `1 5`.
+The bright cells are the two 4s at the top, the 9, the 4 at the bottom left and the 5. Only the 9 is a hot spot: every other bright cell touches the 9, at least diagonally. All five bright cells have a dim direct neighbour, so they are all edge cells. The answer is 1 × 5 = `5`.

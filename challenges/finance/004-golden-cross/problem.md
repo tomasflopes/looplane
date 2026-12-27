@@ -10,17 +10,16 @@ Averages are fractions, so compare them without dividing. The short average is a
 
 ## Input
 
-The first line has `S` and `L`. The second line says how many days there are and the third line has the price for each day, in whole cents.
+The first line has `S` and `L`. The second line has the price for each day, in whole cents.
 
 ## Output
 
-Two numbers separated by a space: the number of golden crosses, then the day of the first one (0 if none).
+The number of golden crosses, multiplied by the day of the first one. If there are none, the answer is 0.
 
 ## Example 1
 
 ```text
 2 3
-9
 10 10 10 12 14 9 8 15 16
 ```
 
@@ -34,24 +33,22 @@ Two numbers separated by a space: the number of golden crosses, then the day of 
 | 8   | 15    | 11.5               | 10.67             | yes          | yes                            |
 | 9   | 16    | 15.5               | 13                | yes          | no                             |
 
-There are 2 golden crosses, and the first is on day 4. The answer is `2 4`.
+There are 2 golden crosses, and the first is on day 4. The answer is 2 × 4 = `8`.
 
 ## Example 2
 
 ```text
 1 2
-3
 5 6 4
 ```
 
-On day 2 the short average (6) is above the long one (5.5), but that is the first day with both averages, so it doesn't count. On day 3 the short average (4) is below the long one (5). The answer is `0 0`.
+On day 2 the short average (6) is above the long one (5.5), but that is the first day with both averages, so it doesn't count. On day 3 the short average (4) is below the long one (5). The answer is 0 × 0 = `0`.
 
 ## Example 3
 
 ```text
 1 2
-5
 5 4 6 3 7
 ```
 
-Day 2: 4 against 4.5, not above. Day 3: 6 against 5, above, so golden cross. Day 4: 3 against 4.5, not above. Day 5: 7 against 5, above, so another cross. The answer is `2 3`.
+Day 2: 4 against 4.5, not above. Day 3: 6 against 5, above, so golden cross. Day 4: 3 against 4.5, not above. Day 5: 7 against 5, above, so another cross. The answer is 2 × 3 = `6`.

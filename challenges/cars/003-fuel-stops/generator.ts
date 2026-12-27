@@ -21,6 +21,6 @@ export function generate(rng: DeterministicRng) {
   }
   return {
     value: { length, range, stations },
-    display: `${length} ${range}\n${stations.length}\n${stations.join(" ")}`,
+    display: `${length} ${range}\n${stations.join(" ")}`,
   };
 }

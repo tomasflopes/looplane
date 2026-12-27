@@ -23,15 +23,14 @@ Example 1:
 | 4    | 30 4 9 1 1    | 1      | no             | no             |
 | 5    | 10 10 10 10 0 | 4      | yes            | yes            |
 
-That is 4 double-doubles and 2 triple-doubles. The answer is `4 2`.
+That is 4 double-doubles and 2 triple-doubles. The answer is 4 × 2 = `8`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
 int doubles = 0, triples = 0;
-for (int g = 0; g < n; g++) {
+while (in.hasNextInt()) {
   int tens = 0;
   for (int s = 0; s < 5; s++) {
     if (in.nextInt() >= 10) tens++;
@@ -39,8 +38,10 @@ for (int g = 0; g < n; g++) {
   if (tens >= 2) doubles++;
   if (tens >= 3) triples++;
 }
-System.out.println(doubles + " " + triples);
+System.out.println(doubles * triples);
 ```
+
+`hasNextInt()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

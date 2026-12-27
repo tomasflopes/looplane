@@ -6,7 +6,7 @@ The account started with nothing in it. What is the [balance](https://en.wikiped
 
 ## Input
 
-The first line says how many transactions there are. The second line has the amounts, separated by spaces.
+One line with the amounts, separated by spaces.
 
 ## Output
 
@@ -15,7 +15,6 @@ The final balance in cents.
 ## Example
 
 ```text
-4
 1250 -300 -450 2000
 ```
 

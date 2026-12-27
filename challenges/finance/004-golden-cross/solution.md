@@ -22,16 +22,17 @@ Example 3 has `S = 1`, `L = 2` and prices `5 4 6 3 7`.
 | 4   | 3        | 9       | 6 > 9, no                  | yes      | no                      |
 | 5   | 7        | 10      | 14 > 10, yes               | no       | yes, count 2            |
 
-The answer is `2 3`.
+The answer is 2 × 3 = `6`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
 int shortWindow = in.nextInt(), longWindow = in.nextInt();
-int n = in.nextInt();
-int[] price = new int[n + 1];
-for (int day = 1; day <= n; day++) price[day] = in.nextInt();
+int[] prices = in.tokens().mapToInt(Integer::parseInt).toArray();
+int n = prices.length;
+int[] price = new int[n + 1];    // price[1] is day 1
+for (int day = 1; day <= n; day++) price[day] = prices[day - 1];
 
 long shortSum = 0, longSum = 0;
 int wasAbove = -1;               // -1: no day to compare with yet
@@ -50,8 +51,10 @@ for (int day = 1; day <= n; day++) {
   }
   wasAbove = above;
 }
-System.out.println(crosses + " " + first);
+System.out.println(crosses * first);
 ```
+
+`in.tokens()` hands over everything that is left in the input, so the length of the array tells you how many values there are.
 
 ## Worth knowing
 

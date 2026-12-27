@@ -27,7 +27,7 @@ Waiting delays the car, so it reaches every later light later too. At what time 
 
 ## Input
 
-The first line is the length of the avenue and the second is the number of lights. Each line after that is one light: its position, `g`, `r` and `o`. The lights are listed in the order the car reaches them.
+The first line is the length of the avenue. Each line after that is one light: its position, `g`, `r` and `o`. The lights are listed in the order the car reaches them.
 
 ## Output
 
@@ -37,7 +37,6 @@ The time when the car reaches the end of the avenue.
 
 ```text
 100
-3
 20 10 20 0
 50 15 15 5
 80 5 25 10
@@ -54,7 +53,6 @@ The answer is `130`.
 
 ```text
 60
-2
 10 5 5 0
 30 10 10 3
 ```

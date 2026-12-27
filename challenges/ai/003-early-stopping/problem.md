@@ -18,17 +18,16 @@ Watch out for epochs that are a little better, but not by more than `D`. They ar
 
 ## Input
 
-The first line has `P` and `D`. The second line says how many epochs there are and the third has the validation losses in order.
+The first line has `P` and `D`. The second line has the validation losses in order.
 
 ## Output
 
-Two numbers separated by a space: the epoch where training stopped and the epoch that had the best loss at that point. Epochs are numbered from 1.
+The epoch where training stopped, multiplied by the epoch that had the best loss at that point. Epochs are numbered from 1.
 
 ## Example 1
 
 ```text
 2 0.010
-7
 0.900 0.850 0.845 0.830 0.835 0.825 0.821
 ```
 
@@ -41,24 +40,22 @@ Two numbers separated by a space: the epoch where training stopped and the epoch
 | 5     | 0.835 | worse                   | no           | 0.830     | 1       |
 | 6     | 0.825 | 0.005                   | no           | 0.830     | 2       |
 
-The counter reaches 2 at epoch 6, so training stops there. The best loss came from epoch 4. The answer is `6 4`.
+The counter reaches 2 at epoch 6, so training stops there. The best loss came from epoch 4. The answer is 6 × 4 = `24`.
 
 ## Example 2
 
 ```text
 3 0.000
-7
 0.500 0.400 0.400 0.390 0.395 0.392 0.391
 ```
 
-With `D` at 0, any drop is an improvement, but equal is not. Epoch 2 improves. Epoch 3 only equals it, so the counter goes to 1. Epoch 4 improves and resets it. Epochs 5, 6 and 7 are all above 0.390, so the counter climbs to 3 at epoch 7. The answer is `7 4`.
+With `D` at 0, any drop is an improvement, but equal is not. Epoch 2 improves. Epoch 3 only equals it, so the counter goes to 1. Epoch 4 improves and resets it. Epochs 5, 6 and 7 are all above 0.390, so the counter climbs to 3 at epoch 7. The answer is 7 × 4 = `28`.
 
 ## Example 3
 
 ```text
 5 0.010
-3
 0.900 0.800 0.700
 ```
 
-Every epoch improves, so training never stops early and runs to epoch 3. The answer is `3 3`.
+Every epoch improves, so training never stops early and runs to epoch 3. The answer is 3 × 3 = `9`.

@@ -6,5 +6,5 @@ export function generate(rng: DeterministicRng) {
     const position = rng.nextInt(1, 20);
     return rng.boolean(0.1) ? `${position}F` : String(position);
   });
-  return { value: results, display: `${results.length}\n${results.join(" ")}` };
+  return { value: results, display: results.join(" ") };
 }

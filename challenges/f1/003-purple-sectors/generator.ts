@@ -12,6 +12,6 @@ export function generate(rng: DeterministicRng) {
   );
   return {
     value: grid,
-    display: `${laps}\n${grid.map((row) => row.join(" ")).join("\n")}`,
+    display: grid.map((row) => row.join(" ")).join("\n"),
   };
 }

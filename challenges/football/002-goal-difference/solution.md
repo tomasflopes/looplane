@@ -24,15 +24,14 @@ Example 1:
 | A2-0   | away     | 2          | 0          | 0      | 2        |
 | H0-2   | home     | 0          | 2          | 0      | 2        |
 
-The club scored 6 and conceded 6, so the goal difference is 0. Its away goals are 3 + 0 = 3. The answer is `0 3`.
+The club scored 6 and conceded 6, so the goal difference is 0. Its away goals are 3 + 0 = 3. The answer is 1000 × 3 + 0 = `3000`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
 int difference = 0, awayGoals = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNext()) {
   String match = in.next();
   boolean atHome = match.charAt(0) == 'H';
   String[] score = match.substring(1).split("-");
@@ -43,8 +42,10 @@ for (int i = 0; i < n; i++) {
   difference += scored - conceded;
   if (!atHome) awayGoals += scored;
 }
-System.out.println(difference + " " + awayGoals);
+System.out.println(1000 * awayGoals + difference);
 ```
+
+`hasNext()` is true while there is something left to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

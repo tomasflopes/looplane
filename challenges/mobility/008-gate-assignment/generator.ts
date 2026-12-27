@@ -11,6 +11,5 @@ export function generate(rng: DeterministicRng) {
   const flights = arrivals.map(
     (arrival) => `${clock(arrival)} ${clock(arrival + rng.nextInt(20, 120))}`,
   );
-  const lines = [String(n), ...flights];
-  return { value: lines, display: lines.join("\n") };
+  return { value: flights, display: flights.join("\n") };
 }

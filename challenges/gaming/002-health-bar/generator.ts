@@ -5,6 +5,5 @@ export function generate(rng: DeterministicRng) {
   const events = Array.from({ length: n }, () =>
     rng.boolean(0.6) ? `D ${rng.nextInt(1, 60)}` : `H ${rng.nextInt(1, 40)}`,
   );
-  const lines = [String(n), ...events];
-  return { value: lines, display: lines.join("\n") };
+  return { value: events, display: events.join("\n") };
 }

@@ -1,7 +1,7 @@
 export function solve(value: unknown) {
   let health = 100;
   let deaths = 0;
-  for (const line of (value as string[]).slice(1)) {
+  for (const line of value as string[]) {
     const [kind, amount] = line.split(" ");
     if (kind === "D") {
       health -= Number(amount);
@@ -13,5 +13,5 @@ export function solve(value: unknown) {
       health = Math.min(100, health + Number(amount));
     }
   }
-  return `${deaths} ${health}`;
+  return String(deaths * health);
 }

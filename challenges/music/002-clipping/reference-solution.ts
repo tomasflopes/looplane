@@ -12,5 +12,5 @@ export function solve(value: unknown) {
       run = 0;
     }
   }
-  return `${events} ${longest}`;
+  return String(events * longest);
 }

@@ -17,7 +17,7 @@ Anything that doesn't match one of these layouts exactly is a misread. That incl
 
 ## Input
 
-The first line says how many plates there are. Each line after that is one plate, as the camera read it.
+Each line is one plate, as the camera read it.
 
 ## Output
 
@@ -26,7 +26,6 @@ The number of plates that are not valid.
 ## Example 1
 
 ```text
-6
 AB-12-34
 12-AB-34
 AB-CD-12
@@ -45,7 +44,6 @@ The answer is `3`.
 ## Example 2
 
 ```text
-7
 XZ-34-91
 XZ-34-9
 X1-34-91

@@ -28,5 +28,5 @@ export function generate(rng: DeterministicRng) {
   const lines = val.map(
     (v, i) => `${(trains[i] / 1000).toFixed(3)} ${(v / 100).toFixed(2)}`,
   );
-  return { value: lines, display: `${epochs}\n${lines.join("\n")}` };
+  return { value: lines, display: lines.join("\n") };
 }

@@ -29,16 +29,18 @@ Example 2:
 | 1 and 3 | 1 and 1 | draw        |
 | 2 and 3 | 0 and 3 | team 3 wins |
 
-Team 1 has 2 points, team 2 has 1 and team 3 has 3 + 1 = 4. Team 3 is champion with 4 points and one draw. The answer is `3 4 1`.
+Team 1 has 2 points, team 2 has 1 and team 3 has 3 + 1 = 4. Team 3 is champion with 4 points and one draw. The answer is 10000 × 3 + 100 × 4 + 1 = `30401`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
-int[][] g = new int[n][n];
-for (int i = 0; i < n; i++)
-  for (int j = 0; j < n; j++) g[i][j] = in.nextInt();
+List<int[]> lines = new ArrayList<>();
+while (in.hasNextLine()) {
+  lines.add(Arrays.stream(in.nextLine().split(" ")).mapToInt(Integer::parseInt).toArray());
+}
+int[][] g = lines.toArray(new int[0][]);
+int n = g.length;
 
 int[] points = new int[n], scored = new int[n], conceded = new int[n], draws = new int[n];
 for (int i = 0; i < n; i++)
@@ -60,8 +62,10 @@ for (int t = 1; t < n; t++) {
     best = t;
   }
 }
-System.out.println((best + 1) + " " + points[best] + " " + draws[best]);
+System.out.println(10000 * (best + 1) + 100 * points[best] + draws[best]);
 ```
+
+Every line becomes one row of the grid. Once the lines run out, the size of the list is the number of teams.
 
 ## Worth knowing
 

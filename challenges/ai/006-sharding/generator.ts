@@ -9,6 +9,6 @@ export function generate(rng: DeterministicRng) {
   );
   return {
     value: { gpus, files },
-    display: `${files.length} ${gpus}\n${files.join(" ")}`,
+    display: `${gpus}\n${files.join(" ")}`,
   };
 }

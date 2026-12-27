@@ -26,7 +26,7 @@ Example 1 has capacity 2. In minutes, the buses leave at 480, 490 and 500, and t
 | 490 | 479, 485                    | 11 + 5        |
 | 500 | nobody, 501 has not arrived | 0             |
 
-The total is 23, and one person (the one at 501) is left. The answer is `23 1`.
+The total is 23, and one person (the one at 501) is left. The answer is 23 × 1 = `23`.
 
 ## The code
 
@@ -36,15 +36,19 @@ static int minutes(String time) {
   return Integer.parseInt(parts[0]) * 60 + Integer.parseInt(parts[1]);
 }
 
+static int[] times(String line) {
+  String[] parts = line.split(" ");
+  int[] result = new int[parts.length];
+  for (int i = 0; i < parts.length; i++) result[i] = minutes(parts[i]);
+  return result;
+}
+
 public static void main(String[] args) {
   Scanner in = new Scanner(System.in);
-  int capacity = in.nextInt();
-  int b = in.nextInt();
-  int[] buses = new int[b];
-  for (int i = 0; i < b; i++) buses[i] = minutes(in.next());
-  int p = in.nextInt();
-  int[] arrivals = new int[p];
-  for (int i = 0; i < p; i++) arrivals[i] = minutes(in.next());
+  int capacity = Integer.parseInt(in.nextLine());
+  int[] buses = times(in.nextLine());
+  int[] arrivals = times(in.nextLine());
+  int p = arrivals.length;
 
   int next = 0;
   long wait = 0;
@@ -56,9 +60,11 @@ public static void main(String[] args) {
       seats--;
     }
   }
-  System.out.println(wait + " " + (p - next));
+  System.out.println(wait * (p - next));
 }
 ```
+
+The method `times` turns a whole line into an array of minutes. Its length is the number of times on the line, so nothing has to be counted beforehand.
 
 ## Worth knowing
 

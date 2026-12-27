@@ -29,13 +29,9 @@ Example 1 has scores 3, 4 and 5: 4 + 7 + 13 = 24. Example 2 has scores 1, 2 and 
 ```java
 final long MOD = 1_000_000_007L;
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
-int[] scores = new int[n];
+int[] scores = in.tokens().mapToInt(Integer::parseInt).toArray();
 int max = 0;
-for (int i = 0; i < n; i++) {
-  scores[i] = in.nextInt();
-  max = Math.max(max, scores[i]);
-}
+for (int score : scores) max = Math.max(max, score);
 long[] ways = new long[max + 1];
 ways[0] = 1;
 for (int s = 1; s <= max; s++) {
@@ -48,6 +44,8 @@ long total = 0;
 for (int score : scores) total = (total + ways[score]) % MOD;
 System.out.println(total);
 ```
+
+`in.tokens()` hands over everything that is left in the input, so the length of the array tells you how many values there are.
 
 ## Worth knowing
 

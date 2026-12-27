@@ -6,7 +6,7 @@ Keep two arrays side by side: `names`, the different players seen so far, and `t
 
 For each round, look for the player's name in `names` with a small loop. If it is there, add the points to that position. If not, add a new entry at the end. The number of different players is small, so a plain search is fast enough.
 
-After the log, pick the champion with one pass: a player replaces the current best when their total is **higher**, or when it is equal and their name comes **earlier** alphabetically. `String.compareTo` returns a negative number when the first name comes earlier.
+After the log, find the highest total with one pass over `totals`, and multiply it by the number of players.
 
 ## Tracing the example
 
@@ -20,19 +20,20 @@ Example 1:
 | `Cleo 80`  | Ana, Bruno, Cleo | 80, 70, 80 |
 | `Bruno 20` | Ana, Bruno, Cleo | 80, 90, 80 |
 
-Walking over the three players: Ana is the first best with 80. Bruno has 90, which is higher, so he becomes best. Cleo has 80, which is lower. The champion is Bruno with 90 points among 3 players.
+The highest total is Bruno's 90 and there are 3 players. The answer is 90 × 3 = `270`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
+String[] log = in.tokens().toArray(String[]::new);
+int n = log.length / 2;      // a name and a number on every line
 String[] names = new String[n];
 int[] totals = new int[n];
 int players = 0;
 for (int i = 0; i < n; i++) {
-  String name = in.next();
-  int points = in.nextInt();
+  String name = log[2 * i];
+  int points = Integer.parseInt(log[2 * i + 1]);
   int found = -1;
   for (int p = 0; p < players; p++) {
     if (names[p].equals(name)) found = p;
@@ -45,14 +46,11 @@ for (int i = 0; i < n; i++) {
 }
 
 int best = 0;
-for (int p = 1; p < players; p++) {
-  if (totals[p] > totals[best]
-      || (totals[p] == totals[best] && names[p].compareTo(names[best]) < 0)) {
-    best = p;
-  }
-}
-System.out.println(names[best] + " " + totals[best] + " " + players);
+for (int p = 0; p < players; p++) best = Math.max(best, totals[p]);
+System.out.println(best * players);
 ```
+
+`in.tokens()` hands over everything that is left in the input, so the length of the array tells you how many lines there were.
 
 ## Worth knowing
 

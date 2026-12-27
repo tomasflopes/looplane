@@ -24,16 +24,18 @@ Share 1 of example 1, prices `10 12 9 15 11`:
 
 The profit of share 1 is 6. The same walk gives 8 for share 2 and 0 for share 3.
 
-For the days, the columns add up to `10 + 20 + 8 = 38`, `37`, `32`, `41` and `40`. The largest is 41 on day 4. The answer is `2 8 4`.
+For the days, the columns add up to `10 + 20 + 8 = 38`, `37`, `32`, `41` and `40`. The largest is 41 on day 4. The answer is 2 × 8 × 4 = `64`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int assets = in.nextInt(), days = in.nextInt();
-int[][] price = new int[assets][days];
-for (int a = 0; a < assets; a++)
-  for (int d = 0; d < days; d++) price[a][d] = in.nextInt();
+List<int[]> lines = new ArrayList<>();
+while (in.hasNextLine()) {
+  lines.add(Arrays.stream(in.nextLine().split(" ")).mapToInt(Integer::parseInt).toArray());
+}
+int[][] price = lines.toArray(new int[0][]);
+int assets = price.length, days = price[0].length;
 
 int bestAsset = 0, bestProfit = -1;
 for (int a = 0; a < assets; a++) {
@@ -59,8 +61,10 @@ for (int d = 0; d < days; d++) {
     peakDay = d + 1;
   }
 }
-System.out.println(bestAsset + " " + bestProfit + " " + peakDay);
+System.out.println(bestAsset * bestProfit * peakDay);
 ```
+
+Every line becomes one row of the grid. Once the lines run out, the size of the list is the number of rows and the length of a row is the number of columns.
 
 ## Worth knowing
 

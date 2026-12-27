@@ -32,12 +32,10 @@ The answer is `3`.
 ```java
 Scanner in = new Scanner(System.in);
 int limit = in.nextInt();
-int n = in.nextInt();
-int[] mass = new int[n];
-for (int i = 0; i < n; i++) mass[i] = in.nextInt();
+int[] mass = in.tokens().mapToInt(Integer::parseInt).toArray();
 Arrays.sort(mass);
 
-int low = 0, high = n - 1, trips = 0;
+int low = 0, high = mass.length - 1, trips = 0;
 while (low <= high) {
   if (low < high && mass[low] + mass[high] <= limit) low++;
   high--;
@@ -45,6 +43,8 @@ while (low <= high) {
 }
 System.out.println(trips);
 ```
+
+`in.tokens()` hands over everything that is left in the input, so the length of the array tells you how many values there are.
 
 ## Worth knowing
 

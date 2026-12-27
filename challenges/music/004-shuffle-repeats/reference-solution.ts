@@ -10,5 +10,5 @@ export function solve(value: unknown) {
     last[song] = i;
     longest = Math.max(longest, i - start + 1);
   });
-  return `${repeats} ${longest}`;
+  return String(repeats * longest);
 }

@@ -25,9 +25,8 @@ Only 92031 and 88412 changed the fastest lap. The answer is `88412`.
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
 int fastest = Integer.MAX_VALUE;
-for (int i = 0; i < n; i++) {
+while (in.hasNextInt()) {
   int lap = in.nextInt();
   if (lap < fastest) {
     fastest = lap;
@@ -35,6 +34,8 @@ for (int i = 0; i < n; i++) {
 }
 System.out.println(fastest);
 ```
+
+`hasNextInt()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

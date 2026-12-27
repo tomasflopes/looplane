@@ -30,10 +30,10 @@ The answer is `4`.
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
-int best = 0;
+int best = 0, i = 0;
 long bestVal = Long.MAX_VALUE, bestTrain = Long.MAX_VALUE;
-for (int i = 1; i <= n; i++) {
+while (in.hasNextDouble()) {
+  i++;
   long train = Math.round(in.nextDouble() * 1000);
   long val = Math.round(in.nextDouble() * 1000);
   if (val < bestVal || (val == bestVal && train < bestTrain)) {
@@ -44,6 +44,8 @@ for (int i = 1; i <= n; i++) {
 }
 System.out.println(best);
 ```
+
+`hasNextDouble()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

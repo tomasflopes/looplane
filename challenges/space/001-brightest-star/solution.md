@@ -20,24 +20,26 @@ For `12 40 7 40 19`:
 | 4        | 40         | no, only equal      | 40 at 2     |
 | 5        | 19         | no                  | 40 at 2     |
 
-The answer is `40 2`.
+The answer is 40 × 2 = `80`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
-int best = 0, where = 0;
-for (int i = 1; i <= n; i++) {
+int best = 0, where = 0, i = 0;
+while (in.hasNextInt()) {
+  i++;
   int brightness = in.nextInt();
   if (brightness > best) {
     best = brightness;
     where = i;
   }
 }
-System.out.println(best + " " + where);
+System.out.println(best * where);
 ```
+
+`hasNextInt()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 
-The loop counts `i` from 1, so it is already the position the answer asks for. Each star is read once, so the program takes **O(n)** time.
+`i` goes up by 1 before each star is compared, so it is already the position the answer asks for. Each star is read once, so the program takes **O(n)** time.

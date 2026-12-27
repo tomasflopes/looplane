@@ -33,9 +33,8 @@ Example 3 shows the stuck case. From a reach of 150 you can get to the station a
 Scanner in = new Scanner(System.in);
 int length = in.nextInt();
 int range = in.nextInt();
-int n = in.nextInt();
-int[] stations = new int[n];
-for (int i = 0; i < n; i++) stations[i] = in.nextInt();
+int[] stations = in.tokens().mapToInt(Integer::parseInt).toArray();
+int n = stations.length;
 Arrays.sort(stations);
 
 int reach = range, stops = 0, next = 0;
@@ -55,6 +54,8 @@ while (reach < length) {
 }
 System.out.println(stuck ? -1 : stops);
 ```
+
+`in.tokens()` hands over everything that is left in the input, so the length of the array tells you how many values there are.
 
 ## Worth knowing
 

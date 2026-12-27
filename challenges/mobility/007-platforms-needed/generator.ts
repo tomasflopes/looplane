@@ -9,6 +9,5 @@ export function generate(rng: DeterministicRng) {
     const arrival = rng.nextInt(300, 1080);
     return `${clock(arrival)} ${clock(arrival + rng.nextInt(2, 40))}`;
   });
-  const lines = [String(n), ...trains];
-  return { value: lines, display: lines.join("\n") };
+  return { value: trains, display: trains.join("\n") };
 }

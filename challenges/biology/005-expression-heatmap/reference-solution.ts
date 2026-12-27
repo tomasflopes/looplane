@@ -1,7 +1,7 @@
 export function solve(value: unknown) {
-  const lines = value as string[];
-  const [genes, samples] = lines[0].split(" ").map(Number);
-  const grid = lines.slice(1, genes + 1).map((l) => l.split(" ").map(Number));
+  const grid = (value as string[]).map((l) => l.split(" ").map(Number));
+  const genes = grid.length;
+  const samples = grid[0].length;
   const wins = new Array<number>(genes).fill(0);
   for (let s = 0; s < samples; s++) {
     let best = 0;
@@ -19,5 +19,5 @@ export function solve(value: unknown) {
     const sum = grid[g].reduce((a, b) => a + b, 0);
     for (const value of grid[g]) if (value * samples > 2 * sum) outliers++;
   }
-  return `${distinct} ${top + 1} ${outliers}`;
+  return String(distinct * (top + 1) * outliers);
 }

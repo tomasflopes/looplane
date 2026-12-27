@@ -6,7 +6,7 @@ How many readings set off an alarm?
 
 ## Input
 
-The first line says how many readings there are. The second line has the readings, separated by spaces.
+One line with the readings, separated by spaces.
 
 ## Output
 
@@ -15,7 +15,6 @@ The number of readings that set off an alarm.
 ## Example
 
 ```text
-6
 72 58 100 101 60 45
 ```
 

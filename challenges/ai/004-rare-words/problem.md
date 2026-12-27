@@ -15,7 +15,7 @@ One line of text.
 
 ## Output
 
-Two numbers separated by a space: the words that appear once, then the number of different words.
+The number of words that appear once, multiplied by the number of different words.
 
 ## Example 1
 
@@ -33,7 +33,7 @@ the cat saw the dog a dog a cat no
 | ----- | --- | --- | --- | --- | --- | --- |
 | Count | 2   | 2   | 1   | 2   | 2   | 1   |
 
-There are 6 different words and 2 of them (`saw` and `no`) appear once. The answer is `2 6`.
+There are 6 different words and 2 of them (`saw` and `no`) appear once. The answer is 2 × 6 = `12`.
 
 ## Example 2
 
@@ -41,4 +41,4 @@ There are 6 different words and 2 of them (`saw` and `no`) appear once. The answ
 "Hello," said Bob. HELLO bob!
 ```
 
-The words are `hello said bob hello bob`. The quote at the start is not a word. `hello` and `bob` appear twice each, so only `said` appears once. The answer is `1 3`.
+The words are `hello said bob hello bob`. The quote at the start is not a word. `hello` and `bob` appear twice each, so only `said` appears once. The answer is 1 × 3 = `3`.

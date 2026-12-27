@@ -32,5 +32,5 @@ export function solve(value: unknown) {
     )
       best = t;
   }
-  return `${best + 1} ${points[best]} ${draws[best]}`;
+  return String(10000 * (best + 1) + 100 * points[best] + draws[best]);
 }

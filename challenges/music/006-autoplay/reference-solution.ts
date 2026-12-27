@@ -24,7 +24,7 @@ export function solve(value: unknown) {
   }
   if (BigInt(order.length) >= k) {
     const n = Number(k);
-    return `${order[n - 1]} ${total[n]}`;
+    return String(BigInt(order[n - 1]) * total[n]);
   }
   const tail = firstPlay[song];
   const loop = order.length - tail;
@@ -35,5 +35,5 @@ export function solve(value: unknown) {
   const last = order[tail + ((rest + loop - 1) % loop)];
   const sum =
     total[tail] + laps * loopSeconds + (total[tail + rest] - total[tail]);
-  return `${last} ${sum}`;
+  return String(BigInt(last) * sum);
 }

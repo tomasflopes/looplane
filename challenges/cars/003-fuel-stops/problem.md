@@ -12,7 +12,7 @@ A few things to watch out for:
 
 ## Input
 
-The first line has `L` and `R`. The second line says how many stations there are and the third line has the position of every station, in km from the start.
+The first line has `L` and `R`. The second line has the position of every station, in km from the start.
 
 ## Output
 
@@ -22,7 +22,6 @@ The smallest number of stops, or `-1` if the end can't be reached.
 
 ```text
 500 200
-5
 340 90 420 180 250
 ```
 
@@ -34,7 +33,6 @@ One way to do it with 2 stops: fill up at km 180, so you can now reach km 380. F
 
 ```text
 300 100
-5
 250 50 100 200 150
 ```
 
@@ -44,7 +42,6 @@ A full tank gets you to km 100. Stop at km 100 and you can reach km 200. Stop at
 
 ```text
 400 150
-2
 100 300
 ```
 

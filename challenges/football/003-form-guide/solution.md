@@ -21,7 +21,7 @@ Example 2 is `LLLLLLLLLL-WWW`. Without the `-` there are 13 played matches, with
 | matches 3 to 12 | 3 - 0 + 3 = 6 |
 | matches 4 to 13 | 6 - 0 + 3 = 9 |
 
-The highest form is 9 and the lowest is 0. The answer is `9 0`.
+The highest form is 9 and the lowest is 0. The answer is 100 × 9 + 0 = `900`.
 
 ## The code
 
@@ -42,7 +42,7 @@ for (int i = 10; i < n; i++) {
   max = Math.max(max, form);
   min = Math.min(min, form);
 }
-System.out.println(max + " " + min);
+System.out.println(100 * max + min);
 ```
 
 ## Worth knowing

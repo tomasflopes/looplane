@@ -9,5 +9,5 @@ export function generate(rng: DeterministicRng) {
     readings.push(tenths);
   }
   const shown = readings.map((t) => `${Math.floor(t / 10)}.${t % 10}`);
-  return { value: readings, display: `${count}\n${shown.join(" ")}` };
+  return { value: readings, display: shown.join(" ") };
 }

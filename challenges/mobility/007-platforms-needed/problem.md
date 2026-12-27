@@ -10,7 +10,7 @@ Times are written as `HH:MM`. All trains arrive and leave on the same day.
 
 ## Input
 
-The first line says how many trains there are. Each line after that is one train: its arrival time and its departure time.
+Each line is one train: its arrival time and its departure time.
 
 ## Output
 
@@ -19,7 +19,6 @@ The smallest number of platforms.
 ## Example 1
 
 ```text
-3
 09:00 09:10
 09:05 09:30
 09:10 09:20
@@ -30,7 +29,6 @@ At 09:05 the first two trains are in the station together, so 2 platforms are ne
 ## Example 2
 
 ```text
-2
 08:00 08:30
 08:30 09:00
 ```
@@ -40,7 +38,6 @@ The second train arrives at the same minute the first one leaves, so one platfor
 ## Example 3
 
 ```text
-3
 10:00 10:15
 10:00 10:15
 10:00 10:15

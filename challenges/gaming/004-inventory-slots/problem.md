@@ -10,18 +10,16 @@ What is the largest number of slots in use at any moment (measured after each ev
 
 ## Input
 
-The first line is the number of item types, numbered from 1. The second line has the stack size of each type. The third line says how many events there are. Each line after that is one event.
+The first line has the stack size of each item type. Types are numbered from 1. Each line after that is one event.
 
 ## Output
 
-Two numbers separated by a space: the peak number of slots, then the final number of slots.
+The peak number of slots multiplied by the final number of slots.
 
 ## Example 1
 
 ```text
-3
 16 64 8
-5
 + 1 20
 + 2 64
 + 3 9
@@ -37,17 +35,15 @@ Two numbers separated by a space: the peak number of slots, then the final numbe
 | `- 1 10`  | 10, 64, 9              | 1 + 1 + 2               | 4     |
 | `- 3 100` | 10, 64, 0              | 1 + 1 + 0               | 2     |
 
-The peak is 5 and the final number is 2. The answer is `5 2`.
+The peak is 5 and the final number is 2. The answer is 5 × 2 = `10`.
 
 ## Example 2
 
 ```text
-1
 10
-3
 + 1 5
 + 1 6
 - 1 2
 ```
 
-The player carries 5 items in 1 slot, then 11 items in 2 slots (the second holds just one), then 9 items in 1 slot. The peak is 2 and the end is 1. The answer is `2 1`.
+The player carries 5 items in 1 slot, then 11 items in 2 slots (the second holds just one), then 9 items in 1 slot. The peak is 2 and the end is 1. The answer is 2 × 1 = `2`.

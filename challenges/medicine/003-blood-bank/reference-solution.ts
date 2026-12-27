@@ -13,8 +13,8 @@ export function solve(value: unknown) {
     requests: string[];
   };
   const stock = [...initial];
-  let served = 0;
-  for (const request of requests) {
+  let total = 0;
+  for (const [i, request] of requests.entries()) {
     const [type, units] = request.split(" ");
     let needed = Number(units);
     const self = TYPES.indexOf(type);
@@ -26,7 +26,7 @@ export function solve(value: unknown) {
       stock[t] -= take;
       needed -= take;
     }
-    served++;
+    total += i + 1;
   }
-  return `${served} ${stock[0]}`;
+  return String(total);
 }

@@ -28,25 +28,28 @@ Example 1: plays `1 2 3 1 4 5 2 3`, so positions 0 to 7.
 | 6    | 2    | yes     | 2     | 3 1 4 5 2 | 5      |
 | 7    | 3    | yes     | 3     | 1 4 5 2 3 | 5      |
 
-There are 3 repeats and the longest window is 5. The answer is `3 5`.
+There are 3 repeats and the longest window is 5. The answer is 3 × 5 = `15`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int S = in.nextInt(), n = in.nextInt();
+int S = in.nextInt();
+int[] plays = in.tokens().mapToInt(Integer::parseInt).toArray();
 int[] last = new int[S + 1];
 Arrays.fill(last, -1);
 int repeats = 0, longest = 0, start = 0;
-for (int i = 0; i < n; i++) {
-  int song = in.nextInt();
+for (int i = 0; i < plays.length; i++) {
+  int song = plays[i];
   if (last[song] >= 0) repeats++;
   if (last[song] >= start) start = last[song] + 1;
   last[song] = i;
   longest = Math.max(longest, i - start + 1);
 }
-System.out.println(repeats + " " + longest);
+System.out.println(repeats * longest);
 ```
+
+`in.tokens()` hands over everything that is left in the input, so the length of the array tells you how many values there are.
 
 ## Worth knowing
 

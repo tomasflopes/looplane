@@ -31,9 +31,8 @@ So `2⁷ mod 33 = 29`. The same method gives 14 for `M = 5` and 10 for `M = 10`.
 ```java
 Scanner in = new Scanner(System.in);
 long n = in.nextLong(), exponent = in.nextLong();
-int count = in.nextInt();
 long total = 0;
-for (int i = 0; i < count; i++) {
+while (in.hasNextLong()) {
   long base = in.nextLong() % n;
   long result = 1;
   long e = exponent;
@@ -46,6 +45,8 @@ for (int i = 0; i < count; i++) {
 }
 System.out.println(total);
 ```
+
+`hasNextLong()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

@@ -20,15 +20,14 @@ Example 2: `H 20`, `D 100`, `D 99`, `H 5`.
 | `D 99`  | 100 - 99                     | 1      | 1      |
 | `H 5`   | 1 + 5                        | 6      | 1      |
 
-The answer is `1 6`.
+The answer is 1 × 6 = `6`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
 int health = 100, deaths = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNext()) {
   String kind = in.next();
   int amount = in.nextInt();
   if (kind.equals("D")) {
@@ -41,8 +40,10 @@ for (int i = 0; i < n; i++) {
     health = Math.min(100, health + amount);
   }
 }
-System.out.println(deaths + " " + health);
+System.out.println(deaths * health);
 ```
+
+`hasNext()` is true while there is something left to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

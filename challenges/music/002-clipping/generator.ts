@@ -17,6 +17,6 @@ export function generate(rng: DeterministicRng) {
   }
   return {
     value: { limit, samples },
-    display: `${limit}\n${samples.length}\n${samples.join(" ")}`,
+    display: `${limit}\n${samples.join(" ")}`,
   };
 }

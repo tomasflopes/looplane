@@ -1,7 +1,7 @@
 export function solve(value: unknown) {
-  const lines = value as string[];
-  const [assets, days] = lines[0].split(" ").map(Number);
-  const grid = lines.slice(1, assets + 1).map((l) => l.split(" ").map(Number));
+  const grid = (value as string[]).map((l) => l.split(" ").map(Number));
+  const assets = grid.length;
+  const days = grid[0].length;
   let bestAsset = 0;
   let bestProfit = -1;
   for (let a = 0; a < assets; a++) {
@@ -26,5 +26,5 @@ export function solve(value: unknown) {
       peakDay = d + 1;
     }
   }
-  return `${bestAsset} ${bestProfit} ${peakDay}`;
+  return String(bestAsset * bestProfit * peakDay);
 }

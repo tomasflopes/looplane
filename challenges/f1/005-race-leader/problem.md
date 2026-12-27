@@ -13,16 +13,15 @@ Drivers are numbered from 1, starting with the top row.
 
 ## Input
 
-The first line has the number of drivers (rows) and the number of laps (columns). Each line after that is one driver's lap times.
+A grid with one row per driver and one column per lap. Each line has one driver's lap times.
 
 ## Output
 
-Two numbers separated by a space: the number of lead changes, then the driver who led after the most laps.
+100 × the number of lead changes + the number of the driver who led after the most laps.
 
 ## Example 1
 
 ```text
-3 4
 85000 84000 86000 85500
 84500 84200 85000 85600
 86000 82000 84800 85400
@@ -36,12 +35,11 @@ Here are the running totals after each lap:
 | 2      | 84500       | 168700      | 253700      | 339300      |
 | 3      | 86000       | 168000      | 252800      | 338200      |
 
-Driver 2 leads after lap 1. Driver 3 takes over after lap 2 and stays ahead. That's 1 lead change and driver 3 led after 3 of the 4 laps. The answer is `1 3`.
+Driver 2 leads after lap 1. Driver 3 takes over after lap 2 and stays ahead. That's 1 lead change and driver 3 led after 3 of the 4 laps. The answer is 100 × 1 + 3 = `103`.
 
 ## Example 2
 
 ```text
-3 3
 80000 80000 80000
 81000 79000 80500
 79500 81000 80000
@@ -53,4 +51,4 @@ Driver 2 leads after lap 1. Driver 3 takes over after lap 2 and stays ahead. Tha
 | 2      | 81000       | 160000      | 240500      |
 | 3      | 79500       | 160500      | 240500      |
 
-Driver 3 leads after lap 1. After lap 2, drivers 1 and 2 are tied on 160000, so driver 1, the lower number, leads. Driver 1 is still ahead after lap 3. That's 1 change and driver 1 led after 2 laps. The answer is `1 1`.
+Driver 3 leads after lap 1. After lap 2, drivers 1 and 2 are tied on 160000, so driver 1, the lower number, leads. Driver 1 is still ahead after lap 3. That's 1 change and driver 1 led after 2 laps. The answer is 100 × 1 + 1 = `101`.

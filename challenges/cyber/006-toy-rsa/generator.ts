@@ -23,6 +23,6 @@ export function generate(rng: DeterministicRng) {
   );
   return {
     value: { modulus, exponent: String(exponent), messages },
-    display: `${modulus} ${exponent}\n${messages.length}\n${messages.join(" ")}`,
+    display: `${modulus} ${exponent}\n${messages.join(" ")}`,
   };
 }

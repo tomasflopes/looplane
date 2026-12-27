@@ -8,9 +8,7 @@ Three steps:
 2. **Cut codons.** From that position, take 3 letters at a time with `substring(i, i + 3)` and move `i` forward by 3. Count each codon. Stop right after the first codon that is `TAA`, `TAG` or `TGA`. That codon is part of the gene, so count it first and then leave the loop.
 3. **Find the most common codon.** There are only 4 × 4 × 4 = 64 codons, so an array of 64 counters is enough, with no need for a map. To turn a codon into a position from 0 to 63, read it as a number in base 4 with `A = 0`, `C = 1`, `G = 2`, `T = 3`.
 
-Because `A < C < G < T`, the positions follow the alphabetical order of the codons. When you look for the largest counter from position 0 upwards and only replace the best on a **strictly** larger count, the first of any tied codons wins. That is the alphabetical tie-break.
-
-To turn the winning position back into letters, undo the base-4 step: the first letter is `best / 16`, the second is `best / 4 % 4` and the last is `best % 4`.
+The most common codon appears as many times as the largest counter says. You don't need to know which codon it is.
 
 ## Tracing the example
 
@@ -18,9 +16,9 @@ Example 1: `CCATGAAAGGGAAATAGCC`.
 
 - `indexOf("ATG")` is 2. The cuts are `ATG`, `AAA`, `GGG`, `AAA`, `TAG`.
 - `TAG` is a stop codon, so the gene has 5 codons.
-- The counters are `AAA` 2, and `ATG`, `GGG`, `TAG` 1 each. The largest count belongs to `AAA`.
+- The counters are `AAA` 2, and `ATG`, `GGG`, `TAG` 1 each. The largest count is 2.
 
-The answer is `5 AAA`.
+The answer is 5 × 2 = `10`.
 
 In example 3, `ATGCTAAGGTGA`, the cuts are `ATG`, `CTA`, `AGG`, `TGA`. The letters `TAA` are there, but they straddle two codons, so they don't count as a stop. The gene ends at `TGA`, which gives 4 codons.
 
@@ -48,10 +46,8 @@ public static void main(String[] args) {
   }
 
   int best = 0;
-  for (int c = 1; c < 64; c++) if (counts[c] > counts[best]) best = c;
-  String codon = "" + BASES.charAt(best / 16) + BASES.charAt(best / 4 % 4)
-      + BASES.charAt(best % 4);
-  System.out.println(length + " " + codon);
+  for (int count : counts) best = Math.max(best, count);
+  System.out.println(length * best);
 }
 ```
 

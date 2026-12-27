@@ -11,5 +11,5 @@ export function generate(rng: DeterministicRng) {
     const stay = rng.boolean(0.2) ? rng.nextInt(1, 40) : rng.nextInt(1, 800);
     return `${plate} ${clock(entry)} ${clock(Math.min(1439, entry + stay))}`;
   });
-  return { value: lines, display: `${lines.length}\n${lines.join("\n")}` };
+  return { value: lines, display: lines.join("\n") };
 }

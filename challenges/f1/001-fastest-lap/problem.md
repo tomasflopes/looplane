@@ -4,7 +4,7 @@ A test session has produced hundreds of lap times, all in milliseconds. One minu
 
 ## Input
 
-The first line says how many lap times there are. The second line has the lap times, separated by spaces.
+One line with the lap times, separated by spaces.
 
 ## Output
 
@@ -13,7 +13,6 @@ The fastest lap time.
 ## Example
 
 ```text
-5
 92031 88412 95120 90007 91555
 ```
 

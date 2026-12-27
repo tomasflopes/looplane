@@ -9,29 +9,29 @@ Songs are numbered from 1 to `S`, where `S` is the size of the library.
 
 ## Input
 
-The first line has `S` and the number of plays. The second line has the song number of each play, in order.
+The first line is `S`. The second line has the song number of each play, in order.
 
 ## Output
 
-Two numbers separated by a space: the number of repeats, then the length of the longest fresh stretch.
+The number of repeats multiplied by the length of the longest fresh stretch.
 
 ## Example 1
 
 ```text
-5 8
+5
 1 2 3 1 4 5 2 3
 ```
 
 - The 4th play (song 1), the 7th (song 2) and the 8th (song 3) were all played before. That's 3 repeats.
 - `2 3 1 4 5` has no song twice and is 5 plays long. Adding the next play, song 2, would repeat a song and so would adding the song 1 in front.
 
-The answer is `3 5`.
+The answer is 3 × 5 = `15`.
 
 ## Example 2
 
 ```text
-4 7
+4
 2 2 3 4 1 3 2
 ```
 
-The 2nd play repeats song 2, the 6th repeats song 3 and the 7th repeats song 2 again, so there are 3 repeats. The stretch `2 3 4 1`, from the 2nd play to the 5th, has 4 different songs. The answer is `3 4`.
+The 2nd play repeats song 2, the 6th repeats song 3 and the 7th repeats song 2 again, so there are 3 repeats. The stretch `2 3 4 1`, from the 2nd play to the 5th, has 4 different songs. The answer is 3 × 4 = `12`.

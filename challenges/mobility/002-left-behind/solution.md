@@ -30,9 +30,8 @@ The left-behind column adds up to 1 + 3 = 4.
 ```java
 Scanner in = new Scanner(System.in);
 int capacity = in.nextInt();
-int n = in.nextInt();
 int load = 0, left = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNextInt()) {
   int waiting = in.nextInt();
   int off = in.nextInt();
   load -= off;
@@ -42,6 +41,8 @@ for (int i = 0; i < n; i++) {
 }
 System.out.println(left);
 ```
+
+`hasNextInt()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

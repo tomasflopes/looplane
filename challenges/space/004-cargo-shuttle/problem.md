@@ -6,7 +6,7 @@ Every crate is light enough to fly alone. What is the smallest number of trips n
 
 ## Input
 
-The first line is the limit `L`. The second line says how many crates there are and the third line has their masses, separated by spaces.
+The first line is the limit `L`. The second line has the masses of the crates, separated by spaces.
 
 ## Output
 
@@ -16,7 +16,6 @@ The smallest number of trips.
 
 ```text
 100
-5
 70 50 80 30 20
 ```
 
@@ -26,7 +25,6 @@ Sorted, the masses are 20, 30, 50, 70 and 80. The 80 can go with the 20 (exactly
 
 ```text
 10
-4
 6 6 6 6
 ```
 
@@ -36,7 +34,6 @@ No two crates fit together, since 6 + 6 = 12 is over the limit. Each one flies a
 
 ```text
 10
-5
 5 5 5 5 5
 ```
 

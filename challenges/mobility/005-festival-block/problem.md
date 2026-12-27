@@ -10,17 +10,16 @@ Look at every possible `K` × `K` square that fits inside the grid and has no ro
 
 ## Input
 
-The first line is `K`. The second line has the number of rows and columns. Each line after that is one row of the grid.
+The first line is `K`. Each line after that is one row of the grid.
 
 ## Output
 
-Three numbers separated by spaces: the largest total, then the row and the column of that square's top-left intersection.
+Work out 100 × the row + the column of that square's top-left intersection. Multiply that by the largest total.
 
 ## Example 1
 
 ```text
 2
-3 4
 1 5 2 0
 3 9 -1 4
 2 2 8 5
@@ -31,16 +30,15 @@ A 3 × 4 grid holds six 2 × 2 squares. Four of them include the `-1` in row 2, 
 - top-left at row 1, column 1: 1 + 5 + 3 + 9 = 18
 - top-left at row 2, column 1: 3 + 9 + 2 + 2 = 16
 
-The answer is `18 1 1`.
+The answer is 18 × (100 × 1 + 1) = `1818`.
 
 ## Example 2
 
 ```text
 2
-3 3
 5 1 5
 1 5 1
 -1 1 5
 ```
 
-The square at row 2, column 1 includes the roadworks. The other three squares all total 12: (1, 1) is 5 + 1 + 1 + 5, (1, 2) is 1 + 5 + 5 + 1 and (2, 2) is 5 + 1 + 1 + 5. On a tie we take the smallest row, then the smallest column. The answer is `12 1 1`.
+The square at row 2, column 1 includes the roadworks. The other three squares all total 12: (1, 1) is 5 + 1 + 1 + 5, (1, 2) is 1 + 5 + 5 + 1 and (2, 2) is 5 + 1 + 1 + 5. On a tie we take the smallest row, then the smallest column. The answer is 12 × (100 × 1 + 1) = `1212`.

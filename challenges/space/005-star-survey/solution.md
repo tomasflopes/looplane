@@ -35,31 +35,39 @@ For example `prefix[2][2] = 6 + 3 + 6 - 1 = 14`.
 - Question `1 1 2 2`: `prefix[2][2] = 14`, and the strips above and to the left are 0. The answer is 14.
 - Question `2 2 3 4`: `prefix[3][4] - prefix[1][4] - prefix[3][1] + prefix[1][1] = 78 - 10 - 15 + 1 = 54`.
 
-The total is 14 + 54 = 68 and the largest is 54. The answer is `68 54`.
+The total is 14 + 54 = 68 and the largest is 54. The answer is 68 × 54 = `3672`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int rows = in.nextInt(), cols = in.nextInt();
+List<int[]> lines = new ArrayList<>();
+String line = in.nextLine();
+while (!line.isEmpty()) {
+  lines.add(Arrays.stream(line.split(" ")).mapToInt(Integer::parseInt).toArray());
+  line = in.nextLine();
+}
+int[][] grid = lines.toArray(new int[0][]);
+int rows = grid.length, cols = grid[0].length;
 long[][] prefix = new long[rows + 1][cols + 1];
 for (int r = 1; r <= rows; r++) {
   for (int c = 1; c <= cols; c++) {
-    int stars = in.nextInt();
+    int stars = grid[r - 1][c - 1];
     prefix[r][c] = stars + prefix[r - 1][c] + prefix[r][c - 1] - prefix[r - 1][c - 1];
   }
 }
 
-int questions = in.nextInt();
 long total = 0, largest = 0;
-for (int i = 0; i < questions; i++) {
+while (in.hasNextInt()) {
   int r1 = in.nextInt(), c1 = in.nextInt(), r2 = in.nextInt(), c2 = in.nextInt();
   long sum = prefix[r2][c2] - prefix[r1 - 1][c2] - prefix[r2][c1 - 1] + prefix[r1 - 1][c1 - 1];
   total += sum;
   largest = Math.max(largest, sum);
 }
-System.out.println(total + " " + largest);
+System.out.println(total * largest);
 ```
+
+The loop reads rows until it meets the blank line, and what is left after that is the questions. `hasNextInt()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

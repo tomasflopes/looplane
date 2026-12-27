@@ -18,7 +18,7 @@ where `prefix[i]` is the number of GC bases among the first `i` letters of the m
 count = upTo(r) - upTo(l - 1)
 ```
 
-Compute that for each question and keep the largest, replacing only on a strictly larger count so the first such question stays.
+Compute that for each question and keep the largest.
 
 ## Tracing the example
 
@@ -35,7 +35,7 @@ Question 3, positions 1 to 10¹⁸. Since 10¹⁸ = 142857142857142857 × 7 + 1:
 - `upTo(10¹⁸) = 142857142857142857 × 2 + prefix[1] = 285714285714285714 + 1 = 285714285714285715`
 - `upTo(0) = 0`
 
-So question 3 gives 285714285714285715, the largest. The answer is `285714285714285715 3`.
+So question 3 gives 285714285714285715, the largest. The answer is `285714285714285715`.
 
 ## The code
 
@@ -54,20 +54,17 @@ public static void main(String[] args) {
     prefix[i + 1] = prefix[i] + (base == 'G' || base == 'C' ? 1 : 0);
   }
 
-  int q = in.nextInt();
-  long best = -1;
-  int bestQuery = 0;
-  for (int i = 1; i <= q; i++) {
+  long best = 0;
+  while (in.hasNextLong()) {
     long left = in.nextLong(), right = in.nextLong();
     long count = upTo(right, period, prefix) - upTo(left - 1, period, prefix);
-    if (count > best) {
-      best = count;
-      bestQuery = i;
-    }
+    best = Math.max(best, count);
   }
-  System.out.println(best + " " + bestQuery);
+  System.out.println(best);
 }
 ```
+
+`hasNextLong()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

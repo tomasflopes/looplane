@@ -22,6 +22,6 @@ export function generate(rng: DeterministicRng) {
   }
   return {
     value: { minGames, grid },
-    display: `${minGames}\n${players} ${games}\n${grid.map((row) => row.join(" ")).join("\n")}`,
+    display: `${minGames}\n${grid.map((row) => row.join(" ")).join("\n")}`,
   };
 }

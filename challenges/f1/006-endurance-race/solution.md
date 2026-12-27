@@ -20,19 +20,20 @@ Example 1: `F = 100`, `D = 1000`, plan `90 80 95`.
 - Of the 105 left, the first lap (90) fits, but 170 does not, so `done = 1`.
 - Laps completed: 1 + 3 × 3 + 1 = 11. Time into the next lap: 105 - 90 = 15.
 
-The answer is `11 15`.
+The answer is 11 × 15 = `165`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
 long first = in.nextLong(), d = in.nextLong();
-int n = in.nextInt();
+long[] plan = in.tokens().mapToLong(Long::parseLong).toArray();
+int n = plan.length;
 long[] prefix = new long[n + 1];
-for (int i = 0; i < n; i++) prefix[i + 1] = prefix[i] + in.nextLong();
+for (int i = 0; i < n; i++) prefix[i + 1] = prefix[i] + plan[i];
 
 if (d < first) {
-  System.out.println("0 " + d);
+  System.out.println(0);
   return;
 }
 long left = d - first;
@@ -40,8 +41,10 @@ long full = left / prefix[n];
 long rest = left % prefix[n];
 int done = 0;
 while (done < n && prefix[done + 1] <= rest) done++;
-System.out.println((1 + full * n + done) + " " + (rest - prefix[done]));
+System.out.println((1 + full * n + done) * (rest - prefix[done]));
 ```
+
+`in.tokens()` hands over everything that is left in the input, so the length of the array tells you how many values there are.
 
 ## Worth knowing
 

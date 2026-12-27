@@ -38,9 +38,8 @@ The two add up to 560. In example 3, `N = 10¹⁸` is even, so `(N / 2) × (2 + 
 ```java
 final long MOD = 1_000_000_007L;
 Scanner in = new Scanner(System.in);
-int employees = in.nextInt();
 long total = 0;
-for (int i = 0; i < employees; i++) {
+while (in.hasNextLong()) {
   long start = in.nextLong(), raise = in.nextLong(), months = in.nextLong();
   long paid;
   if (months % 2 == 0) {
@@ -54,6 +53,8 @@ for (int i = 0; i < employees; i++) {
 }
 System.out.println(total);
 ```
+
+`hasNextLong()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

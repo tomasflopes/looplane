@@ -26,16 +26,15 @@ To repair it, work out what that value must have been for its row to add up to t
 
 ## Input
 
-The first line has the number of data rows and data columns, in ordinary decimal. Then come the rows, each with its data values followed by the row checksum. The last line has the column checksums.
+Each line is one row: its data values followed by the row checksum. The last line has the column checksums.
 
 ## Output
 
-The row and column of the damaged value, counting from 1 and its **original** value as two hexadecimal digits in capitals. Separate them with spaces.
+Work out 100 × the row + the column of the damaged value, both counting from 1. Multiply that by the **original** value, in decimal.
 
 ## Example 1
 
 ```text
-2 3
 0A 14 1E 3C
 28 37 3C 96
 32 46 5A
@@ -53,12 +52,11 @@ In decimal, the grid is:
 - Row 1 adds up to 60, which matches. Row 2 adds up to 155, but its checksum says 150.
 - Column 1 adds up to 50 and column 3 to 90, which match. Column 2 adds up to 75, but its checksum says 70.
 
-So the damaged value is in row 2, column 2. It's 5 too big, so it was 55 − 5 = 50, which is `32` in hexadecimal. The answer is `2 2 32`.
+So the damaged value is in row 2, column 2. It's 5 too big, so it was 55 − 5 = 50, which is `32` in hexadecimal. The answer is (100 × 2 + 2) × 50 = `10100`.
 
 ## Example 2
 
 ```text
-2 2
 C8 6E 2C
 32 3C 6E
 FA A0
@@ -73,4 +71,4 @@ In decimal:
 250 160
 ```
 
-Row 1 adds up to 310 and 310 mod 256 is 54, but the checksum says 44. Column 2 adds up to 170, but its checksum says 160. So row 1, column 2 is 10 too big and it was 100, which is `64`. The answer is `1 2 64`.
+Row 1 adds up to 310 and 310 mod 256 is 54, but the checksum says 44. Column 2 adds up to 170, but its checksum says 160. So row 1, column 2 is 10 too big and it was 100. The answer is (100 × 1 + 2) × 100 = `10200`.

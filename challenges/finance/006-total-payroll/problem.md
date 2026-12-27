@@ -8,7 +8,7 @@ The company has many employees and some of them are on contracts of an enormous 
 
 ## Input
 
-The first line says how many employees there are. Each line after that is one employee: `S`, `R` and `N`.
+Each line is one employee: `S`, `R` and `N`.
 
 ## Output
 
@@ -17,7 +17,6 @@ The total paid to all employees, modulo 1,000,000,007.
 ## Example 1
 
 ```text
-2
 100 10 3
 50 5 4
 ```
@@ -27,7 +26,6 @@ The first employee gets 100 + 110 + 120 = 330. The second gets 50 + 55 + 60 + 65
 ## Example 2
 
 ```text
-1
 5 0 4
 ```
 
@@ -36,7 +34,6 @@ With no raise, every month pays 5, for 4 months. The total is 20. The answer is 
 ## Example 3
 
 ```text
-1
 1 0 1000000000000000000
 ```
 

@@ -27,13 +27,5 @@ export function solve(value: unknown) {
         break;
       }
   }
-  if (!flagged) return "0 --:--:--";
-  const clock = [
-    Math.floor(first / 3600),
-    Math.floor((first % 3600) / 60),
-    first % 60,
-  ]
-    .map((n) => String(n).padStart(2, "0"))
-    .join(":");
-  return `${flagged} ${clock}`;
+  return String(flagged ? flagged * first : 0);
 }

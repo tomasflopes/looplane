@@ -11,5 +11,5 @@ export function solve(value: unknown) {
     max = Math.max(max, form);
     min = Math.min(min, form);
   }
-  return `${max} ${min}`;
+  return String(100 * max + min);
 }

@@ -10,6 +10,6 @@ export function generate(rng: DeterministicRng) {
       return price;
     });
   });
-  const lines = [`${assets} ${days}`, ...grid.map((row) => row.join(" "))];
+  const lines = grid.map((row) => row.join(" "));
   return { value: lines, display: lines.join("\n") };
 }

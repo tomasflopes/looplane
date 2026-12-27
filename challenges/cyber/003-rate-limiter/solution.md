@@ -40,11 +40,12 @@ static int seconds(String time) {
 public static void main(String[] args) {
   Scanner in = new Scanner(System.in);
   int limit = in.nextInt();
-  int n = in.nextInt();
+  String[] times = in.tokens().toArray(String[]::new);
+  int n = times.length;
   int[] accepted = new int[n];
   int count = 0, start = 0, rejected = 0;
   for (int i = 0; i < n; i++) {
-    int t = seconds(in.next());
+    int t = seconds(times[i]);
     while (start < count && t - accepted[start] >= 60) start++;
     if (count - start < limit) {
       accepted[count++] = t;
@@ -55,6 +56,8 @@ public static void main(String[] args) {
   System.out.println(rejected);
 }
 ```
+
+`in.tokens()` hands over everything that is left in the input, so the length of the array tells you how many values there are.
 
 ## Worth knowing
 

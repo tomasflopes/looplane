@@ -1,13 +1,12 @@
 id: basketball-003
-version: 4
-minor: 1
+version: 5
 theme: basketball
 sequence: 3
 title: Holding the Lead
 subtitle: Time how long the home team led, from a play-by-play
 difficulty: intermediate
-publishedAt: 2026-12-25T00:00:00Z
+publishedAt: 2026-12-27T00:00:00Z
 input:
   type: string-list
 output:
-  type: text
+  type: integer
