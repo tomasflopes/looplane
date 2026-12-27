@@ -152,6 +152,18 @@ export default async function ChallengePage({
             </section>
           ) : (
             <section className="card p-6">
+              {status.kind === "SOLVED_OLD_VERSION" && (
+                <div className="mb-5 rounded-lg border border-teal-200 bg-teal-50 px-3 py-2 text-sm text-teal-800">
+                  <p className="flex items-center gap-2 font-semibold">
+                    <CheckIcon className="h-4 w-4" />
+                    Solved in an old version
+                  </p>
+                  <p className="mt-1">
+                    This challenge has changed since you solved it. It still
+                    counts as solved, and you can solve the new version too.
+                  </p>
+                </div>
+              )}
               <h2 className="text-xs font-semibold tracking-[0.18em] text-slate-400 uppercase">
                 Submit your answer
               </h2>

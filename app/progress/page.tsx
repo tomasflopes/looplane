@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { CheckIcon } from "@/components/icons";
 import { requireUser } from "@/lib/auth";
+import { currentVersion } from "@/lib/challenges/versions";
 import { database } from "@/lib/container";
 
 export default async function ProgressPage() {
@@ -16,8 +17,19 @@ export default async function ProgressPage() {
   );
   const attemptedCount = new Set(progress.map((p) => p.challengeId)).size;
   const solvedPerChallenge = new Map<string, string>();
+  const currentVersionIds = new Set(
+    themes.flatMap((t) =>
+      t.challenges.map((c) => currentVersion(c.versions)?.id),
+    ),
+  );
+  // A challenge solved in several versions is listed once, as the current one.
   for (const p of progress)
-    if (p.solvedAt) solvedPerChallenge.set(p.challengeId, p.challengeVersionId);
+    if (
+      p.solvedAt &&
+      (!solvedPerChallenge.has(p.challengeId) ||
+        currentVersionIds.has(p.challengeVersionId))
+    )
+      solvedPerChallenge.set(p.challengeId, p.challengeVersionId);
   const solvedVersions = await database.challenges.findVersions([
     ...solvedPerChallenge.values(),
   ]);
@@ -115,6 +127,8 @@ export default async function ProgressPage() {
                       </span>
                       <span className="block text-xs text-slate-500">
                         {v.challenge.theme.name}
+                        {!currentVersionIds.has(v.id) &&
+                          " · Solved in an old version"}
                       </span>
                     </span>
                   </Link>

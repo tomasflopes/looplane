@@ -6,7 +6,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { requireUser } from "@/lib/auth";
 import { currentVersion } from "@/lib/challenges/versions";
 import { database } from "@/lib/container";
-import { getChallengeStatuses, isOpen } from "@/lib/progress";
+import { countsAsSolved, getChallengeStatuses, isOpen } from "@/lib/progress";
 
 export default async function ThemePage({
   params,
@@ -23,8 +23,8 @@ export default async function ThemePage({
     .map((c) => currentVersion(c.versions)?.id)
     .filter((id): id is string => !!id);
   const statuses = await getChallengeStatuses(database, user.id, versionIds);
-  const solved = versionIds.filter(
-    (id) => statuses.get(id)?.kind === "SOLVED",
+  const solved = versionIds.filter((id) =>
+    countsAsSolved(statuses.get(id)),
   ).length;
 
   return (

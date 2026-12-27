@@ -6,16 +6,28 @@ export type ChallengeStatus =
   | { kind: "LOCKED_PREVIOUS_CHALLENGE"; previousChallengeId: string }
   | { kind: "AVAILABLE" }
   | { kind: "SOLVED"; solvedAt: Date }
-  | { kind: "REVEALED"; revealedAt: Date };
+  /** Solved before a new major version came out. Open to be solved again. */
+  | { kind: "SOLVED_OLD_VERSION" }
+  | { kind: "REVEALED"; revealedAt: Date; solvedOldVersion: boolean };
 
 /** Wrong attempts a student needs before they can reveal the walkthrough. */
 export const REVEAL_AFTER_ATTEMPTS = 5;
 
+/** Whether the challenge still takes answers from the student. */
+export const takesAnswers = (status?: ChallengeStatus) =>
+  status?.kind === "AVAILABLE" || status?.kind === "SOLVED_OLD_VERSION";
+
 /** Whether the student can open the challenge page and fetch its input. */
 export const isOpen = (status?: ChallengeStatus) =>
-  status?.kind === "AVAILABLE" ||
+  takesAnswers(status) ||
   status?.kind === "SOLVED" ||
   status?.kind === "REVEALED";
+
+/** Whether the student solved the challenge in any of its versions. */
+export const countsAsSolved = (status?: ChallengeStatus) =>
+  status?.kind === "SOLVED" ||
+  status?.kind === "SOLVED_OLD_VERSION" ||
+  (status?.kind === "REVEALED" && status.solvedOldVersion);
 
 /**
  * Resolve the availability of a single challenge version for a student.
@@ -29,8 +41,10 @@ export const isOpen = (status?: ChallengeStatus) =>
  *   2. A version already solved is solved.
  *   3. A version whose walkthrough the student revealed is revealed. It stays
  *      open to read, but takes no more answers.
- *   4. The first challenge of a theme is always available.
- *   5. Every later challenge requires the previous challenge of the same theme
+ *   4. A challenge solved in another version is open and shown as solved in an
+ *      old version, so a new version does not hide the earlier work.
+ *   5. The first challenge of a theme is always available.
+ *   6. Every later challenge requires the previous challenge of the same theme
  *      to be finished (solved or revealed), in ANY of its versions. Otherwise
  *      publishing a v2 would re-lock everything after it for students who had
  *      already got past it. Revealing counts so that one challenge a student
@@ -90,6 +104,12 @@ export async function getChallengeStatuses(
       .map((v) => previousOf(v)?.id)
       .filter((id): id is string => Boolean(id)),
   );
+  // Checked after the current version's own solve, so for a version that is
+  // not solved this means "solved in another version".
+  const solvedInAnyVersion = await repositories.progress.solvedChallengeIds(
+    studentId,
+    versions.map((v) => v.challengeId),
+  );
 
   for (const version of versions) {
     if (version.publishedAt > now) {
@@ -108,7 +128,12 @@ export async function getChallengeStatuses(
       statuses.set(version.id, {
         kind: "REVEALED",
         revealedAt: own.revealedAt,
+        solvedOldVersion: solvedInAnyVersion.has(version.challengeId),
       });
+      continue;
+    }
+    if (solvedInAnyVersion.has(version.challengeId)) {
+      statuses.set(version.id, { kind: "SOLVED_OLD_VERSION" });
       continue;
     }
     if (version.challenge.sequence === 1) {
