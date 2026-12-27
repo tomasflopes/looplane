@@ -22,17 +22,16 @@ Example 1 has four laps.
 | 3   | 90000    | 90000           | no, equal      | 2                            |
 | 4   | 89650    | 90000           | yes            | 3                            |
 
-That is 2 personal bests and 3 + 1 + 1 + 1 = 6 purple sectors, so the answer is `2 6`.
+That is 2 personal bests and 3 + 1 + 1 + 1 = 6 purple sectors, so the answer is 2 × 6 = `12`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int laps = in.nextInt();
 int[] bestSector = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE};
 int bestLap = Integer.MAX_VALUE;
 int pbLaps = 0, purple = 0;
-for (int i = 0; i < laps; i++) {
+while (in.hasNextInt()) {
   int[] sector = {in.nextInt(), in.nextInt(), in.nextInt()};
   int total = sector[0] + sector[1] + sector[2];
   if (total < bestLap) {
@@ -46,8 +45,10 @@ for (int i = 0; i < laps; i++) {
     }
   }
 }
-System.out.println(pbLaps + " " + purple);
+System.out.println(pbLaps * purple);
 ```
+
+`hasNextInt()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

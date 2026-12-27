@@ -10,6 +10,6 @@ export function generate(rng: DeterministicRng) {
   );
   return {
     value: { stock, requests },
-    display: `${stock.join(" ")}\n${requests.length}\n${requests.join("\n")}`,
+    display: `${stock.join(" ")}\n${requests.join("\n")}`,
   };
 }

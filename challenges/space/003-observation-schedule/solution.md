@@ -20,17 +20,18 @@ Example 2 has requests `0 10`, `0 5` and `5 10`. Sorted by end, the order is `0 
 | 5 10    | 5           | yes, touching is fine    | yes     | 10         |
 | 0 10    | 10          | no, 0 is before 10       | no      | 10         |
 
-Two requests were served and the last one ended at minute 10. The answer is `2 10`.
+Two requests were served and the last one ended at minute 10. The answer is 2 × 10 = `20`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
+int[] minutes = in.tokens().mapToInt(Integer::parseInt).toArray();
+int n = minutes.length / 2;      // two numbers on every line
 int[] start = new int[n], end = new int[n];
 for (int i = 0; i < n; i++) {
-  start[i] = in.nextInt();
-  end[i] = in.nextInt();
+  start[i] = minutes[2 * i];
+  end[i] = minutes[2 * i + 1];
 }
 
 Integer[] order = new Integer[n];
@@ -44,11 +45,13 @@ for (int i : order) {
     free = end[i];
   }
 }
-System.out.println(count + " " + free);
+System.out.println(count * free);
 ```
+
+`in.tokens()` hands over everything that is left in the input, so the length of the array tells you how many lines there were.
 
 ## Worth knowing
 
-`order` is an `Integer[]` and not an `int[]` because `Arrays.sort` takes a comparator only for objects. After the loop `free` holds the end of the last served request, which is the second number of the answer.
+`order` is an `Integer[]` and not an `int[]` because `Arrays.sort` takes a comparator only for objects. After the loop `free` holds the end of the last served request, which is the other factor of the answer.
 
 Sorting costs **O(n log n)** and the pass after it **O(n)**. Trying every combination of requests would grow much faster than that.

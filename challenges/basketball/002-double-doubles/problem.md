@@ -9,16 +9,15 @@ Any of the five stats can count, including steals and blocks. A triple-double al
 
 ## Input
 
-The first line says how many games there are. Each line after that is one game: points, rebounds, assists, steals and blocks.
+Each line is one game: points, rebounds, assists, steals and blocks.
 
 ## Output
 
-Two numbers separated by a space: the number of double-doubles, then the number of triple-doubles.
+The number of double-doubles multiplied by the number of triple-doubles.
 
 ## Example 1
 
 ```text
-5
 25 10 3 1 0
 12 11 10 0 1
 9 15 12 2 1
@@ -34,12 +33,11 @@ Two numbers separated by a space: the number of double-doubles, then the number 
 | 4    | 30                  | no             | no             |
 | 5    | 10, 10, 10, 10      | yes            | yes            |
 
-The answer is `4 2`.
+The answer is 4 × 2 = `8`.
 
 ## Example 2
 
 ```text
-5
 10 10 0 0 0
 9 10 10 0 0
 0 0 0 10 10
@@ -47,4 +45,4 @@ The answer is `4 2`.
 9 9 9 9 9
 ```
 
-Games 1 to 4 are double-doubles. Game 2 still is one even though the points are 9 and game 3 counts with just steals and blocks. Only game 4 is a triple-double. Game 5 has no stat that reaches 10. The answer is `4 1`.
+Games 1 to 4 are double-doubles. Game 2 still is one even though the points are 9 and game 3 counts with just steals and blocks. Only game 4 is a triple-double. Game 5 has no stat that reaches 10. The answer is 4 × 1 = `4`.

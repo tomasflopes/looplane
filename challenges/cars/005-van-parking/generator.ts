@@ -11,6 +11,6 @@ export function generate(rng: DeterministicRng) {
   );
   return {
     value: { grid, vans },
-    display: `${floors} ${spaces}\n${grid.map((row) => row.join(" ")).join("\n")}\n${vans.length}\n${vans.join(" ")}`,
+    display: `${grid.map((row) => row.join(" ")).join("\n")}\n\n${vans.join(" ")}`,
   };
 }

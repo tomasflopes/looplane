@@ -5,5 +5,5 @@ export function generate(rng: DeterministicRng) {
     const side = rng.boolean(0.5) ? "H" : "A";
     return `${side}${rng.nextInt(0, 4)}-${rng.nextInt(0, 4)}`;
   });
-  return { value: matches, display: `${matches.length}\n${matches.join(" ")}` };
+  return { value: matches, display: matches.join(" ") };
 }

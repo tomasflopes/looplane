@@ -9,6 +9,6 @@ export function generate(rng: DeterministicRng) {
   );
   return {
     value: grid,
-    display: `${drivers} ${laps}\n${grid.map((row) => row.join(" ")).join("\n")}`,
+    display: grid.map((row) => row.join(" ")).join("\n"),
   };
 }

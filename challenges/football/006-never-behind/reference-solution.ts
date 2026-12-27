@@ -19,5 +19,5 @@ export function solve(value: unknown) {
       bestWays = w;
     }
   });
-  return `${best} ${bestWays}`;
+  return String(BigInt(best) * bestWays);
 }

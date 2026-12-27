@@ -10,7 +10,7 @@ Everything is easier once the bytes are plain integers. `Integer.parseInt(text, 
 
 Subtraction can go below zero, and Java's `%` can then return a negative number. The pattern `((x % 256) + 256) % 256` always lands between 0 and 255.
 
-At the end, `String.format("%02X", value)` writes the number as two capital hex digits, with a leading zero if needed.
+At the end, combine the position and the original value into one number, remembering that rows and columns count from 1.
 
 ## Tracing the example
 
@@ -25,24 +25,26 @@ Example 1 in decimal:
 
 - Row 1 sums to 60, which matches. Row 2 sums to 155 and its checksum is 150, so row 2 is wrong. The error is 155 - 150 = 5.
 - Columns 1 and 3 match. Column 2 sums to 75 and its checksum is 70, so column 2 is wrong.
-- The damaged value is row 2, column 2, currently 55. The original is 55 - 5 = 50, which is `32` in hex.
+- The damaged value is row 2, column 2, currently 55. The original is 55 - 5 = 50.
 
-The answer is `2 2 32`.
+The answer is (100 × 2 + 2) × 50 = `10100`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int rows = in.nextInt();
-int cols = in.nextInt();
+List<String[]> lines = new ArrayList<>();
+while (in.hasNextLine()) lines.add(in.nextLine().split(" "));
+int rows = lines.size() - 1;            // the last line is the column checksums
+int cols = lines.get(rows).length;
 int[][] data = new int[rows][cols];
 int[] rowSum = new int[rows];
 for (int r = 0; r < rows; r++) {
-  for (int c = 0; c < cols; c++) data[r][c] = Integer.parseInt(in.next(), 16);
-  rowSum[r] = Integer.parseInt(in.next(), 16);
+  for (int c = 0; c < cols; c++) data[r][c] = Integer.parseInt(lines.get(r)[c], 16);
+  rowSum[r] = Integer.parseInt(lines.get(r)[cols], 16);
 }
 int[] colSum = new int[cols];
-for (int c = 0; c < cols; c++) colSum[c] = Integer.parseInt(in.next(), 16);
+for (int c = 0; c < cols; c++) colSum[c] = Integer.parseInt(lines.get(rows)[c], 16);
 
 int badRow = -1, badCol = -1, rowTotal = 0;
 for (int r = 0; r < rows; r++) {
@@ -61,12 +63,13 @@ for (int c = 0; c < cols; c++) {
 
 int error = ((rowTotal - rowSum[badRow]) % 256 + 256) % 256;
 int original = ((data[badRow][badCol] - error) % 256 + 256) % 256;
-System.out.println((badRow + 1) + " " + (badCol + 1) + " "
-    + String.format("%02X", original));
+System.out.println((100 * (badRow + 1) + badCol + 1) * original);
 ```
+
+Reading all the lines first is what gives you the size of the grid: the last line has one checksum per column, and every line before it is a data row.
 
 ## Worth knowing
 
-Example 2 shows the wrap-around. Row 1 sums to 310, and 310 mod 256 = 54, but the checksum is 44. So the error is 10, and the damaged value 110 becomes 100, which is `64`.
+Example 2 shows the wrap-around. Row 1 sums to 310, and 310 mod 256 = 54, but the checksum is 44. So the error is 10, and the damaged value 110 becomes 100.
 
 Real error-correcting codes, such as the ones in memory chips and QR codes, are built on this same idea of redundancy. The work here is **O(rows × cols)**.

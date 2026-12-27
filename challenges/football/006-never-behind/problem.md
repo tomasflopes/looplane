@@ -14,16 +14,15 @@ For each final score, count the goal orders in which the home team was never beh
 
 ## Input
 
-The first line says how many matches there are. The second line has the final scores, written as `home-away`, separated by spaces. No team scored more than 30 goals.
+One line with the final scores, written as `home-away` and separated by spaces. No team scored more than 30 goals.
 
 ## Output
 
-Two numbers separated by a space: the number of the match with the most such orders and that count. Matches are numbered from 1. On a tie, pick the earliest match. The counts can be very big, so use a [`long`](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html).
+The number of the match with the most such orders, multiplied by that count. Matches are numbered from 1. On a tie, pick the earliest match. The numbers can be very big, so use a [`long`](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html).
 
 ## Example 1
 
 ```text
-4
 2-1 1-2 3-1 2-2
 ```
 
@@ -32,12 +31,11 @@ Two numbers separated by a space: the number of the match with the most such ord
 - 3-1: of the 4 possible orders, only `A H H H` has the home team behind, so 3.
 - 2-2: `H H A A` and `H A H A`. Every other order puts the away team ahead at some point, so 2.
 
-Match 3 has the most. The answer is `3 3`.
+Match 3 has the most. The answer is 3 × 3 = `9`.
 
 ## Example 2
 
 ```text
-4
 0-0 3-3 3-0 1-3
 ```
 
@@ -46,4 +44,4 @@ Match 3 has the most. The answer is `3 3`.
 - 3-0: only `HHH`, so 1.
 - 1-3: 0.
 
-The answer is `2 5`.
+The answer is 2 × 5 = `10`.

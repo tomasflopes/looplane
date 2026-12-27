@@ -1,13 +1,12 @@
 id: space-001
-version: 1
-minor: 1
+version: 2
 theme: space
 sequence: 1
 title: Brightest Star
 subtitle: Find the highest brightness and where it is
 difficulty: beginner
-publishedAt: 2026-12-25T00:00:00Z
+publishedAt: 2026-12-27T00:00:00Z
 input:
   type: integer-list
 output:
-  type: text
+  type: integer

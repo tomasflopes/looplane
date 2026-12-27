@@ -9,7 +9,7 @@ The bus company wants to know how many people were left behind over the whole ro
 
 ## Input
 
-The first line is `C`, the bus's capacity. The second line says how many stops there are. Each line after that is one stop: how many people are waiting there, then how many passengers get off. Nobody ever gets off who wasn't on the bus.
+The first line is `C`, the bus's capacity. Each line after that is one stop: how many people are waiting there, then how many passengers get off. Nobody ever gets off who wasn't on the bus.
 
 ## Output
 
@@ -19,7 +19,6 @@ The total number of people left behind.
 
 ```text
 10
-4
 6 0
 7 2
 3 5
@@ -38,7 +37,6 @@ The total number of people left behind.
 ## Example 2
 
 ```text
-5
 5
 3 0
 4 1

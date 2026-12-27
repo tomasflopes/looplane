@@ -13,6 +13,6 @@ export function generate(rng: DeterministicRng) {
   const duration = String(huge(rng));
   return {
     value: { first, duration, laps },
-    display: `${first} ${duration}\n${laps.length}\n${laps.join(" ")}`,
+    display: `${first} ${duration}\n${laps.join(" ")}`,
   };
 }

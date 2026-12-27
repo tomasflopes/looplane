@@ -1,4 +1,3 @@
-const hex = (n: number) => n.toString(16).toUpperCase().padStart(2, "0");
 const sum = (values: number[]) => values.reduce((total, v) => total + v, 0);
 
 export function solve(value: unknown) {
@@ -13,5 +12,5 @@ export function solve(value: unknown) {
   );
   const error = (sum(data[row]) - rowSums[row]) % 256;
   const original = (data[row][col] - error + 512) % 256;
-  return `${row + 1} ${col + 1} ${hex(original)}`;
+  return String((100 * (row + 1) + col + 1) * original);
 }

@@ -16,7 +16,7 @@ Each result is written in one of three ways:
 
 ## Input
 
-The first line says how many races there are. The second line has the results, separated by spaces.
+One line with the results, separated by spaces.
 
 ## Output
 
@@ -25,7 +25,6 @@ The driver's total number of points.
 ## Example 1
 
 ```text
-6
 1F 3 DNF 12F 10F 2
 ```
 
@@ -43,7 +42,6 @@ Race by race:
 ## Example 2
 
 ```text
-5
 DNF 11F 5F 10 1
 ```
 

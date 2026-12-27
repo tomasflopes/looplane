@@ -4,7 +4,7 @@
 
 Make four counters, one per base, and go through the strand one letter at a time. For each letter, add 1 to the matching counter. A `switch` on the character picks the right counter.
 
-The four counts always add up to the length of the strand, which is a quick way to check your program.
+The four counts always add up to the length of the strand, which is a quick way to check your program. At the end, combine them into the one number the statement asks for.
 
 ## Tracing the example
 
@@ -20,7 +20,7 @@ For `ACGTTA`:
 | T      | 1   | 1   | 1   | 2   |
 | A      | 2   | 1   | 1   | 2   |
 
-The answer is `2 1 1 2`.
+The answer is 2 × 1 + 1 × 2 + 1 × 3 + 2 × 4 = `15`.
 
 ## The code
 
@@ -37,7 +37,7 @@ for (char base : strand.toCharArray()) {
     default -> { }
   }
 }
-System.out.println(a + " " + c + " " + g + " " + t);
+System.out.println(a + 2 * c + 3 * g + 4 * t);
 ```
 
 ## Worth knowing

@@ -6,5 +6,5 @@ export function generate(rng: DeterministicRng) {
     const away = rng.boolean(0.15) ? rng.nextInt(0, 30) : rng.nextInt(0, home);
     return `${home}-${away}`;
   });
-  return { value: matches, display: `${matches.length}\n${matches.join(" ")}` };
+  return { value: matches, display: matches.join(" ") };
 }

@@ -8,7 +8,7 @@ Walk through the messages and keep the previous message's time. For every messag
 
 The longest starts at `-1`, so even a gap of 0 seconds replaces it.
 
-To print the start time, split the seconds back up: `seconds / 3600` hours, `seconds / 60 % 60` minutes and `seconds % 60` seconds. `printf` with `%02d` pads each part with a zero.
+The answer is the length times the start. It can be bigger than an `int` holds, so multiply as `long`.
 
 ## Tracing the example
 
@@ -21,28 +21,29 @@ Example 1, in seconds: `10 60 90 300`.
 | 3       | 90   | 30                 | 50, began at 10  |
 | 4       | 300  | 210                | 210, began at 90 |
 
-90 seconds is 0 hours, 1 minute and 30 seconds, so the answer is `210 00:01:30`.
+The longest silence is 210 seconds and it began at 90, so the answer is 210 × 90 = `18900`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
-int previous = 0, longest = -1, began = 0;
-for (int i = 0; i < n; i++) {
+int previous = -1, longest = -1, began = 0;
+while (in.hasNext()) {
   String[] part = in.next().split(":");
   int time = Integer.parseInt(part[0]) * 3600
       + Integer.parseInt(part[1]) * 60
       + Integer.parseInt(part[2]);
-  if (i > 0 && time - previous > longest) {
+  if (previous >= 0 && time - previous > longest) {
     longest = time - previous;
     began = previous;
   }
   previous = time;
 }
-System.out.printf("%d %02d:%02d:%02d%n", longest, began / 3600, began / 60 % 60, began % 60);
+System.out.println((long) longest * began);
 ```
+
+`hasNext()` is true while there is something left to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 
-The first message has nothing before it, so the `i > 0` test keeps it from producing a silence. Using `>` and not `>=` is what picks the earliest silence in example 3. Every message is read once: **O(n)** time.
+The first message has nothing before it, so `previous` starts at `-1` and the `previous >= 0` test keeps that message from producing a silence. Using `>` and not `>=` is what picks the earliest silence in example 3. Every message is read once: **O(n)** time.

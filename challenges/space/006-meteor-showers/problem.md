@@ -13,36 +13,33 @@ The observatory has many such questions. The answers get large, so give each tot
 
 ## Input
 
-The first line says how many questions there are. Each line after that is one question: `D`, `a`, `b` and `c`.
+Each line is one question: `D`, `a`, `b` and `c`.
 
 ## Output
 
-Two numbers separated by a space: the total of the answers to the first kind of question over all lines, then the total for the second kind, both modulo 1,000,000,007.
+The two totals multiplied together: the one for the first kind of question over all lines, and the one for the second kind. Take each total modulo 1,000,000,007 first, but not the product. It fits in a `long`.
 
 ## Example 1
 
 ```text
-1
 30 2 3 5
 ```
 
-In the first 30 days, the showers are visible on every day that is a multiple of 2, 3 or 5. That's 22 days: all the days except 1, 7, 11, 13, 17, 19, 23 and 29. Only day 30 is a multiple of all three. The answer is `22 1`.
+In the first 30 days, the showers are visible on every day that is a multiple of 2, 3 or 5. That's 22 days: all the days except 1, 7, 11, 13, 17, 19, 23 and 29. Only day 30 is a multiple of all three. The answer is 22 × 1 = `22`.
 
 ## Example 2
 
 ```text
-2
 30 2 3 5
 10 4 6 10
 ```
 
-The first line gives 22 and 1 as before. For the second line, the showers are visible on days 4, 6, 8 and 10, which is 4 days. They are never all visible together, since that would need a multiple of 60. The totals are 22 + 4 = 26 and 1 + 0 = 1. The answer is `26 1`.
+The first line gives 22 and 1 as before. For the second line, the showers are visible on days 4, 6, 8 and 10, which is 4 days. They are never all visible together, since that would need a multiple of 60. The totals are 22 + 4 = 26 and 1 + 0 = 1. The answer is 26 × 1 = `26`.
 
 ## Example 3
 
 ```text
-1
 1000000000000000000 1 1 1
 ```
 
-All three showers are visible every day, so both counts are 10¹⁸. The remainder of 10¹⁸ after dividing by 1,000,000,007 is 49. The answer is `49 49`.
+All three showers are visible every day, so both counts are 10¹⁸. The remainder of 10¹⁸ after dividing by 1,000,000,007 is 49. The answer is 49 × 49 = `2401`.

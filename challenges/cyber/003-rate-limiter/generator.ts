@@ -15,6 +15,6 @@ export function generate(rng: DeterministicRng) {
   }
   return {
     value: { limit, times: times.map(clock) },
-    display: `${limit}\n${times.length}\n${times.map(clock).join("\n")}`,
+    display: `${limit}\n${times.map(clock).join("\n")}`,
   };
 }

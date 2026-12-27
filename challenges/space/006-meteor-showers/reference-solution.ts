@@ -3,7 +3,7 @@ const gcd = (a: bigint, b: bigint): bigint => (b === 0n ? a : gcd(b, a % b));
 const lcm = (a: bigint, b: bigint) => (a / gcd(a, b)) * b;
 
 export function solve(value: unknown) {
-  const lines = (value as string[]).slice(1);
+  const lines = value as string[];
   let any = 0n;
   let all = 0n;
   for (const line of lines) {
@@ -23,5 +23,5 @@ export function solve(value: unknown) {
     any = (any + (some % MOD)) % MOD;
     all = (all + ((days / abc) % MOD)) % MOD;
   }
-  return `${any} ${all}`;
+  return String(any * all);
 }

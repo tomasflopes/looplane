@@ -8,7 +8,8 @@ const checksum = (values: number[]) =>
 export function generate(rng: DeterministicRng) {
   const rows = rng.nextInt(25, 35);
   const cols = rng.nextInt(30, 40);
-  const data = matrix(rng, rows, cols, 0, 255);
+  // The original value is a factor of the answer, so it can't be 0.
+  const data = matrix(rng, rows, cols, 1, 255);
   const rowSums = data.map(checksum);
   const colSums = data[0].map((_, c) => checksum(data.map((row) => row[c])));
   const r = rng.nextInt(0, rows - 1);
@@ -17,6 +18,6 @@ export function generate(rng: DeterministicRng) {
   const lines = data.map((row, i) => [...row, rowSums[i]].map(hex).join(" "));
   return {
     value: { data, rowSums, colSums },
-    display: `${rows} ${cols}\n${lines.join("\n")}\n${colSums.map(hex).join(" ")}`,
+    display: `${lines.join("\n")}\n${colSums.map(hex).join(" ")}`,
   };
 }

@@ -11,7 +11,7 @@ What is the most treasure you can collect on a way from the start to the end? If
 
 ## Input
 
-The first line has the number of rows and columns. Each line after that is one row of the grid.
+The grid, one row per line.
 
 ## Output
 
@@ -20,7 +20,6 @@ The largest total treasure, or `-1`.
 ## Example 1
 
 ```text
-3 3
 0 5 -1
 2 -1 7
 3 4 1
@@ -31,7 +30,6 @@ Going right first leads into a dead end: the room below the 5 is a wall and the 
 ## Example 2
 
 ```text
-2 2
 0 -1
 -1 0
 ```
@@ -41,7 +39,6 @@ Both ways from the start run into a wall. The answer is `-1`.
 ## Example 3
 
 ```text
-2 3
 1 2 3
 4 5 6
 ```

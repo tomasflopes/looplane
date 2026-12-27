@@ -24,13 +24,14 @@ The answer is `2500`.
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
 long balance = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNextInt()) {
   balance += in.nextInt();
 }
 System.out.println(balance);
 ```
+
+`hasNextInt()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

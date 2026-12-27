@@ -2,7 +2,7 @@
 
 ## The idea
 
-The timetable can run for 10¹⁸ minutes, so listing the departures is out of the question. The pattern is regular though: `S`, `S + P`, `S + 2P`, and so on. You can count them with one division.
+The timetable can run for 10¹⁵ minutes, so listing the departures is out of the question. The pattern is regular though: `S`, `S + P`, `S + 2P`, and so on. You can count them with one division.
 
 **Departures up to a minute `L`.** If `L` is at least `S`, the buses at `S`, `S + P`, ... up to `L` number `(L - S) / P + 1` (integer division). The `+ 1` counts the first bus. If `L` is before `S`, there are none.
 
@@ -22,24 +22,25 @@ Example 2 has `T = 30` and three lines.
 | 4, 2, 100      | 30               | (30 - 2) / 4 + 1 = 8 | yes, 28 is a multiple of 4 |
 | 6, 0, 30       | 30               | (30 - 0) / 6 + 1 = 6 | yes                        |
 
-That is 5 + 8 + 6 = 19 departures and 2 at minute 30. The answer is `2 19`.
+That is 5 + 8 + 6 = 19 departures and 2 at minute 30. The answer is 2 × 19 = `38`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
 long t = in.nextLong();
-int n = in.nextInt();
 int atT = 0;
 long total = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNextLong()) {
   long every = in.nextLong(), first = in.nextLong(), end = in.nextLong();
   long last = Math.min(end, t);          // the last minute that counts for this line
   if (last >= first) total += (last - first) / every + 1;
   if (t <= end && t >= first && (t - first) % every == 0) atT++;
 }
-System.out.println(atT + " " + total);
+System.out.println(atT * total);
 ```
+
+`hasNextLong()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

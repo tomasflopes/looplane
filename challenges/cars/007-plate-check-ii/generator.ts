@@ -55,6 +55,5 @@ export function generate(rng: DeterministicRng) {
     if (roll < 0.1) return misread(rng);
     return roll < 0.45 ? oldPlate(rng) : newPlate(rng);
   });
-  const lines = [String(plates.length), ...plates];
-  return { value: lines, display: lines.join("\n") };
+  return { value: plates, display: plates.join("\n") };
 }

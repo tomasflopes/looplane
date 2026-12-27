@@ -13,7 +13,7 @@ You saved a copy of the model, called a [**checkpoint**](https://developers.goog
 
 ## Input
 
-The first line says how many epochs there are. Each line after that is one epoch, in order: its training loss and its validation loss, as decimals. Epochs are numbered from 1.
+Each line is one epoch, in order: its training loss and its validation loss, as decimals. Epochs are numbered from 1.
 
 ## Output
 
@@ -22,7 +22,6 @@ The number of the epoch to keep.
 ## Example 1
 
 ```text
-6
 0.950 0.91
 0.700 0.62
 0.640 0.58
@@ -36,7 +35,6 @@ The lowest validation loss is 0.58, shared by epochs 3, 4 and 6. Of those, epoch
 ## Example 2
 
 ```text
-4
 0.500 0.40
 0.450 0.40
 0.450 0.40

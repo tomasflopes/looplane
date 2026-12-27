@@ -11,7 +11,7 @@ A sudden pile of these is often the first sign that someone is poking around whe
 
 ## Input
 
-The first line says how many status codes there are. The second line has the codes, separated by spaces.
+One line with the status codes, separated by spaces.
 
 ## Output
 
@@ -20,7 +20,6 @@ The number of `401` and `403` codes.
 ## Example
 
 ```text
-8
 200 401 404 403 200 500 401 302
 ```
 

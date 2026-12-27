@@ -9,16 +9,15 @@ Two questions:
 
 ## Input
 
-The first line has the number of shares and the number of days. Each line after that is one share's prices.
+Each line is one share's prices.
 
 ## Output
 
-Three numbers separated by spaces: the share with the best profit, its profit, and the best day for the portfolio.
+Multiply the three numbers: the share with the best profit, its profit and the best day for the portfolio.
 
 ## Example 1
 
 ```text
-3 5
 10 12 9 15 11
 20 18 17 21 25
 8 7 6 5 4
@@ -32,14 +31,13 @@ Best trade for each share:
 | 2     | 20 18 17 21 25 | buy 17, sell 25      | 8      |
 | 3     | 8 7 6 5 4      | the price only falls | 0      |
 
-Share 2 wins with 8. The daily totals are 38, 37, 32, 41 and 40, so day 4 is the best. The answer is `2 8 4`.
+Share 2 wins with 8. The daily totals are 38, 37, 32, 41 and 40, so day 4 is the best. The answer is 2 × 8 × 4 = `64`.
 
 ## Example 2
 
 ```text
-2 3
 5 5 5
 1 2 3
 ```
 
-Share 1 never rises, so its profit is 0, and share 2 can buy at 1 and sell at 3 for a profit of 2. The daily totals are 6, 7 and 8, so day 3 is the best. The answer is `2 2 3`.
+Share 1 never rises, so its profit is 0, and share 2 can buy at 1 and sell at 3 for a profit of 2. The daily totals are 6, 7 and 8, so day 3 is the best. The answer is 2 × 2 × 3 = `12`.

@@ -13,21 +13,20 @@ The planners pick a minute `T` far in the future and ask:
 1. How many buses leave at exactly minute `T`?
 2. How many buses leave in total, over all lines, from minute 0 up to and including minute `T`?
 
-`T` and `E` can be as large as 10¹⁸, so use [64-bit integers](https://en.wikipedia.org/wiki/Integer_%28computer_science%29) (a [`long` in Java](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)).
+`T` and `E` can be as large as 2 × 10¹⁵, so use [64-bit integers](https://en.wikipedia.org/wiki/Integer_%28computer_science%29) (a [`long` in Java](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)).
 
 ## Input
 
-The first line is `T`. The second line says how many bus lines there are. Each line after that is one bus line: `P`, `S` and `E`.
+The first line is `T`. Each line after that is one bus line: `P`, `S` and `E`.
 
 ## Output
 
-Two numbers separated by a space: the departures at minute `T`, then the total departures up to minute `T`.
+The number of departures at minute `T`, multiplied by the total departures up to minute `T`.
 
 ## Example 1
 
 ```text
 100
-4
 10 0 1000
 7 2 50
 3 1 500
@@ -39,13 +38,12 @@ Two numbers separated by a space: the departures at minute `T`, then the total d
 - Line 3 leaves at 1, 4, 7, …, 100. That's 34 departures, including one at 100.
 - Line 4 leaves at 5, 30, 55 and 80. That's 4.
 
-2 buses leave at minute 100 and 11 + 7 + 34 + 4 = 56 leave in total. The answer is `2 56`.
+2 buses leave at minute 100 and 11 + 7 + 34 + 4 = 56 leave in total. The answer is 2 × 56 = `112`.
 
 ## Example 2
 
 ```text
 30
-3
 5 0 20
 4 2 100
 6 0 30
@@ -55,4 +53,4 @@ Two numbers separated by a space: the departures at minute `T`, then the total d
 - Line 2 leaves at 2, 6, 10, …, 30. 8 departures, including one at 30.
 - Line 3 leaves at 0, 6, 12, 18, 24 and 30. 6 departures, including one at 30. It closes after minute 30, but that bus still runs.
 
-The answer is `2 19`.
+The answer is 2 × 19 = `38`.

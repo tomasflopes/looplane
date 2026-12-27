@@ -18,7 +18,7 @@ Example 2: reference `AAGG`, sample `GACA`.
 | 3        | G         | C      | transversion | 2         | 1           | 0   | 1       |
 | 4        | G         | A      | transition   | 3         | 2           | 0   | 1       |
 
-The answer is `3 2 1`.
+The answer is 3 × 2 × 1 = `6`.
 
 ## The code
 
@@ -48,7 +48,7 @@ public static void main(String[] args) {
       run = 0;
     }
   }
-  System.out.println(mutations + " " + transitions + " " + longest);
+  System.out.println(mutations * transitions * longest);
 }
 ```
 

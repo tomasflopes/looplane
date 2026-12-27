@@ -13,5 +13,5 @@ export function solve(value: unknown) {
     if (j - i === 1) once++;
     i = j;
   }
-  return `${once} ${distinct}`;
+  return String(once * distinct);
 }

@@ -47,13 +47,12 @@ static boolean fits(long[] files, int gpus, long limit) {
 
 public static void main(String[] args) {
   Scanner in = new Scanner(System.in);
-  int n = in.nextInt(), gpus = in.nextInt();
-  long[] files = new long[n];
+  int gpus = in.nextInt();
+  long[] files = in.tokens().mapToLong(Long::parseLong).toArray();
   long low = 0, high = 0;
-  for (int i = 0; i < n; i++) {
-    files[i] = in.nextLong();
-    low = Math.max(low, files[i]);
-    high += files[i];
+  for (long size : files) {
+    low = Math.max(low, size);
+    high += size;
   }
   while (low < high) {
     long mid = (low + high) / 2;
@@ -63,6 +62,8 @@ public static void main(String[] args) {
   System.out.println(low);
 }
 ```
+
+`in.tokens()` hands over everything that is left in the input, so the length of the array tells you how many values there are.
 
 ## Worth knowing
 

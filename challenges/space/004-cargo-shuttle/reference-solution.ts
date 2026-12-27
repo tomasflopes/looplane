@@ -1,7 +1,7 @@
 export function solve(value: unknown) {
   const lines = value as string[];
   const limit = Number(lines[0]);
-  const masses = lines[2]
+  const masses = lines[1]
     .split(" ")
     .map(Number)
     .sort((a, b) => a - b);

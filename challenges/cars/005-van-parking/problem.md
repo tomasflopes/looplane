@@ -6,23 +6,22 @@ Vans need more room than cars. A van that needs `K` spaces must find `K` free sp
 
 A queue of vans arrives, one after another. Each van takes the first place where it fits: the lowest floor that has room and on that floor, the place that starts at the lowest space number. Once a van has parked, its spaces are taken for every van that comes after it. If a van fits nowhere, it is **turned away** and the next van tries.
 
-Floors and spaces are numbered from 1. Work out how many vans were turned away and where the last van that **did** park ended up.
+Floors and spaces are numbered from 1. Work out where every van ends up.
 
 ## Input
 
-The first line has the number of floors and the number of spaces on each floor. Then comes one line per floor. After the grid, one line says how many vans there are and the next line has the number of spaces each van needs, in the order they arrive.
+The grid comes first, one line per floor. After a blank line, one line has the number of spaces each van needs, in the order they arrive.
 
 ## Output
 
-Three numbers separated by spaces: the number of vans turned away, then the floor and the first space of the last van that parked.
+For every van that parked, multiply its floor by the first space it takes. Add up the results. Vans that are turned away add nothing.
 
 ## Example 1
 
 ```text
-2 5
 0 0 1 0 0
 0 0 0 0 1
-5
+
 2 3 2 2 1
 ```
 
@@ -32,15 +31,14 @@ Three numbers separated by spaces: the number of vans turned away, then the floo
 - Van 4 needs 2. Floor 1 is full and floor 2 only has space 4 free. It's turned away.
 - Van 5 needs 1 and parks on floor 2, space 4.
 
-1 van was turned away and the last one parked on floor 2 at space 4. The answer is `1 2 4`.
+The four parked vans give 1 × 1, 2 × 1, 1 × 4 and 2 × 4. The answer is 1 + 2 + 4 + 8 = `15`.
 
 ## Example 2
 
 ```text
-2 4
 1 0 0 0
 0 0 1 0
-5
+
 3 2 2 1 1
 ```
 
@@ -50,4 +48,4 @@ Three numbers separated by spaces: the number of vans turned away, then the floo
 - Van 4 parks on floor 2, space 4.
 - Van 5 finds every space taken. Turned away.
 
-The last van that parked was van 4. The answer is `2 2 4`.
+The three parked vans give 1 × 2, 2 × 1 and 2 × 4. The answer is 2 + 2 + 8 = `12`.

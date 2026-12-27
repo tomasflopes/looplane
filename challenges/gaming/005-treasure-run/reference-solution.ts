@@ -1,7 +1,7 @@
 export function solve(value: unknown) {
-  const lines = value as string[];
-  const [rows, cols] = lines[0].split(" ").map(Number);
-  const grid = lines.slice(1, rows + 1).map((l) => l.split(" ").map(Number));
+  const grid = (value as string[]).map((l) => l.split(" ").map(Number));
+  const rows = grid.length;
+  const cols = grid[0].length;
   const best = Array.from({ length: rows }, () =>
     new Array<number>(cols).fill(-1),
   );

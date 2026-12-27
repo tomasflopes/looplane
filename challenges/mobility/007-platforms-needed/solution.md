@@ -32,11 +32,12 @@ static int minutes(String time) {
 
 public static void main(String[] args) {
   Scanner in = new Scanner(System.in);
-  int n = in.nextInt();
+  String[] times = in.tokens().toArray(String[]::new);
+  int n = times.length / 2;       // two times on every line
   int[] arrival = new int[n], departure = new int[n];
   for (int i = 0; i < n; i++) {
-    arrival[i] = minutes(in.next());
-    departure[i] = minutes(in.next());
+    arrival[i] = minutes(times[2 * i]);
+    departure[i] = minutes(times[2 * i + 1]);
   }
   Arrays.sort(arrival);
   Arrays.sort(departure);
@@ -53,6 +54,8 @@ public static void main(String[] args) {
   System.out.println(most);
 }
 ```
+
+`in.tokens()` hands over everything that is left in the input, so the length of the array tells you how many lines there were.
 
 ## Worth knowing
 

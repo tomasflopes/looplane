@@ -8,7 +8,7 @@ The monitors beep together at the moments that are multiples of both `A` and `B`
 
 To get the lcm, first find the **greatest common divisor**, the `gcd`, with Euclid's algorithm. Start with `x = a` and `y = b`, and repeat: replace `(x, y)` with `(y, x % y)` until `y` is 0. Then `x` is the gcd. The lcm is `a / gcd * b`. Dividing before multiplying keeps the numbers small.
 
-For each patient add their count to the total and remember who has the most. Replace the best only when a count is **strictly** larger, so the lowest patient number wins ties. Start the best count at `-1`, so even a patient with 0 flashes can be the best.
+Add up the counts of all the patients.
 
 ## Tracing the example
 
@@ -18,17 +18,15 @@ Patient 1 of example 1 has `A = 4` and `B = 6`.
 - The lcm is 4 / 2 × 6 = 12.
 - Flashes up to 100: `100 / 12 = 8`.
 
-The other patients: `(5, 10)` has lcm 10 and `100 / 10 = 10` flashes. `(7, 9)` has lcm 63 and `100 / 63 = 1` flash. The total is 8 + 10 + 1 = 19 and patient 2 has the most, so the answer is `19 2`.
+The other patients: `(5, 10)` has lcm 10 and `100 / 10 = 10` flashes. `(7, 9)` has lcm 63 and `100 / 63 = 1` flash. The total is 8 + 10 + 1, so the answer is `19`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
 long t = in.nextLong();
-int n = in.nextInt();
-long total = 0, bestCount = -1;
-int best = 0;
-for (int i = 1; i <= n; i++) {
+long total = 0;
+while (in.hasNextLong()) {
   long a = in.nextLong(), b = in.nextLong();
   long x = a, y = b;
   while (y != 0) {
@@ -36,15 +34,12 @@ for (int i = 1; i <= n; i++) {
     x = y;
     y = r;
   }
-  long together = t / (a / x * b);
-  total += together;
-  if (together > bestCount) {
-    best = i;
-    bestCount = together;
-  }
+  total += t / (a / x * b);
 }
-System.out.println(total + " " + best);
+System.out.println(total);
 ```
+
+`hasNextLong()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

@@ -14,6 +14,6 @@ export function generate(rng: DeterministicRng) {
     const c2 = rng.nextInt(c1, cols);
     return `${r1} ${c1} ${r2} ${c2}`;
   });
-  const lines = [`${rows} ${cols}`, ...grid, String(q), ...queries];
+  const lines = [...grid, "", ...queries];
   return { value: lines, display: lines.join("\n") };
 }

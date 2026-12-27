@@ -24,17 +24,19 @@ Between players 1 and 3: `67 * 4 = 268` is bigger than `73 * 3 = 219`, so player
 
 The game totals are 30, 52, 52 and 46. Games 2 and 3 tie, so game 2. The longest streak is 3.
 
-The answer is `1 2 3`.
+The answer is 1 × 2 × 3 = `6`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int minGames = in.nextInt();
-int P = in.nextInt(), G = in.nextInt();
-int[][] grid = new int[P][G];
-for (int p = 0; p < P; p++)
-  for (int g = 0; g < G; g++) grid[p][g] = in.nextInt();
+int minGames = Integer.parseInt(in.nextLine());
+List<int[]> lines = new ArrayList<>();
+while (in.hasNextLine()) {
+  lines.add(Arrays.stream(in.nextLine().split(" ")).mapToInt(Integer::parseInt).toArray());
+}
+int[][] grid = lines.toArray(new int[0][]);
+int P = grid.length, G = grid[0].length;
 
 int bestPlayer = 0;
 long bestTotal = 0, bestPlayed = 0;
@@ -67,8 +69,10 @@ for (int g = 0; g < G; g++) {
     bestGameTotal = total;
   }
 }
-System.out.println(bestPlayer + " " + bestGame + " " + streak);
+System.out.println(bestPlayer * bestGame * streak);
 ```
+
+Every line becomes one row of the grid. Once the lines run out, the size of the list is the number of rows and the length of a row is the number of columns.
 
 ## Worth knowing
 

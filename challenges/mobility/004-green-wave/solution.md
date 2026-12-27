@@ -31,10 +31,9 @@ Then the last 20 seconds to the end give 130.
 ```java
 Scanner in = new Scanner(System.in);
 int length = in.nextInt();
-int n = in.nextInt();
 long time = 0;
 int at = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNextInt()) {
   int position = in.nextInt();
   int green = in.nextInt();
   int red = in.nextInt();
@@ -49,6 +48,8 @@ for (int i = 0; i < n; i++) {
 time += length - at;
 System.out.println(time);
 ```
+
+`hasNextInt()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

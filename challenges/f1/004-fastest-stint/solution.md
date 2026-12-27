@@ -35,13 +35,12 @@ The smallest counted total is 169000.
 ```java
 Scanner in = new Scanner(System.in);
 int k = in.nextInt();
-int n = in.nextInt();
-int[] stintLaps = new int[n];  // laps of the current stint
+String[] entries = in.tokens().toArray(String[]::new);
+int[] stintLaps = new int[entries.length];  // laps of the current stint
 int length = 0;
 long window = 0;
 long best = Long.MAX_VALUE;
-for (int i = 0; i < n; i++) {
-  String entry = in.next();
+for (String entry : entries) {
   if (entry.equals("P")) {
     length = 0;
     window = 0;
@@ -56,6 +55,8 @@ for (int i = 0; i < n; i++) {
 }
 System.out.println(best);
 ```
+
+`in.tokens()` hands over everything that is left in the input, so the length of the array tells you how many values there are.
 
 ## Worth knowing
 

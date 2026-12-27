@@ -1,7 +1,7 @@
 export function solve(value: unknown) {
   const lines = value as string[];
   const [short, long] = lines[0].split(" ").map(Number);
-  const prices = lines[2].split(" ").map(Number);
+  const prices = lines[1].split(" ").map(Number);
   let shortSum = 0;
   let longSum = 0;
   let wasAbove: boolean | null = null;
@@ -20,5 +20,5 @@ export function solve(value: unknown) {
     }
     wasAbove = above;
   }
-  return `${crosses} ${first}`;
+  return String(crosses * first);
 }

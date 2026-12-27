@@ -4,7 +4,7 @@
 
 There is nothing clever here, and that is the point of this first problem. Make a variable called `total` that starts at 0. Read the passenger counts one at a time and add each to `total`. When the counts run out, `total` holds the answer.
 
-The first number in the input tells you how many counts follow, which is how many times the loop has to run.
+The input doesn't say how many counts there are, so the loop asks before each one whether there is another number to read. That is what `hasNextInt()` does.
 
 ## Tracing the example
 
@@ -14,9 +14,8 @@ For `3 7 2 5` the total grows like this: 0, then 3, then 10, then 12, then 17. T
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
 int total = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNextInt()) {
   total += in.nextInt();
 }
 System.out.println(total);

@@ -16,5 +16,5 @@ export function solve(value: unknown) {
         purple++;
       }
   }
-  return `${pbLaps} ${purple}`;
+  return String(pbLaps * purple);
 }

@@ -6,6 +6,6 @@ export function generate(rng: DeterministicRng) {
   const speeds = integerRange(rng, 600, 900, limit - 30, limit + 25);
   return {
     value: { limit, speeds },
-    display: `${limit}\n${speeds.length}\n${speeds.join(" ")}`,
+    display: `${limit}\n${speeds.join(" ")}`,
   };
 }

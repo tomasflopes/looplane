@@ -25,9 +25,8 @@ The answer is `8`.
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
 int points = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNext()) {
   String shot = in.next();
   if (!shot.equals("X")) {
     points += Integer.parseInt(shot);
@@ -35,6 +34,8 @@ for (int i = 0; i < n; i++) {
 }
 System.out.println(points);
 ```
+
+`hasNext()` is true while there is something left to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

@@ -51,14 +51,15 @@ static boolean valid(String p) {
 
 public static void main(String[] args) {
   Scanner in = new Scanner(System.in);
-  int n = in.nextInt();
   int invalid = 0;
-  for (int i = 0; i < n; i++) {
+  while (in.hasNext()) {
     if (!valid(in.next())) invalid++;
   }
   System.out.println(invalid);
 }
 ```
+
+`hasNext()` is true while there is something left to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

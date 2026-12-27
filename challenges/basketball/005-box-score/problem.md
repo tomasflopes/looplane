@@ -10,17 +10,16 @@ Find three things:
 
 ## Input
 
-The first line is `M`. The second line has the number of players and the number of games. Each line after that is one player's row.
+The first line is `M`. Each line after that is one player's row.
 
 ## Output
 
-Three numbers separated by spaces: the best scorer, the best game and the longest hot streak.
+Multiply the three numbers: the best scorer's player number, the best game's number and the length of the longest hot streak.
 
 ## Example 1
 
 ```text
 3
-3 4
 20 -1 22 25
 -1 40 -1 -1
 10 12 30 21
@@ -38,16 +37,15 @@ Best game: the games total 30, 52, 52 and 46. Games 2 and 3 tie, so it's game 2.
 
 Hot streak: player 1 scored 20, missed a game, then scored 22 and 25. The missed game is skipped, so that's 3 in a row. Player 3 only has 30 and 21 together, a streak of 2.
 
-The answer is `1 2 3`.
+The answer is 1 × 2 × 3 = `6`.
 
 ## Example 2
 
 ```text
 2
-3 4
 30 -1 30 10
 25 25 -1 -1
 -1 -1 -1 50
 ```
 
-Player 1 averages 70 ÷ 3 ≈ 23.3 and player 2 averages 25. Player 3 played only one game, so they don't qualify, even though 50 is the highest. The games total 55, 25, 30 and 60, so the best is game 4. Player 1's streak of two 30s ends with the 10 and player 2 also has 2 in a row. The answer is `2 4 2`.
+Player 1 averages 70 ÷ 3 ≈ 23.3 and player 2 averages 25. Player 3 played only one game, so they don't qualify, even though 50 is the highest. The games total 55, 25, 30 and 60, so the best is game 4. Player 1's streak of two 30s ends with the 10 and player 2 also has 2 in a row. The answer is 2 × 4 × 2 = `16`.

@@ -15,22 +15,22 @@ Two lines of the same length: the reference strand, then the sample strand.
 
 ## Output
 
-Three numbers separated by spaces: the number of mutations, the number of transitions and the longest stretch without mutations.
+Multiply the three numbers: the number of mutations, the number of transitions and the length of the longest stretch without mutations.
 
 ## Example 1
 
 ```text
 ACGTACGT
-ACGAACTT
+ACGAACAT
 ```
 
 | Position  | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   |
 | --------- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Reference | A   | C   | G   | T   | A   | C   | G   | T   |
-| Sample    | A   | C   | G   | A   | A   | C   | T   | T   |
+| Sample    | A   | C   | G   | A   | A   | C   | A   | T   |
 | Same?     | yes | yes | yes | no  | yes | yes | no  | yes |
 
-Position 4 is T changing to A, and position 7 is G changing to T. Neither is a swap of the same kind, so both are transversions. The matching stretches have lengths 3, 2 and 1. The answer is `2 0 3`.
+Position 4 is T changing to A, which is a transversion. Position 7 is G changing to A, which is a transition. The matching stretches have lengths 3, 2 and 1. The answer is 2 × 1 × 3 = `6`.
 
 ## Example 2
 
@@ -39,4 +39,4 @@ AAGG
 GACA
 ```
 
-Position 1 is A becoming G (a transition). Position 2 matches. Position 3 is G becoming C (a transversion). Position 4 is G becoming A (a transition). That's 3 mutations, 2 transitions, and the only stretch of matches has length 1. The answer is `3 2 1`.
+Position 1 is A becoming G (a transition). Position 2 matches. Position 3 is G becoming C (a transversion). Position 4 is G becoming A (a transition). That's 3 mutations, 2 transitions, and the only stretch of matches has length 1. The answer is 3 × 2 × 1 = `6`.

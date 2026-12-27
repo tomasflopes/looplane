@@ -21,6 +21,6 @@ export function generate(rng: DeterministicRng) {
   }
   return {
     value: events,
-    display: `1 2 3 4 5\n${events.length}\n${events.join("\n")}`,
+    display: events.join("\n"),
   };
 }

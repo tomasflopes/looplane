@@ -34,5 +34,5 @@ export function solve(value: unknown) {
       bestGameTotal = total;
     }
   }
-  return `${bestPlayer} ${bestGame} ${streak}`;
+  return String(bestPlayer * bestGame * streak);
 }

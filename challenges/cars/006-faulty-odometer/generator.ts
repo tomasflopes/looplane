@@ -11,6 +11,6 @@ export function generate(rng: DeterministicRng) {
   });
   return {
     value: readings,
-    display: `${readings.length}\n${readings.join("\n")}`,
+    display: readings.join("\n"),
   };
 }

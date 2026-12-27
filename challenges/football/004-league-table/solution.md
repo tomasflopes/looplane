@@ -10,7 +10,7 @@ For each match `Home 2-1 Away`:
 2. Add the goals to each team's scored and conceded.
 3. A win gives 3 points to the winner. A draw gives 1 point to each team.
 
-Then sort the team numbers with a **comparator**, a function that says which of two teams ranks higher. Apply the rules in order, each one only when the rules before it tie: points, then goal difference, then goals scored, then name. The champion is the first in the sorted order and the last team is the final one.
+Then sort the team numbers with a **comparator**, a function that says which of two teams ranks higher. Apply the rules in order, each one only when the rules before it tie: points, then goal difference, then goals scored, then name. The sorted order is the final table, so walk through it and add up each team's number times its position. Both count from 1, while the arrays start at 0.
 
 ## Tracing the example
 
@@ -22,7 +22,7 @@ Example 2 has three teams and four matches. After the matches:
 | Faro  | 5      | 3      | 1        | +2         |
 | Elvas | 0      | 1      | 5        | -4         |
 
-Gaia and Faro have the same points and the same goal difference, so the third rule decides: Gaia scored 4 against 3. Gaia is the champion and Elvas is last. The answer is `Gaia Elvas`.
+Gaia and Faro have the same points and the same goal difference, so the third rule decides: Gaia scored 4 against 3. The order is Gaia, Faro, Elvas, which are numbers 1, 2 and 3. The answer is 1 × 1 + 2 × 2 + 3 × 3 = `14`.
 
 ## The code
 
@@ -34,13 +34,11 @@ static int indexOf(String[] teams, String name) {
 
 public static void main(String[] args) {
   Scanner in = new Scanner(System.in);
-  int T = in.nextInt();
-  String[] teams = new String[T];
-  for (int i = 0; i < T; i++) teams[i] = in.next();
+  String[] teams = in.nextLine().split(" ");
+  int T = teams.length;
   int[] points = new int[T], scored = new int[T], conceded = new int[T];
 
-  int M = in.nextInt();
-  for (int m = 0; m < M; m++) {
+  while (in.hasNext()) {
     int h = indexOf(teams, in.next());
     String[] score = in.next().split("-");
     int a = indexOf(teams, in.next());
@@ -61,12 +59,16 @@ public static void main(String[] args) {
     if (scored[x] != scored[y]) return scored[y] - scored[x];
     return teams[x].compareTo(teams[y]);
   });
-  System.out.println(teams[order[0]] + " " + teams[order[T - 1]]);
+  int total = 0;
+  for (int i = 0; i < T; i++) total += (order[i] + 1) * (i + 1);
+  System.out.println(total);
 }
 ```
+
+Splitting the first line gives the names, and the number of names is the number of teams. `hasNext()` is true while there is something left to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 
 `order` is an `Integer[]` and not an `int[]`, because `Arrays.sort` accepts a comparator only for objects. In the comparator, returning `points[y] - points[x]` puts the team with more points first.
 
-Looking up names costs **O(M × T)** over all the matches, and the sort costs **O(T log T)**.
+Looking up names costs **O(M × T)** over all `M` matches, and the sort costs **O(T log T)**.

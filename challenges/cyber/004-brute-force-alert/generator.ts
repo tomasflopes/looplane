@@ -20,15 +20,16 @@ export function generate(rng: DeterministicRng) {
   for (let b = rng.nextInt(15, 25); b > 0; b--) {
     const user = rng.nextInt(1, users);
     let t = start + rng.nextInt(0, 3 * 3600);
-    for (let i = rng.nextInt(2, 7); i > 0; i--) {
+    // The last burst is long and fast, so somebody is always flagged.
+    for (let i = b === 1 ? 7 : rng.nextInt(2, 7); i > 0; i--) {
       events.push([t, user, "FAIL"]);
-      t += rng.nextInt(4, 30);
+      t += rng.nextInt(4, b === 1 ? 9 : 30);
     }
   }
   events.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const lines = events.map(([t, u, r]) => `${clock(t)} ${u} ${r}`);
   return {
     value: { limit, window, lines },
-    display: `${limit} ${window}\n${lines.length}\n${lines.join("\n")}`,
+    display: `${limit} ${window}\n${lines.join("\n")}`,
   };
 }

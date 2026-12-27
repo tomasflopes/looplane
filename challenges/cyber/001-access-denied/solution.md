@@ -27,9 +27,8 @@ The answer is `3`.
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
 int refused = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNextInt()) {
   int code = in.nextInt();
   if (code == 401 || code == 403) {
     refused++;
@@ -37,6 +36,8 @@ for (int i = 0; i < n; i++) {
 }
 System.out.println(refused);
 ```
+
+`hasNextInt()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

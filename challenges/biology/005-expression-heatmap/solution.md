@@ -29,16 +29,18 @@ The `wins` array is `1 2 1`, so there are 3 different winners and gene 2 is the 
 | 2    | 24        | 48                | 12, 36, 36, 12 | 0                          |
 | 3    | 31        | 62                | 20, 20, 4, 80  | 1                          |
 
-The answer is `3 2 1`.
+The answer is 3 × 2 × 1 = `6`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int genes = in.nextInt(), samples = in.nextInt();
-int[][] level = new int[genes][samples];
-for (int g = 0; g < genes; g++)
-  for (int s = 0; s < samples; s++) level[g][s] = in.nextInt();
+List<int[]> lines = new ArrayList<>();
+while (in.hasNextLine()) {
+  lines.add(Arrays.stream(in.nextLine().split(" ")).mapToInt(Integer::parseInt).toArray());
+}
+int[][] level = lines.toArray(new int[0][]);
+int genes = level.length, samples = level[0].length;
 
 int[] wins = new int[genes];
 for (int s = 0; s < samples; s++) {
@@ -63,8 +65,10 @@ for (int g = 0; g < genes; g++) {
     if ((long) level[g][s] * samples > 2 * sum) outliers++;
   }
 }
-System.out.println(distinct + " " + (top + 1) + " " + outliers);
+System.out.println(distinct * (top + 1) * outliers);
 ```
+
+Every line becomes one row of the grid. Once the lines run out, the size of the list is the number of rows and the length of a row is the number of columns.
 
 ## Worth knowing
 

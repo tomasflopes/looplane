@@ -8,7 +8,7 @@ For example, with the rate 1.0875 a price of `10.00` becomes 10.00 × 1.0875 = 1
 
 ## Input
 
-The first line is the rate. The second line says how many prices there are and the third line has the prices, separated by spaces.
+The first line is the rate. The second line has the prices, separated by spaces.
 
 ## Output
 
@@ -18,7 +18,6 @@ The total in euros, written with a dot and exactly two decimals.
 
 ```text
 1.0875
-3
 10.00 2.50 0.01
 ```
 
@@ -34,7 +33,6 @@ The total is 1088 + 272 + 1 = 1361 cents. The answer is `13.61`.
 
 ```text
 0.9000
-2
 1.05 3.30
 ```
 

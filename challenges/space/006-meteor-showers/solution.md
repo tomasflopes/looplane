@@ -30,7 +30,7 @@ Example 1 has `D = 30` with periods 2, 3 and 5.
 | pairs, `lcm` 6, 10 and 15 | 5 + 3 + 2 = 10   |
 | triple, `lcm` 30          | 1                |
 
-The days with at least one shower are 31 - 10 + 1 = 22, and the days with all three are 1. The answer is `22 1`.
+The days with at least one shower are 31 - 10 + 1 = 22, and the days with all three are 1. The answer is 22 × 1 = `22`.
 
 In example 3 every period is 1, so `D / 1 = 10¹⁸` days. The remainder `10¹⁸ mod 1,000,000,007` is 49.
 
@@ -53,9 +53,8 @@ static long lcm(long a, long b) {
 public static void main(String[] args) {
   final long MOD = 1_000_000_007L;
   Scanner in = new Scanner(System.in);
-  int n = in.nextInt();
   long anyTotal = 0, allTotal = 0;
-  for (int i = 0; i < n; i++) {
+  while (in.hasNextLong()) {
     long days = in.nextLong();
     long a = in.nextLong(), b = in.nextLong(), c = in.nextLong();
     long ab = lcm(a, b), ac = lcm(a, c), bc = lcm(b, c), abc = lcm(ab, c);
@@ -64,9 +63,11 @@ public static void main(String[] args) {
     anyTotal = (anyTotal + some % MOD) % MOD;
     allTotal = (allTotal + days / abc % MOD) % MOD;
   }
-  System.out.println(anyTotal + " " + allTotal);
+  System.out.println(anyTotal * allTotal);
 }
 ```
+
+`hasNextLong()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

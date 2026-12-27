@@ -1,8 +1,9 @@
 import type { DeterministicRng } from "@/lib/rng";
 
-// A number between 10^17 and 10^18, too big to count up to one by one.
+// A number between 10^14 and 10^15: too big to count up to one by one, but
+// small enough for the answer to fit in 64 bits.
 const huge = (rng: DeterministicRng) =>
-  BigInt(rng.nextInt(100_000_000, 999_999_999)) * 1_000_000_000n +
+  BigInt(rng.nextInt(100_000, 999_999)) * 1_000_000_000n +
   BigInt(rng.nextInt(0, 999_999_999));
 
 export function generate(rng: DeterministicRng) {
@@ -16,6 +17,6 @@ export function generate(rng: DeterministicRng) {
   });
   return {
     value: { minute: String(t), lines },
-    display: `${t}\n${lines.length}\n${lines.join("\n")}`,
+    display: `${t}\n${lines.join("\n")}`,
   };
 }

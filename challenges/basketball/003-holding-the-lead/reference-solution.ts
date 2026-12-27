@@ -20,5 +20,5 @@ export function solve(value: unknown) {
     }
   }
   if (home > away) led += 2880 - since;
-  return `${led} ${changes}`;
+  return String(led * changes);
 }

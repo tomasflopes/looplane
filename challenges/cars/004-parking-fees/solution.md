@@ -37,9 +37,8 @@ static int minutes(String time) {
 
 public static void main(String[] args) {
   Scanner in = new Scanner(System.in);
-  int n = in.nextInt();
   int total = 0;
-  for (int i = 0; i < n; i++) {
+  while (in.hasNext()) {
     in.next();                       // the plate is not needed
     int entry = minutes(in.next());
     int exit = minutes(in.next());
@@ -51,6 +50,8 @@ public static void main(String[] args) {
   System.out.println(total);
 }
 ```
+
+`hasNext()` is true while there is something left to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

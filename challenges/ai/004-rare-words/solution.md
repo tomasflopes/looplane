@@ -27,7 +27,7 @@ a a cat cat dog dog no saw the the
 | saw | 1      | different word, appears once |
 | the | 2      | different word               |
 
-That is 6 different words, 2 of them appearing once. The answer is `2 6`.
+That is 6 different words, 2 of them appearing once. The answer is 2 × 6 = `12`.
 
 ## The code
 
@@ -49,7 +49,7 @@ while (i < words.size()) {
   if (j - i == 1) once++;
   i = j;
 }
-System.out.println(once + " " + distinct);
+System.out.println(once * distinct);
 ```
 
 ## Worth knowing

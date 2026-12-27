@@ -1,7 +1,5 @@
-const pad = (n: number) => String(n).padStart(2, "0");
-
 export function solve(value: unknown) {
-  const times = (value as string[])[1].split(" ").map((t) => {
+  const times = (value as string[])[0].split(" ").map((t) => {
     const [h, m, s] = t.split(":").map(Number);
     return h * 3600 + m * 60 + s;
   });
@@ -13,6 +11,5 @@ export function solve(value: unknown) {
       began = times[i - 1];
     }
   }
-  const h = Math.floor(began / 3600);
-  return `${longest} ${pad(h)}:${pad(Math.floor((began % 3600) / 60))}:${pad(began % 60)}`;
+  return String(longest * began);
 }

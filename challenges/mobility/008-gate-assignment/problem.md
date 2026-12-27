@@ -10,16 +10,15 @@ How many gates does the airport end up using, and how many flights were given ga
 
 ## Input
 
-The first line says how many flights there are. Each line after that is one flight: its arrival time and its departure time.
+Each line is one flight: its arrival time and its departure time.
 
 ## Output
 
-Two numbers separated by a space: the number of gates used, then the number of flights that used gate 1.
+The number of gates used multiplied by the number of flights that used gate 1.
 
 ## Example 1
 
 ```text
-4
 08:00 09:00
 08:30 09:30
 09:00 10:00
@@ -31,14 +30,13 @@ Two numbers separated by a space: the number of gates used, then the number of f
 - At 09:00 gate 1 has just been freed, so the third flight takes gate 1 again, busy until 10:00.
 - At 09:15 gates 1 and 2 are both busy, so the fourth flight opens gate 3.
 
-Three gates are used, and gate 1 served 2 flights. The answer is `3 2`.
+Three gates are used, and gate 1 served 2 flights. The answer is 3 × 2 = `6`.
 
 ## Example 2
 
 ```text
-2
 10:00 10:30
 11:00 11:20
 ```
 
-The first flight has left long before the second arrives, so both use gate 1. The answer is `1 2`.
+The first flight has left long before the second arrives, so both use gate 1. The answer is 1 × 2 = `2`.

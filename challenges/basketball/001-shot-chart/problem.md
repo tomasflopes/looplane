@@ -11,7 +11,7 @@ How many points did the player score in total?
 
 ## Input
 
-The first line says how many shots there are. The second line has the shots, separated by spaces.
+One line with the shots, separated by spaces.
 
 ## Output
 
@@ -20,7 +20,6 @@ The player's total points.
 ## Example
 
 ```text
-6
 X 2 3 1 X 2
 ```
 

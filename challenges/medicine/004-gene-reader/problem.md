@@ -10,7 +10,7 @@ Here is how to find and read the gene:
 
 Only the codons you actually cut out count. If the letters `TAA` appear in the strand but are split across two codons, like `CTA AGG`, that is not a stop.
 
-Work out how many codons the gene has, counting `ATG` and the stop codon and which codon appears most often in it. If several codons tie, pick the one that comes first in alphabetical order.
+Work out how many codons the gene has, counting `ATG` and the stop codon, and how many times its most common codon appears.
 
 ## Input
 
@@ -18,7 +18,7 @@ One line of DNA. It always contains a complete gene.
 
 ## Output
 
-The number of codons, then the most common codon, separated by a space.
+The number of codons, multiplied by how many times the most common codon appears.
 
 ## Example 1
 
@@ -32,7 +32,7 @@ The first `ATG` comes after `CC`. Cutting from there:
 CC | ATG AAA GGG AAA TAG | CC
 ```
 
-`TAG` is a stop codon, so the gene is 5 codons long. `AAA` appears twice and everything else once. The answer is `5 AAA`.
+`TAG` is a stop codon, so the gene is 5 codons long. `AAA` appears twice and everything else once. The answer is 5 × 2 = `10`.
 
 ## Example 2
 
@@ -40,7 +40,7 @@ CC | ATG AAA GGG AAA TAG | CC
 TTATGTAGATGCCC
 ```
 
-The gene starts at the first `ATG` and the very next codon is `TAG`, a stop. So the gene is just `ATG TAG`, 2 codons. They appear once each and `ATG` comes first alphabetically. The second `ATG` in the strand doesn't matter. The answer is `2 ATG`.
+The gene starts at the first `ATG` and the very next codon is `TAG`, a stop. So the gene is just `ATG TAG`, 2 codons. They appear once each. The second `ATG` in the strand doesn't matter. The answer is 2 × 1 = `2`.
 
 ## Example 3
 
@@ -48,4 +48,4 @@ The gene starts at the first `ATG` and the very next codon is `TAG`, a stop. So 
 ATGCTAAGGTGA
 ```
 
-The codons are `ATG CTA AGG TGA`. The letters `TAA` appear across `CTA` and `AGG`, but that's not a codon, so the gene carries on until `TGA`. All four codons appear once and `AGG` is first alphabetically. The answer is `4 AGG`.
+The codons are `ATG CTA AGG TGA`. The letters `TAA` appear across `CTA` and `AGG`, but that's not a codon, so the gene carries on until `TGA`. All four codons appear once. The answer is 4 × 1 = `4`.

@@ -15,7 +15,7 @@ A player with `xp` points is at the highest `k` where `total(k) <= xp`. The tota
 3. If `total(mid) <= xp`, level `mid` is affordable, so the answer is at least `mid`: `low = mid`. Otherwise `high = mid - 1`.
 4. Stop when `low == high`. That is the level.
 
-Do this for every player, adding up the levels and tracking the highest.
+Do this for every player and add up the levels.
 
 ## Tracing the example
 
@@ -27,16 +27,15 @@ Example 1 has `a = 2`, `b = 3` and the player with 20 points. We search between 
 | 2       | 6 + 6 = 12                   | yes            |
 | 3       | 12 + 9 = 21                  | no             |
 
-The binary search converges on level 2. In the same way 21 points gives level 3 (since `total(3) = 21` fits exactly) and 4 points gives level 0. The levels 2, 3, 0 add up to 5, and the highest is 3.
+The binary search converges on level 2. In the same way 21 points gives level 3 (since `total(3) = 21` fits exactly) and 4 points gives level 0. The levels 2, 3 and 0 add up to `5`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
 long a = in.nextLong(), b = in.nextLong();
-int n = in.nextInt();
-long sum = 0, top = 0;
-for (int i = 0; i < n; i++) {
+long sum = 0;
+while (in.hasNextLong()) {
   long xp = in.nextLong();
   long low = 0, high = 2_000_000_000L;
   while (low < high) {
@@ -46,10 +45,11 @@ for (int i = 0; i < n; i++) {
     else high = mid - 1;
   }
   sum += low;
-  top = Math.max(top, low);
 }
-System.out.println(sum + " " + top);
+System.out.println(sum);
 ```
+
+`hasNextLong()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

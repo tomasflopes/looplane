@@ -10,6 +10,6 @@ export function generate(rng: DeterministicRng) {
   const b = rng.nextInt(0, 100);
   const n = rng.nextInt(300, 400);
   const players = Array.from({ length: n }, () => String(huge(rng)));
-  const lines = [`${a} ${b}`, String(n), players.join(" ")];
+  const lines = [`${a} ${b}`, players.join(" ")];
   return { value: lines, display: lines.join("\n") };
 }

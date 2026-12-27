@@ -12,11 +12,5 @@ export function solve(value: unknown) {
       for (let p = 1; p <= 12; p++) if (onCourt[p]) score[p] += change;
     }
   }
-  let best = 1;
-  let worst = 1;
-  for (let p = 2; p <= 12; p++) {
-    if (score[p] > score[best]) best = p;
-    if (score[p] < score[worst]) worst = p;
-  }
-  return `${best} ${score[best]} ${worst} ${score[worst]}`;
+  return String(score.reduce((total, s, p) => total + p * s, 0));
 }

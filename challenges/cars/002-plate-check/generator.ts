@@ -18,5 +18,5 @@ export function generate(rng: DeterministicRng) {
     else if (rng.boolean(0.03)) plate = pairs.join("-").slice(0, 7);
     return plate;
   });
-  return { value: plates, display: `${plates.length}\n${plates.join("\n")}` };
+  return { value: plates, display: plates.join("\n") };
 }

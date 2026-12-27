@@ -32,16 +32,18 @@ Example 2:
 
 That is 6 notes, and the longest is 3.
 
-For the columns: column 1 has 2 sounding cells, columns 2 and 3 have 3 each. So 2 chords. The answer is `6 3 2`.
+For the columns: column 1 has 2 sounding cells, columns 2 and 3 have 3 each. So 2 chords. The answer is 6 × 3 × 2 = `36`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int R = in.nextInt(), C = in.nextInt();
-int[][] g = new int[R][C];
-for (int r = 0; r < R; r++)
-  for (int c = 0; c < C; c++) g[r][c] = in.nextInt();
+List<int[]> lines = new ArrayList<>();
+while (in.hasNextLine()) {
+  lines.add(Arrays.stream(in.nextLine().split(" ")).mapToInt(Integer::parseInt).toArray());
+}
+int[][] g = lines.toArray(new int[0][]);
+int R = g.length, C = g[0].length;
 
 int notes = 0, longest = 0;
 for (int r = 0; r < R; r++) {
@@ -64,8 +66,10 @@ for (int c = 0; c < C; c++) {
   for (int r = 0; r < R; r++) if (g[r][c] != 0) sounding++;
   if (sounding >= 3) chords++;
 }
-System.out.println(notes + " " + longest + " " + chords);
+System.out.println(notes * longest * chords);
 ```
+
+Every line becomes one row of the grid. Once the lines run out, the size of the list is the number of rows and the length of a row is the number of columns.
 
 ## Worth knowing
 

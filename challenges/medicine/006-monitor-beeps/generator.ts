@@ -14,6 +14,6 @@ export function generate(rng: DeterministicRng) {
   });
   return {
     value: { duration: String(t), patients },
-    display: `${t}\n${patients.length}\n${patients.join("\n")}`,
+    display: `${t}\n${patients.join("\n")}`,
   };
 }

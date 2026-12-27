@@ -23,19 +23,19 @@ Example 1 with `K = 2` on a 3 × 4 grid. The rows are `1 5 2 0`, `3 9 -1 4` and 
 | (2, 2)              | 9 -1 2 8 | blocked |
 | (2, 3)              | -1 4 8 5 | blocked |
 
-The best is 18 at (1, 1), so the answer is `18 1 1`.
+The best is 18 at (1, 1), so the answer is 18 × (100 × 1 + 1) = `1818`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int k = in.nextInt();
-int rows = in.nextInt();
-int cols = in.nextInt();
-int[][] grid = new int[rows][cols];
-for (int r = 0; r < rows; r++)
-  for (int c = 0; c < cols; c++)
-    grid[r][c] = in.nextInt();
+int k = Integer.parseInt(in.nextLine());
+List<int[]> lines = new ArrayList<>();
+while (in.hasNextLine()) {
+  lines.add(Arrays.stream(in.nextLine().split(" ")).mapToInt(Integer::parseInt).toArray());
+}
+int[][] grid = lines.toArray(new int[0][]);
+int rows = grid.length, cols = grid[0].length;
 
 int best = -1, bestRow = 0, bestCol = 0;
 for (int r = 0; r + k <= rows; r++) {
@@ -58,8 +58,10 @@ for (int r = 0; r + k <= rows; r++) {
     }
   }
 }
-System.out.println(best + " " + bestRow + " " + bestCol);
+System.out.println(best * (100 * bestRow + bestCol));
 ```
+
+Every line becomes one row of the grid. Once the lines run out, the size of the list is the number of rows and the length of a row is the number of columns.
 
 ## Worth knowing
 

@@ -7,6 +7,6 @@ export function generate(rng: DeterministicRng) {
   );
   return {
     value: { library, plays },
-    display: `${library} ${plays.length}\n${plays.join(" ")}`,
+    display: `${library}\n${plays.join(" ")}`,
   };
 }

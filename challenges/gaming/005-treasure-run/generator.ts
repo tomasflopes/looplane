@@ -19,6 +19,6 @@ export function generate(rng: DeterministicRng) {
     else r++;
     if (grid[r][c] < 0) grid[r][c] = rng.nextInt(0, 99);
   }
-  const lines = [`${rows} ${cols}`, ...grid.map((row) => row.join(" "))];
+  const lines = grid.map((row) => row.join(" "));
   return { value: lines, display: lines.join("\n") };
 }

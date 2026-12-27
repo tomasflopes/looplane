@@ -13,8 +13,5 @@ export function solve(value: unknown) {
     length++;
     if (STOPS.includes(codon)) break;
   }
-  let best = 0;
-  for (let c = 1; c < 64; c++) if (counts[c] > counts[best]) best = c;
-  const codon = [16, 4, 1].map((d) => BASES[Math.floor(best / d) % 4]).join("");
-  return `${length} ${codon}`;
+  return String(length * Math.max(...counts));
 }

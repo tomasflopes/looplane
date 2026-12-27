@@ -12,7 +12,7 @@ One line with the results. There are always at least 10 played matches.
 
 ## Output
 
-Two numbers separated by a space: the highest form, then the lowest.
+100 × the highest form + the lowest form.
 
 ## Example 1
 
@@ -34,7 +34,7 @@ Without the postponed matches there are 14 played matches. As points:
 | 4 to 13 | 15     |
 | 5 to 14 | 17     |
 
-The answer is `17 15`.
+The answer is 100 × 17 + 15 = `1715`.
 
 ## Example 2
 
@@ -42,4 +42,4 @@ The answer is `17 15`.
 LLLLLLLLLL-WWW
 ```
 
-The first 10 played matches are all losses, so the form starts at 0. Each win then replaces one of the losses: 3, then 6, then 9. The answer is `9 0`.
+The first 10 played matches are all losses, so the form starts at 0. Each win then replaces one of the losses: 3, then 6, then 9. The answer is 100 × 9 + 0 = `900`.

@@ -13,6 +13,6 @@ export function generate(rng: DeterministicRng) {
   const length = position + rng.nextInt(10, 60);
   return {
     value: { length, lights },
-    display: `${length}\n${count}\n${lights.map((l) => l.join(" ")).join("\n")}`,
+    display: `${length}\n${lights.map((l) => l.join(" ")).join("\n")}`,
   };
 }

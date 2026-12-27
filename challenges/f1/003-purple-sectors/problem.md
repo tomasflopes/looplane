@@ -12,16 +12,15 @@ The first lap has nothing to compare with, so it is always a personal best and a
 
 ## Input
 
-The first line says how many laps there are. Each line after that is one lap, with its sector 1, sector 2 and sector 3 times in milliseconds.
+Each line is one lap, with its sector 1, sector 2 and sector 3 times in milliseconds.
 
 ## Output
 
-Two numbers separated by a space: how many laps were personal bests and how many sector times were purple.
+The number of personal best laps multiplied by the number of purple sector times.
 
 ## Example 1
 
 ```text
-4
 30000 35000 25000
 29900 35100 25000
 30100 34800 25100
@@ -37,12 +36,11 @@ Two numbers separated by a space: how many laps were personal bests and how many
 
 On lap 4, sector 1 (29950) is slower than lap 2's 29900 and sector 2 (34900) is slower than lap 3's 34800, so only sector 3 is purple.
 
-That's 2 personal bests and 3 + 1 + 1 + 1 = 6 purple sectors. The answer is `2 6`.
+That's 2 personal bests and 3 + 1 + 1 + 1 = 6 purple sectors. The answer is 2 × 6 = `12`.
 
 ## Example 2
 
 ```text
-4
 31000 30000 29000
 30500 30500 28500
 30000 29000 30000
@@ -53,4 +51,4 @@ The lap times are 90000, 89500, 89000 and 89000. Laps 1, 2 and 3 each beat every
 
 For the sectors: lap 1 gets 3. Lap 2 improves sector 1 (30500 beats 31000) and sector 3 (28500), so 2 more. Lap 3 improves sector 1 (30000) and sector 2 (29000), 2 more. Lap 4 improves only sector 1 (29000), 1 more. That's 8.
 
-The answer is `3 8`.
+The answer is 3 × 8 = `24`.

@@ -19,5 +19,5 @@ export function solve(value: unknown) {
         at = [r + 1, c + 1];
       }
     }
-  return `${best} ${at[0]} ${at[1]}`;
+  return String(best * (100 * at[0] + at[1]));
 }

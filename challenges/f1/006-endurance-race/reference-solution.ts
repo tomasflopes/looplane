@@ -5,7 +5,7 @@ export function solve(value: unknown) {
     laps: number[];
   };
   const d = BigInt(duration);
-  if (d < BigInt(first)) return `0 ${d}`;
+  if (d < BigInt(first)) return "0";
   const prefix = [0n];
   for (const lap of laps) prefix.push(prefix[prefix.length - 1] + BigInt(lap));
   const cycle = prefix[laps.length];
@@ -15,5 +15,5 @@ export function solve(value: unknown) {
   let done = 0;
   while (done < laps.length && prefix[done + 1] <= rest) done++;
   const completed = 1n + full * BigInt(laps.length) + BigInt(done);
-  return `${completed} ${rest - prefix[done]}`;
+  return String(completed * (rest - prefix[done]));
 }

@@ -2,7 +2,7 @@
 
 ## The idea
 
-`K` is up to 10¹⁵, so you can't play that many songs one by one. But there are only a few songs, so autoplay must soon reach a song it has played before. From then on it repeats the same **loop** forever. The plays are a **tail**, played once, followed by a loop that repeats.
+`K` is up to 10¹³, so you can't play that many songs one by one. But there are only a few songs, so autoplay must soon reach a song it has played before. From then on it repeats the same **loop** forever. The plays are a **tail**, played once, followed by a loop that repeats.
 
 **Find the loop.** Follow autoplay from `S`. For each song, remember the number of the play where it first appeared, in `firstPlay`. Also record the song of each play in `order` and a running total of the seconds in `total`, where `total[i]` is the length of the first `i` plays. Stop when you reach a song that already has a play number. That play number is where the loop starts, so `tail = firstPlay[song]` and `loop = played - tail`.
 
@@ -32,19 +32,21 @@ Song 2 first played at play 1, so `tail = 1`. We have played 4 songs, so `loop =
 - The last song is at position `1 + (1 + 3 - 1) % 3 = 1`, which is song 2.
 - The seconds are `100 + 3 * 400 + (300 - 100) = 1500`.
 
-The answer is `2 1500`.
+The answer is 2 × 1500 = `3000`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt(), start = in.nextInt();
+int start = in.nextInt();
 long k = in.nextLong();
+long[] values = in.tokens().mapToLong(Long::parseLong).toArray();
+int n = values.length / 2;      // two numbers for every song
 int[] next = new int[n + 1];
 long[] seconds = new long[n + 1];
 for (int i = 1; i <= n; i++) {
-  next[i] = in.nextInt();
-  seconds[i] = in.nextLong();
+  next[i] = (int) values[2 * i - 2];
+  seconds[i] = values[2 * i - 1];
 }
 
 int[] firstPlay = new int[n + 1];
@@ -61,7 +63,7 @@ while (firstPlay[song] < 0 && played < k) {
 }
 
 if (played >= k) {
-  System.out.println(order[(int) k - 1] + " " + total[(int) k]);
+  System.out.println(order[(int) k - 1] * total[(int) k]);
   return;
 }
 int tail = firstPlay[song];
@@ -72,11 +74,13 @@ long laps = after / loop;
 int rest = (int) (after % loop);
 int last = order[tail + (rest + loop - 1) % loop];
 long sum = total[tail] + laps * loopSeconds + (total[tail + rest] - total[tail]);
-System.out.println(last + " " + sum);
+System.out.println(last * sum);
 ```
+
+`in.tokens()` hands over everything that is left in the input, so the length of the array tells you how many lines there were.
 
 ## Worth knowing
 
-The walk visits each song at most once before the loop shows up, so it takes at most `n` steps whatever `K` is. That is **O(n)** instead of **O(K)**.
+The walk visits each song at most once before the loop shows up, so it takes at most `n` steps, one per song, whatever `K` is. That is **O(n)** instead of **O(K)**.
 
 `K` and the total are bigger than an `int`, so they are `long`. Example 3 is the early exit: with `K = 2` the walk reaches two plays before any song repeats.

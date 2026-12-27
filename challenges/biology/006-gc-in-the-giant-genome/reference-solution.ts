@@ -9,16 +9,11 @@ export function solve(value: unknown) {
     );
   const upTo = (x: bigint) =>
     (x / period) * prefix[motif.length] + prefix[Number(x % period)];
-  let best = -1n;
-  let bestQuery = 0;
-  const q = Number(lines[1]);
-  for (let i = 0; i < q; i++) {
-    const [left, right] = lines[2 + i].split(" ").map(BigInt);
+  let best = 0n;
+  for (const line of lines.slice(1)) {
+    const [left, right] = line.split(" ").map(BigInt);
     const count = upTo(right) - upTo(left - 1n);
-    if (count > best) {
-      best = count;
-      bestQuery = i + 1;
-    }
+    if (count > best) best = count;
   }
-  return `${best} ${bestQuery}`;
+  return String(best);
 }

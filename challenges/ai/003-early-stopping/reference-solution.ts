@@ -16,8 +16,8 @@ export function solve(value: unknown) {
       bestEpoch = i + 1;
       wait = 0;
     } else if (++wait === patience) {
-      return `${i + 1} ${bestEpoch}`;
+      return String((i + 1) * bestEpoch);
     }
   }
-  return `${losses.length} ${bestEpoch}`;
+  return String(losses.length * bestEpoch);
 }

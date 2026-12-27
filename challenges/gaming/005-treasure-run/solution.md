@@ -41,10 +41,12 @@ In example 2 the rooms right of and below the start are walls, so the bottom-rig
 
 ```java
 Scanner in = new Scanner(System.in);
-int rows = in.nextInt(), cols = in.nextInt();
-int[][] treasure = new int[rows][cols];
-for (int r = 0; r < rows; r++)
-  for (int c = 0; c < cols; c++) treasure[r][c] = in.nextInt();
+List<int[]> lines = new ArrayList<>();
+while (in.hasNextLine()) {
+  lines.add(Arrays.stream(in.nextLine().split(" ")).mapToInt(Integer::parseInt).toArray());
+}
+int[][] treasure = lines.toArray(new int[0][]);
+int rows = treasure.length, cols = treasure[0].length;
 
 int[][] best = new int[rows][cols];
 for (int r = 0; r < rows; r++) {
@@ -63,6 +65,8 @@ for (int r = 0; r < rows; r++) {
 }
 System.out.println(best[rows - 1][cols - 1]);
 ```
+
+Every line becomes one row of the grid. Once the lines run out, the size of the list is the number of rows and the length of a row is the number of columns.
 
 ## Worth knowing
 

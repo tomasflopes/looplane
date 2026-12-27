@@ -12,5 +12,5 @@ export function generate(rng: DeterministicRng) {
       rare(),
     ].join(" ");
   });
-  return { value: games, display: `${games.length}\n${games.join("\n")}` };
+  return { value: games, display: games.join("\n") };
 }

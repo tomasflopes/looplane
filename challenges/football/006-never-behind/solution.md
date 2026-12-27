@@ -29,7 +29,7 @@ Filling the first cells:
 
 For example `ways[2][1] = ways[1][1] + ways[2][0] = 1 + 1 = 2`, matching the two orders `HHA` and `HAH` in the statement. And `ways[3][3] = 5`, the five orders listed in example 2.
 
-In example 1, the scores 2-1, 1-2, 3-1 and 2-2 have 2, 0, 3 and 2 orders. Match 3 has the most, so the answer is `3 3`.
+In example 1, the scores 2-1, 1-2, 3-1 and 2-2 have 2, 0, 3 and 2 orders. Match 3 has the most, so the answer is 3 × 3 = `9`.
 
 ## The code
 
@@ -42,10 +42,10 @@ for (int h = 0; h <= 30; h++)
   }
 
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
-int best = 0;
+int best = 0, i = 0;
 long bestWays = -1;
-for (int i = 1; i <= n; i++) {
+while (in.hasNext()) {
+  i++;
   String[] score = in.next().split("-");
   long w = ways[Integer.parseInt(score[0])][Integer.parseInt(score[1])];
   if (w > bestWays) {
@@ -53,9 +53,11 @@ for (int i = 1; i <= n; i++) {
     bestWays = w;
   }
 }
-System.out.println(best + " " + bestWays);
+System.out.println(best * bestWays);
 ```
+
+`hasNext()` is true while there is something left to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 
-Listing all orders would take up to about 2⁶⁰ steps. The table needs only 31 × 31 cells, and the biggest value, about 3.8 × 10¹⁵, still fits in a `long`.
+Listing all orders would take up to about 2⁶⁰ steps. The table needs only 31 × 31 cells, and the biggest value, about 3.8 × 10¹⁵, still fits in a `long`, even after multiplying it by the match number.

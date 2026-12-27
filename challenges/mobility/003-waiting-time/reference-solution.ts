@@ -20,5 +20,5 @@ export function solve(value: unknown) {
       seats--;
     }
   }
-  return `${wait} ${arrivals.length - next}`;
+  return String(wait * (arrivals.length - next));
 }

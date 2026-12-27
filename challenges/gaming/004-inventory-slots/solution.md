@@ -8,7 +8,7 @@ Keep an array `count` with the number of items the player has of each type. For 
 2. Work out the slots in use right now. For each type, the slots are `(count + stack - 1) / stack`, which is `count / stack` rounded up using whole numbers. Add them over all types.
 3. Keep the largest such total seen so far.
 
-After the last event, the slots in use are the answer's second number.
+After the last event, multiply the peak by the slots in use.
 
 The only subtle point is the drop: clamp with `Math.max(0, count - amount)`, so dropping more than you have empties the stack and does not go negative.
 
@@ -22,7 +22,7 @@ Example 2 has one type with stack size 10.
 | `+ 1 6` | 11    | (11 + 9) / 10 = 2 | 2    |
 | `- 1 2` | 9     | (9 + 9) / 10 = 1  | 2    |
 
-The peak is 2 and the final count is 1. The answer is `2 1`.
+The peak is 2 and the final count is 1. The answer is 2 × 1 = `2`.
 
 ## The code
 
@@ -38,13 +38,10 @@ static int slotsInUse() {
 
 public static void main(String[] args) {
   Scanner in = new Scanner(System.in);
-  int types = in.nextInt();
-  stack = new int[types];
-  count = new int[types];
-  for (int t = 0; t < types; t++) stack[t] = in.nextInt();
-  int n = in.nextInt();
+  stack = Arrays.stream(in.nextLine().split(" ")).mapToInt(Integer::parseInt).toArray();
+  count = new int[stack.length];
   int peak = 0;
-  for (int i = 0; i < n; i++) {
+  while (in.hasNext()) {
     String kind = in.next();
     int type = in.nextInt() - 1;
     int amount = in.nextInt();
@@ -52,9 +49,11 @@ public static void main(String[] args) {
     else count[type] = Math.max(0, count[type] - amount);
     peak = Math.max(peak, slotsInUse());
   }
-  System.out.println(peak + " " + slotsInUse());
+  System.out.println(peak * slotsInUse());
 }
 ```
+
+Splitting the first line gives the stack sizes, so there are as many types as numbers on it. `hasNext()` is true while there is something left to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

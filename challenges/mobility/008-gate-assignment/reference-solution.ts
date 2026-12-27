@@ -4,9 +4,7 @@ const minutes = (time: string) => {
 };
 
 export function solve(value: unknown) {
-  const flights = (value as string[])
-    .slice(1)
-    .map((l) => l.split(" ").map(minutes));
+  const flights = (value as string[]).map((l) => l.split(" ").map(minutes));
   const freeAt: number[] = [];
   const served: number[] = [];
   for (const [arrival, departure] of flights) {
@@ -19,5 +17,5 @@ export function solve(value: unknown) {
     freeAt[gate] = departure;
     served[gate]++;
   }
-  return `${freeAt.length} ${served[0]}`;
+  return String(freeAt.length * served[0]);
 }

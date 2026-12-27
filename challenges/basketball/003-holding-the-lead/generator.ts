@@ -18,5 +18,5 @@ export function generate(rng: DeterministicRng) {
     margin += team === "H" ? points : -points;
     return `${quarter} ${clock} ${team} ${points}`;
   });
-  return { value: events, display: `${events.length}\n${events.join("\n")}` };
+  return { value: events, display: events.join("\n") };
 }

@@ -26,15 +26,14 @@ Example 1: `36.8 38.0 38.4 37.9 39.1 38.2 38.0 37.0`.
 | 38.0    | yes    | 3         | 2        | 3       |
 | 37.0    | no     | 0         | 2        | 3       |
 
-The answer is `2 3`.
+The answer is 2 × 3 = `6`.
 
 ## The code
 
 ```java
 Scanner in = new Scanner(System.in).useLocale(Locale.US);
-int n = in.nextInt();
 int episodes = 0, run = 0, longest = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNextDouble()) {
   double temperature = in.nextDouble();
   if (temperature >= 38.0) {
     if (run == 0) episodes++;
@@ -44,8 +43,10 @@ for (int i = 0; i < n; i++) {
     run = 0;
   }
 }
-System.out.println(episodes + " " + longest);
+System.out.println(episodes * longest);
 ```
+
+`hasNextDouble()` is true while there is another number to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

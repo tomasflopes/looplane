@@ -13,6 +13,6 @@ export function generate(rng: DeterministicRng) {
   }
   return {
     value: { stint, laps },
-    display: `${stint}\n${laps.length}\n${laps.join(" ")}`,
+    display: `${stint}\n${laps.join(" ")}`,
   };
 }

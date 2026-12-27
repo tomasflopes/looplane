@@ -17,7 +17,7 @@ The numbers get very large, so give the answer **[modulo](https://en.wikipedia.o
 
 ## Input
 
-The first line says how many scores there are. The second line has the scores, separated by spaces. No score is above 150.
+One line with the scores, separated by spaces. No score is above 150.
 
 ## Output
 
@@ -26,7 +26,6 @@ The total number of sequences over all the scores, modulo 1,000,000,007.
 ## Example 1
 
 ```text
-3
 3 4 5
 ```
 
@@ -41,7 +40,6 @@ A score of 5 has 13. 4 + 7 + 13 = 24. The answer is `24`.
 ## Example 2
 
 ```text
-3
 1 2 6
 ```
 

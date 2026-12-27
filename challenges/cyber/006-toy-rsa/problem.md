@@ -16,7 +16,7 @@ Encrypt every message and add up all the encrypted numbers `C`.
 
 ## Input
 
-The first line has `N` and `E`. The second line says how many messages there are and the third line has the messages, separated by spaces.
+The first line has `N` and `E`. The second line has the messages, separated by spaces.
 
 ## Output
 
@@ -26,7 +26,6 @@ The sum of the encrypted messages.
 
 ```text
 33 7
-3
 2 5 10
 ```
 
@@ -40,7 +39,6 @@ The sum of the encrypted messages.
 
 ```text
 10 13
-2
 3 4
 ```
 

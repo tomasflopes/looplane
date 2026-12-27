@@ -29,11 +29,11 @@ Shrink the feature map by [cutting it into 2 × 2 blocks](https://en.wikipedia.o
 
 ## What to submit
 
-Two numbers separated by a space: the sum of all the numbers in the pooled map and how many of them are 0.
+Number the values of the pooled map 1, 2, 3 and so on, from left to right and top to bottom. The next row carries on where the row above ended. Multiply every value by its number and add up the results.
 
 ## Input
 
-The first three lines are the kernel. Then comes a line with `R` and `C`, followed by the image, one row per line.
+The first three lines are the kernel. After a blank line comes the image, one row per line.
 
 ## Example 1
 
@@ -41,7 +41,7 @@ The first three lines are the kernel. Then comes a line with `R` and `C`, follow
 1 0 -1
 1 0 -1
 1 0 -1
-5 6
+
 9 9 0 0 5 5
 9 9 0 0 5 5
 9 9 0 0 5 5
@@ -66,7 +66,7 @@ The feature map has 3 rows, so the third row is dropped. The remaining 2 × 4 ar
 16 16 | 0 0
 ```
 
-Their largest values are 27 and 0. The sum is 27 and one value is 0. The answer is `27 1`.
+Their largest values are 27 and 0, so 27 is number 1 and 0 is number 2. The answer is 27 × 1 + 0 × 2 = `27`.
 
 ## Example 2
 
@@ -74,7 +74,7 @@ Their largest values are 27 and 0. The sum is 27 and one value is 0. The answer 
 0 0 0
 0 1 0
 0 0 0
-4 4
+
 1 2 3 4
 5 6 7 8
 9 1 2 3
@@ -88,7 +88,7 @@ This kernel only keeps the middle pixel of each patch, so the feature map is jus
 1 2
 ```
 
-There's nothing negative. It's one 2 × 2 block and its largest value is 7. The answer is `7 0`.
+There's nothing negative. It's one 2 × 2 block and its largest value is 7. The answer is 7 × 1 = `7`.
 
 ## Example 3
 
@@ -98,11 +98,11 @@ Same image as example 2, but the middle of the kernel is −1:
 0 0 0
 0 -1 0
 0 0 0
-4 4
+
 1 2 3 4
 5 6 7 8
 9 1 2 3
 4 5 6 7
 ```
 
-The feature map is `-6 -7 / -1 -2`. ReLU turns all of it into 0, so the one pooled value is 0. The answer is `0 1`.
+The feature map is `-6 -7 / -1 -2`. ReLU turns all of it into 0, so the one pooled value is 0. The answer is 0 × 1 = `0`.

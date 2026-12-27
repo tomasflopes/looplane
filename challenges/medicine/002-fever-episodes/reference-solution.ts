@@ -9,5 +9,5 @@ export function solve(value: unknown) {
       longest = Math.max(longest, run);
     } else run = 0;
   }
-  return `${episodes} ${longest}`;
+  return String(episodes * longest);
 }

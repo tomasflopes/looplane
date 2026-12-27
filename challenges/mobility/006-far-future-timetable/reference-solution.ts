@@ -9,5 +9,5 @@ export function solve(value: unknown) {
     if (last >= first) total += (last - first) / every + 1n;
     if (t <= end && t >= first && (t - first) % every === 0n) atT++;
   }
-  return `${atT} ${total}`;
+  return String(BigInt(atT) * total);
 }

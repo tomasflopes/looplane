@@ -6,6 +6,5 @@ export function generate(rng: DeterministicRng) {
     const start = rng.nextInt(0, 1000);
     return `${start} ${start + rng.nextInt(1, 40)}`;
   });
-  const lines = [String(n), ...requests];
-  return { value: lines, display: lines.join("\n") };
+  return { value: requests, display: requests.join("\n") };
 }

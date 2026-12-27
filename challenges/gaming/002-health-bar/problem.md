@@ -11,16 +11,15 @@ How many times did the player die, and what is their health after the last event
 
 ## Input
 
-The first line says how many events there are. Each line after that is one event.
+Each line is one event.
 
 ## Output
 
-Two numbers separated by a space: the number of deaths, then the final health.
+The number of deaths multiplied by the final health.
 
 ## Example 1
 
 ```text
-7
 D 30
 D 50
 H 10
@@ -40,16 +39,15 @@ D 10
 | `H 50` | 70           |                                                                |
 | `D 10` | 60           |                                                                |
 
-The answer is `1 60`.
+The answer is 1 × 60 = `60`.
 
 ## Example 2
 
 ```text
-4
 H 20
 D 100
 D 99
 H 5
 ```
 
-The player is already at full health, so the heal changes nothing. Taking exactly 100 damage brings health to 0, which counts as dying, and they respawn at 100. Then 99 damage leaves 1 and the heal makes 6. The answer is `1 6`.
+The player is already at full health, so the heal changes nothing. Taking exactly 100 damage brings health to 0, which counts as dying, and they respawn at 100. Then 99 damage leaves 1 and the heal makes 6. The answer is 1 × 6 = `6`.

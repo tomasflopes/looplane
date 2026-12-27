@@ -25,7 +25,7 @@ Example 1 has `P = 2` and `D = 0.010`, which is 10 in thousandths. Loss 900 star
 | 5     | 835  | -5          | no                | 830  | 1       |
 | 6     | 825  | 5           | no                | 830  | 2, stop |
 
-Training stops at epoch 6 and the best loss came from epoch 4, so the answer is `6 4`.
+Training stops at epoch 6 and the best loss came from epoch 4, so the answer is 6 × 4 = `24`.
 
 ## The code
 
@@ -33,11 +33,12 @@ Training stops at epoch 6 and the best loss came from epoch 4, so the answer is 
 Scanner in = new Scanner(System.in);
 int patience = in.nextInt();
 long delta = Math.round(in.nextDouble() * 1000);
-int n = in.nextInt();
-long best = Math.round(in.nextDouble() * 1000);
+long[] losses = in.tokens().mapToLong(s -> Math.round(Double.parseDouble(s) * 1000)).toArray();
+int n = losses.length;
+long best = losses[0];
 int bestEpoch = 1, wait = 0, stop = n;
 for (int i = 2; i <= n; i++) {
-  long loss = Math.round(in.nextDouble() * 1000);
+  long loss = losses[i - 1];
   if (best - loss > delta) {
     best = loss;
     bestEpoch = i;
@@ -47,8 +48,10 @@ for (int i = 2; i <= n; i++) {
     break;
   }
 }
-System.out.println(stop + " " + bestEpoch);
+System.out.println(stop * bestEpoch);
 ```
+
+`in.tokens()` hands over everything that is left in the input, so the length of the array tells you how many values there are.
 
 ## Worth knowing
 

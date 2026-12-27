@@ -23,16 +23,15 @@ Teams are numbered from 1.
 
 ## Input
 
-The first line says how many teams there are. Each line after that is one row of the grid.
+The grid, one row per line.
 
 ## Output
 
-Three numbers separated by spaces: the champion, its points and how many of its matches were draws.
+10000 × the champion's number + 100 × its points + how many of its matches were draws.
 
 ## Example 1
 
 ```text
-4
 0 1 0 1
 1 0 0 2
 0 1 0 1
@@ -50,15 +49,14 @@ The six matches are:
 | team 2 v team 4 | 2-3   | team 4 wins |
 | team 3 v team 4 | 1-1   | draw        |
 
-Teams 3 and 4 both end on 5 points with a goal difference of +1. Team 4 scored 5 goals and team 3 only 2, so team 4 is champion, with 2 draws. The answer is `4 5 2`.
+Teams 3 and 4 both end on 5 points with a goal difference of +1. Team 4 scored 5 goals and team 3 only 2, so team 4 is champion, with 2 draws. The answer is 10000 × 4 + 100 × 5 + 2 = `40502`.
 
 ## Example 2
 
 ```text
-3
 0 2 1
 2 0 0
 1 3 0
 ```
 
-Team 1 drew 2-2 with team 2 and 1-1 with team 3. Team 3 beat team 2 3-0. Team 3 has 4 points (a win and a draw), team 1 has 2 and team 2 has 1. The answer is `3 4 1`.
+Team 1 drew 2-2 with team 2 and 1-1 with team 3. Team 3 beat team 2 3-0. Team 3 has 4 points (a win and a draw), team 1 has 2 and team 2 has 1. The answer is 10000 × 3 + 100 × 4 + 1 = `30401`.

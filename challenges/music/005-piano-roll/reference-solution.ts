@@ -21,5 +21,5 @@ export function solve(value: unknown) {
     for (const row of grid) if (row[c] !== 0) sounding++;
     if (sounding >= 3) chords++;
   }
-  return `${notes} ${longest} ${chords}`;
+  return String(notes * longest * chords);
 }

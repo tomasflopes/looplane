@@ -26,6 +26,6 @@ export function generate(rng: DeterministicRng) {
   }
   return {
     value: { teams, matches },
-    display: `${count}\n${teams.join(" ")}\n${matches.length}\n${matches.join("\n")}`,
+    display: `${teams.join(" ")}\n${matches.join("\n")}`,
   };
 }

@@ -1,13 +1,12 @@
 id: gaming-006
-version: 1
-minor: 1
+version: 2
 theme: gaming
 sequence: 6
 title: Level Up
 subtitle: Find each player's level from their total experience
 difficulty: advanced
-publishedAt: 2026-12-25T00:00:00Z
+publishedAt: 2026-12-27T00:00:00Z
 input:
   type: string-list
 output:
-  type: text
+  type: integer

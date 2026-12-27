@@ -27,7 +27,7 @@ Take example 2. The stock is `O- = 5` and `AB+ = 3`, with the others at 0.
 | `O+ 3`  | only O+ and O-: 0 + 4 = 4             | 3 from O-                  | O- 1        |
 | `A- 3`  | only A- and O-: 0 + 1 = 1, not enough | none                       | O- 1        |
 
-Two patients were served and one `O-` bag is left. The answer is `2 1`.
+Requests 1 and 2 were served. The answer is 1 + 2 = `3`.
 
 ## The code
 
@@ -50,9 +50,9 @@ public static void main(String[] args) {
   Scanner in = new Scanner(System.in);
   int[] stock = new int[8];
   for (int i = 0; i < 8; i++) stock[i] = in.nextInt();
-  int n = in.nextInt();
-  int served = 0;
-  for (int r = 0; r < n; r++) {
+  int number = 0, total = 0;
+  while (in.hasNext()) {
+    number++;
     String type = in.next();
     int needed = in.nextInt();
     int self = index(type);
@@ -72,11 +72,13 @@ public static void main(String[] args) {
       stock[t] -= take;
       needed -= take;
     }
-    served++;
+    total += number;
   }
-  System.out.println(served + " " + stock[0]);
+  System.out.println(total);
 }
 ```
+
+`hasNext()` is true while there is something left to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 

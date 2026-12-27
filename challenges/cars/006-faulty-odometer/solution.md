@@ -27,9 +27,8 @@ And `100` gives 1, then 9, then 81. The five readings in example 1 are worth 3, 
 
 ```java
 Scanner in = new Scanner(System.in);
-int n = in.nextInt();
 long total = 0;
-for (int i = 0; i < n; i++) {
+while (in.hasNext()) {
   String reading = in.next();
   long km = 0;
   for (char c : reading.toCharArray()) {
@@ -41,6 +40,8 @@ for (int i = 0; i < n; i++) {
 }
 System.out.println(total);
 ```
+
+`hasNext()` is true while there is something left to read, so the loop stops by itself at the end of the input.
 
 ## Worth knowing
 
