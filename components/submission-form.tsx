@@ -2,8 +2,15 @@
 import { useActionState, useEffect, useState } from "react";
 
 import { submitAction } from "@/app/actions";
+import type { SubmissionResult } from "@/lib/submissions";
+import { DETAILED_HINT_ATTEMPTS } from "@/lib/validation";
 
-const initial = { ok: false, message: "", solved: false, cooldownSeconds: 0 };
+const initial: SubmissionResult = {
+  ok: false,
+  message: "",
+  solved: false,
+  cooldownSeconds: 0,
+};
 
 export function SubmissionForm({
   challengeId,
@@ -71,7 +78,7 @@ export function SubmissionForm({
         )}
       </div>
       {state.message && (
-        <p
+        <div
           role="status"
           className={`rounded-lg border px-3 py-2 text-sm ${
             state.solved
@@ -81,13 +88,14 @@ export function SubmissionForm({
                 : "border-amber-200 bg-amber-50 text-amber-800"
           }`}
         >
-          {state.message}
-        </p>
+          <p>{state.message}</p>
+          {state.tip && <p className="mt-1">{state.tip}</p>}
+        </div>
       )}
-      {attempts < 3 && !state.solved && (
+      {attempts < DETAILED_HINT_ATTEMPTS && !state.solved && (
         <p className="text-xs text-slate-500">
-          After three attempts you also get a hint about whether your number is
-          too high or too low.
+          From the third attempt, number answers get a closer hint: too high,
+          too low or which number is wrong.
         </p>
       )}
     </form>

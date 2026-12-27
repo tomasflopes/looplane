@@ -46,7 +46,26 @@ describe.skipIf(!enabled)("submission flow", () => {
     const result = await submitAnswer(student.id, version.id, "-1");
     expect(result.ok).toBe(true);
     expect(result.solved).toBeFalsy();
-    expect(result.message).toBe("Incorrect.");
+    expect(result.message).toMatch(/^Incorrect\./);
+  });
+
+  it("suggests testing the example after the first wrong answer only", async () => {
+    const student = await makeStudent("example-tip");
+    const version = await currentVersionOf("f1-001");
+    const first = await submitAnswer(student.id, version.id, "-1");
+    expect(first.tip).toMatch(/example/);
+
+    const later = await makeStudent("example-tip-later");
+    await database.progress.recordAttempt({
+      studentId: later.id,
+      challengeId: version.challengeId,
+      challengeVersionId: version.id,
+      now: new Date(Date.now() - 60000),
+      solved: false,
+    });
+    const second = await submitAnswer(later.id, version.id, "-1");
+    expect(second.message).toMatch(/^Incorrect\./);
+    expect(second.tip).toBeUndefined();
   });
 
   it("serialises concurrent submissions instead of failing them", async () => {

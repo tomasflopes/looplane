@@ -13,6 +13,7 @@ import {
   normalizeAnswer,
   numericDirection,
   validateAnswer,
+  wrongAnswerMessage,
 } from "@/lib/validation";
 
 const seed = (n: number) => {
@@ -60,10 +61,78 @@ describe("output validation", () => {
     expect(numericDirection("41", "42", "integer")).toBe("low");
     expect(numericDirection("42abc", "42", "integer")).toBeNull();
   });
+  it("compares integers too big for a double exactly", () => {
+    const big = "41615505958171106";
+    expect(numericDirection("41615505958171107", big, "integer")).toBe("high");
+    expect(numericDirection("41615505958171105", big, "integer")).toBe("low");
+    expect(numericDirection("+" + big, big, "integer")).toBe("equivalent");
+  });
   it("reports a numerically equal answer as equivalent, not low", () => {
     expect(numericDirection("4.20", "4.2", "decimal")).toBe("equivalent");
     expect(numericDirection("42", "42", "integer")).toBe("equivalent");
     expect(validateAnswer("4.20", "4.2", "decimal")).toBe(false);
+  });
+});
+describe("wrong answer hints", () => {
+  const hint = (answer: string, expected: string, attempt = 1) =>
+    wrongAnswerMessage(answer, expected, "text", attempt);
+
+  it("says whether the length and the first character are right", () => {
+    expect(hint("88413", "88412")).toBe(
+      "Incorrect. The length and the first character are right.",
+    );
+    expect(hint("78412", "88412")).toBe(
+      "Incorrect. The length is right, but the first character is wrong.",
+    );
+    expect(hint("884", "88412")).toBe(
+      "Incorrect. The first character is right, but the length is wrong.",
+    );
+    expect(hint("1", "88412")).toBe(
+      "Incorrect. The length and the first character are wrong.",
+    );
+  });
+  it("ignores final newlines when it compares lengths", () => {
+    expect(hint("88413\r\n", "88412")).toMatch(/length and .* are right/);
+  });
+  it("does not confirm the first character of a very short answer", () => {
+    expect(hint("519", "512")).toBe("Incorrect. The length is right.");
+    expect(hint("5", "512")).toBe("Incorrect. The length is wrong.");
+  });
+  it("adds too high or too low from the third attempt", () => {
+    const integer = (attempt: number) =>
+      wrongAnswerMessage("88413", "88412", "integer", attempt);
+    expect(integer(2)).not.toMatch(/too high/);
+    expect(integer(3)).toBe(
+      "Incorrect. The length and the first character are right. Your answer is too high.",
+    );
+  });
+  it("says which number is wrong from the third attempt", () => {
+    expect(hint("367 100", "367 363", 2)).not.toMatch(/number/);
+    expect(hint("367 100", "367 363", 3)).toBe(
+      "Incorrect. The second number is wrong, the other is right.",
+    );
+    expect(hint("89 1 7", "89 14 8", 3)).toBe(
+      "Incorrect. The second and third numbers are wrong, the other is right.",
+    );
+    expect(hint("1 14 8", "89 14 8", 3)).toBe(
+      "Incorrect. The first number is wrong, the others are right.",
+    );
+    expect(hint("1 2", "367 363", 3)).toBe(
+      "Incorrect. Both numbers are wrong.",
+    );
+    expect(hint("1 2 3", "89 14 8", 3)).toBe(
+      "Incorrect. All the numbers are wrong.",
+    );
+  });
+  it("falls back to the length when the numbers cannot be compared", () => {
+    expect(hint("367", "367 363", 3)).toMatch(/length is wrong/);
+    expect(hint("Serra Lagos", "Serra Junco", 3)).toMatch(/are right/);
+  });
+  it("tells a right answer in the wrong format apart at any attempt", () => {
+    const format = /^Right .*, wrong format/;
+    expect(wrongAnswerMessage("+42", "42", "integer", 1)).toMatch(format);
+    expect(hint("367\n363", "367 363")).toMatch(format);
+    expect(hint("367 363 ", "367 363")).toMatch(format);
   });
 });
 describe("challenge authoring", () => {

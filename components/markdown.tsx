@@ -1,8 +1,28 @@
 "use client";
-import ReactMarkdown from "react-markdown";
+import type { ComponentProps } from "react";
+import ReactMarkdown, { type ExtraProps } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-import { CopyButton } from "@/components/copy-button";
+import { CopyablePre, CopyButton, useCopy } from "@/components/copy-button";
+
+function CodeBlock({
+  node: _node,
+  children,
+  ...props
+}: ComponentProps<"pre"> & ExtraProps) {
+  const code = String(
+    (children as { props?: { children?: unknown } })?.props?.children ?? "",
+  ).replace(/\n$/, "");
+  const copy = useCopy(code);
+  return (
+    <div className="markdown-code-group group">
+      <CopyablePre {...props} copy={copy.copy} className="markdown-code">
+        {children}
+      </CopyablePre>
+      <CopyButton value={code} shared={copy} />
+    </div>
+  );
+}
 
 export function Markdown({ children }: { children: string }) {
   return (
@@ -27,20 +47,7 @@ export function Markdown({ children }: { children: string }) {
               />
             );
           },
-          pre({ children, ...props }) {
-            const code = String(
-              (children as { props?: { children?: unknown } })?.props
-                ?.children ?? "",
-            ).replace(/\n$/, "");
-            return (
-              <div className="markdown-code-group group">
-                <pre {...props} className="markdown-code">
-                  {children}
-                </pre>
-                <CopyButton value={code} label="Copy" />
-              </div>
-            );
-          },
+          pre: CodeBlock,
         }}
       >
         {children}

@@ -3,17 +3,21 @@ import { currentVersion } from "@/lib/challenges/versions";
 import { database } from "@/lib/container";
 import { getChallengeStatus, REVEAL_AFTER_ATTEMPTS } from "@/lib/progress";
 import { challengeRng } from "@/lib/rng";
-import { numericDirection, validateAnswer } from "@/lib/validation";
+import { validateAnswer, wrongAnswerMessage } from "@/lib/validation";
 import "server-only";
 
 export type SubmissionResult = {
   ok: boolean;
   message: string;
+  /** Advice shown under the message. */
+  tip?: string;
   cooldownSeconds?: number;
   solved?: boolean;
 };
 
 const COOLDOWN_MS = 5000;
+const EXAMPLE_TIP =
+  "Does your program give the right answer for the example in the problem? Test it there before you try again.";
 
 export async function submitAnswer(
   studentId: string,
@@ -94,26 +98,15 @@ export async function submitAnswer(
             solved: true,
             message: "Correct! The solution is now available.",
           };
-        const numericType = definition.metadata.output.type;
-        const numeric = numericType === "integer" || numericType === "decimal";
-        const direction =
-          attempt >= 3 && numeric
-            ? numericDirection(answer, expected, numericType)
-            : null;
-        if (direction === "equivalent")
-          return {
-            ok: true,
-            message:
-              "Right number, wrong format. Submit the exact value the program would print.",
-          };
         return {
           ok: true,
-          message:
-            direction === "high"
-              ? "Your answer is too high."
-              : direction === "low"
-                ? "Your answer is too low."
-                : "Incorrect.",
+          message: wrongAnswerMessage(
+            answer,
+            expected,
+            definition.metadata.output.type,
+            attempt,
+          ),
+          ...(attempt === 1 && { tip: EXAMPLE_TIP }),
         };
       },
       // One student's submissions to one challenge run one at a time and the
