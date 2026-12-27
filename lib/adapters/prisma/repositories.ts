@@ -362,7 +362,9 @@ export function buildRepositories(c: Client): Repositories {
               select: { usedAt: true, createdAt: true },
               orderBy: { createdAt: "desc" },
             },
-            progress: { select: { solvedAt: true, attempts: true } },
+            progress: {
+              select: { challengeId: true, solvedAt: true, attempts: true },
+            },
           },
         });
         return students.map((s) => {
@@ -376,7 +378,10 @@ export function buildRepositories(c: Client): Repositories {
             // one: a replacement is issued on top of a redeemed invite.
             inviteUsedAt: inviteCodes.find((i) => i.usedAt)?.usedAt ?? null,
             lastActiveAt: sessions[0]?.lastUsedAt ?? null,
-            solvedCount: progress.filter((p) => p.solvedAt).length,
+            // Progress has one row per version, so count challenges instead.
+            solvedCount: new Set(
+              progress.filter((p) => p.solvedAt).map((p) => p.challengeId),
+            ).size,
             attemptsCount: progress.reduce((sum, p) => sum + p.attempts, 0),
           };
         });

@@ -10,7 +10,8 @@ export type SubmissionRowView = {
   challengeTitle: string;
   themeName: string;
   difficulty: string;
-  status: "solved" | "revealed" | "attempted" | "not-started";
+  status:
+    "solved" | "solved-old-version" | "revealed" | "attempted" | "not-started";
   attempts: number;
   firstAttemptAt: string | null;
   lastAttemptAt: string | null;
@@ -33,6 +34,7 @@ type SortKey =
 
 const statusLabel: Record<SubmissionRowView["status"], string> = {
   solved: "Solved",
+  "solved-old-version": "Solved in an old version",
   revealed: "Gave up",
   attempted: "Attempted",
   "not-started": "Not started",
@@ -40,6 +42,7 @@ const statusLabel: Record<SubmissionRowView["status"], string> = {
 
 const statusStyle: Record<SubmissionRowView["status"], string> = {
   solved: "bg-emerald-50 text-emerald-700",
+  "solved-old-version": "bg-teal-50 text-teal-700",
   revealed: "bg-violet-50 text-violet-700",
   attempted: "bg-amber-50 text-amber-700",
   "not-started": "bg-slate-100 text-slate-500",
@@ -129,7 +132,9 @@ export function SubmissionsTable({ rows }: { rows: SubmissionRowView[] }) {
     });
   }, [rows, sortKey, ascending, hideInactive]);
 
-  const solvedCount = rows.filter((r) => r.status === "solved").length;
+  const solvedCount = rows.filter(
+    (r) => r.status === "solved" || r.status === "solved-old-version",
+  ).length;
   const attemptedCount = rows.filter((r) => r.status === "attempted").length;
 
   return (

@@ -59,7 +59,8 @@ export type SubmissionRow = {
   firstAttemptAt: Date | null;
   lastAttemptAt: Date | null;
   solvedAt: Date | null;
-  status: "solved" | "revealed" | "attempted" | "not-started";
+  status:
+    "solved" | "solved-old-version" | "revealed" | "attempted" | "not-started";
 };
 
 /**
@@ -67,7 +68,8 @@ export type SubmissionRow = {
  *
  * Progress is scoped to the version the student currently sees: if a teacher
  * publishes a new version of a challenge, the row reflects that new version
- * rather than a version that is no longer in play.
+ * rather than a version that is no longer in play. A student who solved only an
+ * older version is reported as such, with the date of that solve.
  */
 export async function listSubmissionRows(): Promise<SubmissionRow[]> {
   const [students, challenges] = await Promise.all([
@@ -84,13 +86,18 @@ export async function listSubmissionRows(): Promise<SubmissionRow[]> {
       const version = currentVersion(challenge.versions);
       if (!version) continue;
       const progress = progressByVersion.get(version.id);
+      const oldSolve = all.find(
+        (p) => p.challengeId === challenge.id && p.solvedAt,
+      );
       const status: SubmissionRow["status"] = progress?.solvedAt
         ? "solved"
         : progress?.revealedAt
           ? "revealed"
-          : progress && progress.attempts > 0
-            ? "attempted"
-            : "not-started";
+          : oldSolve
+            ? "solved-old-version"
+            : progress && progress.attempts > 0
+              ? "attempted"
+              : "not-started";
       rows.push({
         studentId: student.id,
         studentName: student.name,
@@ -104,7 +111,7 @@ export async function listSubmissionRows(): Promise<SubmissionRow[]> {
         attempts: progress?.attempts ?? 0,
         firstAttemptAt: progress?.firstAttemptAt ?? null,
         lastAttemptAt: progress?.lastAttemptAt ?? null,
-        solvedAt: progress?.solvedAt ?? null,
+        solvedAt: progress?.solvedAt ?? oldSolve?.solvedAt ?? null,
         status,
       });
     }

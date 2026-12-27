@@ -10,6 +10,13 @@ export function StatusBadge({ status }: { status?: ChallengeStatus }) {
         Solved
       </span>
     );
+  if (status.kind === "SOLVED_OLD_VERSION")
+    return (
+      <span className="badge bg-teal-50 text-teal-700">
+        <CheckIcon className="h-3 w-3" />
+        Solved in an old version
+      </span>
+    );
   if (status.kind === "REVEALED")
     return (
       <span className="badge bg-violet-50 text-violet-700">

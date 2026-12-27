@@ -3,7 +3,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { currentVersion } from "@/lib/challenges/versions";
 import { database } from "@/lib/container";
-import { getChallengeStatuses } from "@/lib/progress";
+import { countsAsSolved, getChallengeStatuses } from "@/lib/progress";
 
 export default async function Themes() {
   const user = await requireUser();
@@ -31,8 +31,8 @@ export default async function Themes() {
           const ids = t.challenges
             .map((c) => currentVersion(c.versions)?.id)
             .filter((id): id is string => !!id);
-          const solved = ids.filter(
-            (id) => statuses.get(id)?.kind === "SOLVED",
+          const solved = ids.filter((id) =>
+            countsAsSolved(statuses.get(id)),
           ).length;
           return (
             <Link

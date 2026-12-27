@@ -10,7 +10,7 @@ import {
 import { requireUser } from "@/lib/auth";
 import { currentVersion } from "@/lib/challenges/versions";
 import { database } from "@/lib/container";
-import { getChallengeStatuses } from "@/lib/progress";
+import { countsAsSolved, getChallengeStatuses } from "@/lib/progress";
 
 function streakDays(solvedDates: Date[], now = new Date()) {
   if (!solvedDates.length) return 0;
@@ -70,8 +70,8 @@ export default async function Dashboard() {
     const ids = theme.challenges
       .map((c) => currentVersion(c.versions)?.id)
       .filter(Boolean);
-    const done = ids.filter(
-      (id) => statuses.get(id as string)?.kind === "SOLVED",
+    const done = ids.filter((id) =>
+      countsAsSolved(statuses.get(id as string)),
     ).length;
     const total = theme.challenges.length;
     return { theme, done, total };

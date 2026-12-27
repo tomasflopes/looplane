@@ -1,7 +1,11 @@
 import { findChallenge } from "@/lib/challenges/loader";
 import { currentVersion } from "@/lib/challenges/versions";
 import { database } from "@/lib/container";
-import { getChallengeStatus, REVEAL_AFTER_ATTEMPTS } from "@/lib/progress";
+import {
+  getChallengeStatus,
+  REVEAL_AFTER_ATTEMPTS,
+  takesAnswers,
+} from "@/lib/progress";
 import { challengeRng } from "@/lib/rng";
 import { validateAnswer, wrongAnswerMessage } from "@/lib/validation";
 import "server-only";
@@ -44,7 +48,7 @@ export async function submitAnswer(
           studentId,
           challengeVersionId,
         );
-        if (status.kind !== "AVAILABLE")
+        if (!takesAnswers(status))
           return {
             ok: false,
             message:
@@ -146,7 +150,7 @@ export async function revealSolution(
         );
         if (status.kind === "REVEALED")
           return { ok: true, message: "The walkthrough is already revealed." };
-        if (status.kind !== "AVAILABLE")
+        if (!takesAnswers(status))
           return {
             ok: false,
             message:
